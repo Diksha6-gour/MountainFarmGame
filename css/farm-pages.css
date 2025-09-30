@@ -382,9 +382,9 @@
     background: #20130C; /* soil-toned fallback to avoid green background bleed */
 }
 
-/* Sky Animation Layer (40% height, merged sky+river) */
+/* Sky Animation Layer (50% height, merged sky+river) */
 .sky-animation-layer {
-    height: 40vh;
+    height: 50vh;
     width: 100%;
     position: relative;
     overflow: hidden;
@@ -393,15 +393,15 @@
 .sky-animation {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* cover to avoid letterboxing and background showing */
+    object-fit: fill; /* cover to avoid letterboxing and background showing */
     display: block;
 }
 
 /* River Animation Layer removed (merged into sky video) */
 
-/* Soil Farming Layer (60% height) */
+/* Soil Farming Layer (50% height) */
 .soil-farming-layer {
-    height: 60vh;
+    height: 50vh;
     width: 100%;
     position: relative;
     overflow: hidden;
