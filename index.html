@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mountain Farm Game</title>
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/schemes.css">
 </head>
 <body>
     <!-- Main 3-column layout -->
@@ -19,6 +20,7 @@
                         <h3 id="player-name">Farmer Raj</h3>
                         <p class="player-level">Level 3 Farmer</p>
                     </div>
+                    <button class="edit-profile-btn" onclick="openEditProfileModal()" title="Edit Profile">✏️</button>
                 </div>
                 <div class="resources">
                     <div class="resource">
@@ -26,52 +28,80 @@
                         <span id="coins">1000</span>
                     </div>
                     <div class="resource">
-                        <img src="assets/images/ui/currency/gem.png" alt="Gems">
+                        <span class="gem-icon">💎</span>
                         <span id="gems">50</span>
                     </div>
+                    <div class="resource">
+                        <span class="gem-icon">💠</span>
+                        <span id="diamonds">25</span>
+                    </div>
+                </div>
+                
+                <!-- Storage Buildings -->
+                <div class="storage-buildings">
+                    <div class="storage-item" id="silo-btn" onclick="openSiloModal()">
+                        <img src="assets/images/buildings/silo.png" alt="Silo" class="storage-icon">
+                        <div class="storage-info">
+                            <span class="storage-label">Silo</span>
+                            <span class="storage-capacity" id="silo-capacity">15/50</span>
+                        </div>
+                    </div>
+                    <div class="storage-item" id="barn-btn" onclick="openBarnModal()">
+                        <img src="assets/images/buildings/storage-barn.png" alt="Barn" class="storage-icon">
+                        <div class="storage-info">
+                            <span class="storage-label">Barn</span>
+                            <span class="storage-capacity" id="barn-capacity">8/30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Farmer Profile Details -->
+                <div class="farmer-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">🌾</span>
+                        <span class="detail-text">Land: <strong id="land-size">2.5 acres</strong></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">📅</span>
+                        <span class="detail-text">Experience: <strong id="farming-years">8 years</strong></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">📍</span>
+                        <span class="detail-text">State: <strong id="farmer-state">Telangana</strong></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">🌱</span>
+                        <span class="detail-text">Primary Crop: <strong id="primary-crop">Rice</strong></span>
+                    </div>
                 </div>
             </div>
 
-            <!-- Sustainability Meters -->
-            <div class="sidebar-section meters-section">
-                <h3 class="section-title">SUSTAINABILITY METERS</h3>
-                <div class="meter" data-meter="soil-health">
-                    <label>Soil Health</label>
-                    <div class="meter-bar">
-                        <div class="meter-fill" style="width: 75%"></div>
-                    </div>
-                    <span class="meter-value">75%</span>
-                </div>
-                <div class="meter" data-meter="organic-score">
-                    <label>Organic Score</label>
-                    <div class="meter-bar">
-                        <div class="meter-fill organic" style="width: 60%"></div>
-                    </div>
-                    <span class="meter-value">60%</span>
-                </div>
-                <div class="meter" data-meter="water-conservation">
-                    <label>Water Conservation</label>
-                    <div class="meter-bar">
-                        <div class="meter-fill water" style="width: 45%"></div>
-                    </div>
-                    <span class="meter-value">45%</span>
-                </div>
-            </div>
-
-            <!-- AI Mentor -->
+            <!-- Farming Mentor -->
             <div class="sidebar-section mentor-section">
-                <h3 class="section-title">AI MENTOR</h3>
+                <h3 class="section-title">🧑‍🌾 FARMING MENTOR</h3>
                 <div class="mentor-tip">
                     <div class="mentor-avatar">🧑‍🌾</div>
-                    <p class="tip-text">"Consider crop rotation to improve soil health!"</p>
-                    <button class="get-advice-btn">Get Advice</button>
+                    <p class="tip-text">"Learn about crops, sustainable practices, and farming techniques!"</p>
+                    <a href="mentor.html" class="get-advice-btn" style="display: block; text-align: center; text-decoration: none;">Open Mentor Studio</a>
                 </div>
             </div>
 
-            <!-- Community Forum Button -->
-            <div class="sidebar-section" id="community-forum-panel">
-                <h3 class="section-title">🌐 COMMUNITY FORUM</h3>
-                <center><button id="community-forum-btn" class="get-advice-btn"> View Forum </button></center>
+            <!-- Farming News -->
+            <div class="sidebar-section" id="news-panel">
+                <h3 class="section-title">📰 FARMING NEWS</h3>
+                <div class="news-ticker">
+                    <div class="news-live-pill">LIVE</div>
+                    <div class="news-ticker-track">
+                        <span class="news-ticker-text" id="home-news-text">Loading latest farming stories...</span>
+                    </div>
+                </div>
+                <a href="news.html" class="news-view-link">Open full news page →</a>
+            </div>
+
+            <!-- Marketplace Button -->
+            <div class="sidebar-section" id="marketplace-panel">
+                <h3 class="section-title">🛒 MARKETPLACE</h3>
+                <center><a href="marketplace.html" class="marketplace-link-btn">Visit Market</a></center>
             </div>
         </aside>
 
@@ -93,77 +123,272 @@
 
         <!-- Right Sidebar -->
         <aside id="right-sidebar">
-            <!-- Weather & Climate -->
-            <div class="sidebar-section weather-section">
-                <h3 class="section-title">WEATHER & CLIMATE</h3>
-                <div class="weather-info">
-                    <div class="weather-icon">☀️</div>
-                    <div class="weather-details">
-                        <p class="weather-temp">28°C</p>
-                        <p class="weather-desc">Sunny</p>
-                        <p class="weather-humidity">Humidity: 65%</p>
-                    </div>
-                </div>
-                <div class="groundwater">
-                    <label>Groundwater Level</label>
-                    <div class="meter-bar">
-                        <div class="meter-fill water" style="width: 70%"></div>
-                    </div>
-                </div>
-            </div>
-
             <!-- Market & Economy -->
             <div class="sidebar-section market-section">
                 <h3 class="section-title">MARKET PRICES</h3>
-                <div class="market-item">
-                    <span class="crop-name">Wheat</span>
-                    <span class="crop-price">₹25/kg</span>
-                    <span class="price-trend up">↗</span>
+                <p class="panel-note">Use these as your expected sell prices per kg when deciding what to plant and when to sell.</p>
+                <div id="market-price-list">
+                    <div class="market-item">
+                        <span class="crop-name">Wheat</span>
+                        <span class="crop-price">₹25/kg</span>
+                        <span class="price-trend up">UP</span>
+                    </div>
+                    <div class="market-item">
+                        <span class="crop-name">Rice</span>
+                        <span class="crop-price">₹30/kg</span>
+                        <span class="price-trend down">DOWN</span>
+                    </div>
+                    <div class="market-item">
+                        <span class="crop-name">Maize</span>
+                        <span class="crop-price">₹22/kg</span>
+                        <span class="price-trend stable">STABLE</span>
+                    </div>
                 </div>
-                <div class="market-item">
-                    <span class="crop-name">Rice</span>
-                    <span class="crop-price">₹30/kg</span>
-                    <span class="price-trend down">↘</span>
-                </div>
-                <div class="market-item">
-                    <span class="crop-name">Maize</span>
-                    <span class="crop-price">₹22/kg</span>
-                    <span class="price-trend stable">→</span>
-                </div>
+            </div>
+
+            <div class="sidebar-section" id="action-guide-panel">
+                <h3 class="section-title">🧭 WHAT TO DO NEXT</h3>
+                <ul class="action-guide-list">
+                    <li>Buy crop-specific seeds in Marketplace.</li>
+                    <li>Plant and harvest on soil pages.</li>
+                    <li>Use Marketplace Storage & Sales to move stock into silo/barn and sell at good prices.</li>
+                </ul>
             </div>
 
             <!-- Government Schemes -->
-            <div class="sidebar-section schemes-section">
-                <h3 class="section-title">GOVT SCHEMES</h3>
-                <div class="scheme-item clickable" data-scheme="pmkisan">
-                    <h4>PM-Kisan Scheme</h4>
-                    <p>₹6000 annual support</p>
-                    <span class="expand-icon">+</span>
+            <div class="sidebar-section schemes-section enhanced">
+                <div class="schemes-header">
+                    <div class="schemes-icon">
+                        <span class="icon-farmer">🧑‍🌾</span>
+                        <span class="icon-document">📋</span>
+                    </div>
+                    <h3 class="section-title">Government Schemes for Farmers</h3>
+                    <p class="schemes-tagline">Know your benefits, check eligibility, and earn points!</p>
                 </div>
-                <div class="scheme-item clickable" data-scheme="soilhealth">
-                    <h4>Soil Health Card</h4>
-                    <p>Free soil testing</p>
-                    <span class="expand-icon">+</span>
+                
+                <div class="schemes-summary">
+                    <p class="summary-text">
+                        <strong>Explore 20+ government schemes.</strong><br>
+                        See if you're eligible and learn how to apply.
+                    </p>
+                </div>
+
+                <a href="government-schemes.html" class="explore-schemes-btn">
+                    <span class="btn-text">Explore Schemes</span>
+                    <span class="btn-icon">🪙</span>
+                </a>
+            </div>
+
+            <!-- News & Updates section removed (news already exists on left sidebar) -->
+        </aside>
+    </div>
+
+    <!-- Silo Storage Modal -->
+    <div id="silo-modal" class="storage-modal">
+        <div class="storage-modal-content">
+            <span class="close-storage-modal" onclick="closeSiloModal()">&times;</span>
+            <div class="modal-header">
+                <img src="assets/images/buildings/silo.png" alt="Silo" class="modal-icon">
+                <h2>Silo - Crop Storage</h2>
+                <p class="modal-subtitle">Store your harvested crops here</p>
+            </div>
+            <div class="storage-capacity-bar">
+                <div class="capacity-label">
+                    <span>Storage: <strong id="silo-used">15</strong>/<strong id="silo-max">50</strong></span>
+                    <button class="upgrade-btn" onclick="upgradeSilo()">⬆ Upgrade (200 coins)</button>
+                </div>
+                <div class="capacity-bar">
+                    <div class="capacity-fill" id="silo-fill" style="width: 30%"></div>
+                </div>
+            </div>
+            <div class="storage-grid" id="silo-grid">
+                <!-- Crops will be dynamically inserted here -->
+                <div class="storage-slot">
+                    <img src="assets/images/crops/wheat-stage-4.png" alt="Wheat" class="crop-icon">
+                    <span class="crop-name">Wheat</span>
+                    <span class="crop-quantity">5 units</span>
+                    <button class="sell-btn" onclick="sellCrop('wheat', 5)">Sell ₹125</button>
+                </div>
+                <div class="storage-slot">
+                    <img src="assets/images/crops/rice-stage-4.png" alt="Rice" class="crop-icon">
+                    <span class="crop-name">Rice</span>
+                    <span class="crop-quantity">10 units</span>
+                    <button class="sell-btn" onclick="sellCrop('rice', 10)">Sell ₹300</button>
+                </div>
+                <div class="storage-slot empty">
+                    <span class="empty-text">Empty Slot</span>
+                </div>
+                <div class="storage-slot empty">
+                    <span class="empty-text">Empty Slot</span>
                 </div>
             </div>
 
-            <!-- News & Updates -->
-            <div class="sidebar-section news-section">
-                <h3 class="section-title">FARM NEWS</h3>
-                <div class="news-item clickable" data-news="1">
-                    <h4>New Organic Certification Available</h4>
-                    <p class="news-date">2 days ago</p>
-                    <span class="expand-icon">+</span>
+            <!-- Quick Facts Strip for Silo -->
+            <section class="storage-quick-facts">
+                <h3 class="storage-quick-facts-heading">⚡ Silo Quick Facts</h3>
+                <div class="storage-quick-facts-row">
+                    <div class="storage-quick-fact-card">
+                        <div class="storage-quick-fact-icon">📊</div>
+                        <div class="storage-quick-fact-text">
+                            <div class="storage-quick-fact-label">Safe Fill Level</div>
+                            <div class="storage-quick-fact-desc">Keep 10–20% space free in the silo. A full bar means higher spoilage risk.</div>
+                        </div>
+                    </div>
+
+                    <div class="storage-quick-fact-card">
+                        <div class="storage-quick-fact-icon">🌾</div>
+                        <div class="storage-quick-fact-text">
+                            <div class="storage-quick-fact-label">Who Enters First</div>
+                            <div class="storage-quick-fact-desc">Store only properly dried grain. Wet grain should be sun-dried, not pushed into the silo.</div>
+                        </div>
+                    </div>
+
+                    <div class="storage-quick-fact-card">
+                        <div class="storage-quick-fact-icon">🔁</div>
+                        <div class="storage-quick-fact-text">
+                            <div class="storage-quick-fact-label">FIFO Rule</div>
+                            <div class="storage-quick-fact-desc">First In, First Out: always sell the oldest grain first to avoid quality loss.</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="news-item clickable" data-news="2">
-                    <h4>Monsoon Forecast Updated</h4>
-                    <p class="news-date">1 week ago</p>
-                    <span class="expand-icon">+</span>
+            </section>
+        </div>
+    </div>
+
+    <!-- Barn Storage Modal -->
+    <div id="barn-modal" class="storage-modal">
+        <div class="storage-modal-content">
+            <span class="close-storage-modal" onclick="closeBarnModal()">&times;</span>
+            <div class="modal-header">
+                <img src="assets/images/buildings/storage-barn.png" alt="Barn" class="modal-icon">
+                <h2>Barn - Produce & Assets</h2>
+                <p class="modal-subtitle">Stored produce and sustainable asset inventory</p>
+            </div>
+            <div class="storage-capacity-bar">
+                <div class="capacity-label">
+                    <span>Barn Storage: <strong id="barn-used">0</strong>/<strong id="barn-max">30</strong></span>
+                    <button class="upgrade-btn" onclick="upgradeBarn()">⬆ Upgrade (300 coins)</button>
+                </div>
+                <div class="capacity-bar">
+                    <div class="capacity-fill" id="barn-fill" style="width: 27%"></div>
                 </div>
             </div>
-        </aside>
+            <div class="storage-grid" id="barn-grid">
+                <!-- Assets will be dynamically inserted here -->
+                <div class="storage-slot">
+                    <img src="assets/images/sustainable/energy/solar-pump.png" alt="Solar Pump" class="asset-icon">
+                    <span class="asset-name">Solar Pump</span>
+                    <span class="asset-status active">✓ Active</span>
+                    <span class="asset-benefit">-30% water cost</span>
+                </div>
+                <div class="storage-slot">
+                    <img src="assets/images/sustainable/water/drip-pipes.png" alt="Drip Irrigation" class="asset-icon">
+                    <span class="asset-name">Drip System</span>
+                    <span class="asset-status active">✓ Active</span>
+                    <span class="asset-benefit">+20% water efficiency</span>
+                </div>
+                <div class="storage-slot">
+                    <img src="assets/images/sustainable/soil/compost-pit.png" alt="Compost Pit" class="asset-icon">
+                    <span class="asset-name">Compost Pit</span>
+                    <span class="asset-status active">✓ Active</span>
+                    <span class="asset-benefit">+15% organic score</span>
+                </div>
+                <div class="storage-slot">
+                    <img src="assets/images/sustainable/badges/rainwater.png" alt="Rainwater Tank" class="asset-icon">
+                    <span class="asset-name">Rain Harvesting</span>
+                    <span class="asset-status inactive">○ Not Installed</span>
+                    <button class="install-btn" onclick="installAsset('rainwater')">Install (150 coins)</button>
+                </div>
+                <div class="storage-slot empty">
+                    <span class="empty-text">Empty Slot</span>
+                </div>
+            </div>
+
+            <!-- Quick Facts Strip for Barn -->
+            <section class="storage-quick-facts">
+                <h3 class="storage-quick-facts-heading">🌿 Barn Quick Facts</h3>
+                <div class="storage-quick-facts-row">
+                    <div class="storage-quick-fact-card">
+                        <div class="storage-quick-fact-icon">⚙️</div>
+                        <div class="storage-quick-fact-text">
+                            <div class="storage-quick-fact-label">Active Assets First</div>
+                            <div class="storage-quick-fact-desc">Check which tools are ✓ Active before buying more. Unused tools only block barn space.</div>
+                        </div>
+                    </div>
+
+                    <div class="storage-quick-fact-card">
+                        <div class="storage-quick-fact-icon">💧</div>
+                        <div class="storage-quick-fact-text">
+                            <div class="storage-quick-fact-label">Water Saver Combo</div>
+                            <div class="storage-quick-fact-desc">Solar pump + drip irrigation + rain tank can cut water cost by 30–50% in real farms.</div>
+                        </div>
+                    </div>
+
+                    <div class="storage-quick-fact-card">
+                        <div class="storage-quick-fact-icon">🧪</div>
+                        <div class="storage-quick-fact-text">
+                            <div class="storage-quick-fact-label">Soil Health Balance</div>
+                            <div class="storage-quick-fact-desc">For every chemical tool you add, keep at least one organic asset like compost or mulch.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="storage-modal">
+        <div class="storage-modal-content edit-profile-content">
+            <span class="close-storage-modal" onclick="closeEditProfileModal()">&times;</span>
+            <div class="modal-header">
+                <h2>✏️ Edit Profile</h2>
+                <p class="modal-subtitle">Update your farming details</p>
+            </div>
+            <form id="edit-profile-form" class="edit-profile-form">
+                <div class="form-group">
+                    <label for="edit-name">Farmer Name</label>
+                    <input type="text" id="edit-name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-land">Land Size (acres)</label>
+                    <input type="number" id="edit-land" step="0.1" min="0" placeholder="e.g., 2.5" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-experience">Farming Experience (years)</label>
+                    <input type="number" id="edit-experience" min="0" placeholder="e.g., 8" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-state">State</label>
+                    <select id="edit-state" required>
+                        <option>Telangana</option>
+                        <option>Karnataka</option>
+                        <option>Andhra Pradesh</option>
+                        <option>Maharashtra</option>
+                        <option>Tamil Nadu</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-primary-crop">Primary Crop</label>
+                    <select id="edit-primary-crop" required>
+                        <option value="rice">Rice</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="maize">Maize</option>
+                        <option value="potato">Potato</option>
+                        <option value="tea">Tea</option>
+                        <option value="finger_millet">Finger Millet</option>
+                        <option value="barley">Barley</option>
+                        <option value="sorghum">Sorghum</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="save-profile-btn">Save Changes</button>
+                    <button type="button" class="cancel-btn" onclick="closeEditProfileModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
     </div>
     
     <script src="js/main-simple.js"></script>
+    <script src="js/storage-system.js"></script>
 </body>
 </html>

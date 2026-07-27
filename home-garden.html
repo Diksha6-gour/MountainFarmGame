@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Garden - Greenhouse Atlas</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/home-garden.css">
+</head>
+<body class="home-garden-page">
+    <div id="garden-app">
+        <header class="garden-hud">
+            <div class="hud-brand">
+                <img class="hud-badge" src="assets/images/home-garden/ui/home-garden-badge.png" alt="Home Gardening badge">
+                <div class="hud-brand-copy">
+                    <a href="index.html" class="hud-back-link">Back to Farm Hub</a>
+                    <h1>Greenhouse Atlas</h1>
+                    <p>Learn what containers, soil, watering, support, and harvest really mean.</p>
+                </div>
+            </div>
+
+            <div class="hud-readouts">
+                <article class="hud-card">
+                    <span class="hud-card-label">Current Scene</span>
+                    <strong id="hud-environment">Balcony Starter</strong>
+                    <small id="hud-environment-copy">Good starter light and manageable watering.</small>
+                </article>
+                <article class="hud-card">
+                    <span class="hud-card-label">Growth Plan</span>
+                    <strong id="hud-growth">Pick a seed packet</strong>
+                    <small id="hud-growth-copy">Choose a container, add soil, then plant.</small>
+                </article>
+                <article class="hud-card hud-card-progress">
+                    <span class="hud-card-label">Garden Flow</span>
+                    <div class="progress-shell">
+                        <span id="hud-progress-fill"></span>
+                    </div>
+                    <small id="hud-care">Water when the slot asks for it.</small>
+                </article>
+            </div>
+
+            <div class="hud-actions">
+                <button id="journal-toggle" class="hud-button">Journal</button>
+                <button id="archive-toggle" class="hud-button hud-button-ghost">Archive</button>
+            </div>
+        </header>
+
+        <main id="garden-stage" class="garden-stage">
+            <img id="garden-background" src="assets/images/home-garden/backgrounds/balcony-starter.png" alt="Garden background">
+            <div class="garden-stage-glow"></div>
+            <div id="garden-decor-layer"></div>
+            <div id="garden-effects-layer"></div>
+            <div id="garden-grid"></div>
+
+            <section id="garden-journal" class="garden-journal">
+                <header class="journal-header">
+                    <div>
+                        <span id="journal-mode">Quick Tip</span>
+                        <h2 id="journal-title">Start with a container</h2>
+                    </div>
+                    <button id="journal-close" class="journal-close">Hide</button>
+                </header>
+                <div class="journal-body">
+                    <img id="journal-image" src="assets/images/home-garden/ui/home-garden-tip-card.png" alt="Garden tip card">
+                    <div class="journal-copy">
+                        <p id="journal-text">Choose a pot, seed tray, hanging basket, or raised bed before you plant. Real gardening starts with the right container and drainage.</p>
+                        <div id="journal-meta" class="journal-meta"></div>
+                    </div>
+                </div>
+                <footer class="journal-footer">
+                    <img class="journal-ribbon" src="assets/images/home-garden/ui/home-garden-progress.png" alt="Progress ribbon">
+                    <div class="journal-progress-track"><span id="journal-progress"></span></div>
+                </footer>
+            </section>
+
+            <button id="journal-open" class="journal-chip hidden">Open Journal</button>
+        </main>
+
+        <footer class="garden-dock">
+            <div class="dock-tabs" id="dock-tabs">
+                <button class="dock-tab active" data-panel="panel-environments">Environments</button>
+                <button class="dock-tab" data-panel="panel-containers">Containers</button>
+                <button class="dock-tab" data-panel="panel-seeds">Seeds</button>
+                <button class="dock-tab" data-panel="panel-tools">Tools</button>
+                <button class="dock-tab" data-panel="panel-eco">Eco</button>
+                <button class="dock-tab" data-panel="panel-decor">Decor</button>
+            </div>
+
+            <div class="dock-panels">
+                <section class="dock-panel active" id="panel-environments"><div class="card-grid" id="env-grid"></div></section>
+                <section class="dock-panel" id="panel-containers"><div class="card-grid" id="container-grid"></div></section>
+                <section class="dock-panel" id="panel-seeds"><div class="card-grid" id="seed-grid"></div></section>
+                <section class="dock-panel" id="panel-tools"><div class="card-grid tools-grid" id="tool-grid"></div></section>
+                <section class="dock-panel" id="panel-eco"><div class="card-grid" id="eco-grid"></div></section>
+                <section class="dock-panel" id="panel-decor"><div class="card-grid" id="decor-grid"></div></section>
+            </div>
+        </footer>
+    </div>
+
+    <div id="harvest-modal" class="overlay hidden">
+        <div class="modal-card">
+            <img id="harvest-stamp" src="assets/images/home-garden/ui/home-garden-success-stamp.png" alt="Success stamp">
+            <h2 id="harvest-title">Harvest complete</h2>
+            <img id="harvest-image" src="" alt="Harvest crop">
+            <p id="harvest-copy">The crop has been harvested and the container stays ready for the next planting cycle.</p>
+            <button id="harvest-close" class="modal-button">Return to garden</button>
+        </div>
+    </div>
+
+    <div id="reference-modal" class="overlay hidden">
+        <div class="archive-shell">
+            <header class="archive-header">
+                <div>
+                    <span class="archive-kicker">Home Gardening Archive</span>
+                    <h2>Crop guides and eco how-tos</h2>
+                </div>
+                <button id="archive-close" class="modal-button">Close</button>
+            </header>
+            <div class="archive-tabs">
+                <button class="archive-tab active" data-archive-panel="archive-crops">Crop Guidebook</button>
+                <button class="archive-tab" data-archive-panel="archive-eco">Eco Guidebook</button>
+            </div>
+            <section class="archive-panel active" id="archive-crops"><div id="archive-crop-grid" class="archive-grid"></div></section>
+            <section class="archive-panel" id="archive-eco"><div id="archive-eco-grid" class="archive-grid"></div></section>
+        </div>
+    </div>
+
+    <div id="hover-bubble" class="hover-bubble hidden"></div>
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/home-garden.js"></script>
+</body>
+</html>

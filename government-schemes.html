@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Schemes - Mountain Farm Game</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/schemes.css">
+</head>
+<body class="schemes-page">
+    <!-- Header with Navigation -->
+    <header class="schemes-page-header">
+        <div class="header-content">
+            <button onclick="window.location.href='index.html'" class="back-btn">
+                <span class="back-icon">←</span> Back to Farm
+            </button>
+            <div class="header-text">
+                <h1 class="page-title">🏛️ Government Help for Farmers</h1>
+                <p class="page-subtitle">Find money, loans, and support from government</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div class="schemes-container">
+        <!-- Sidebar for Filters -->
+        <aside class="filter-sidebar">
+            <!-- State Filter -->
+            <div class="filter-section">
+                <h3 class="filter-title">📍 Select State</h3>
+                <select id="state-filter" class="state-dropdown">
+                    <option value="all">All India</option>
+                    <option value="telangana">Telangana</option>
+                    <option value="karnataka">Karnataka</option>
+                    <option value="andhra">Andhra Pradesh</option>
+                    <option value="maharashtra">Maharashtra</option>
+                    <option value="tamil-nadu">Tamil Nadu</option>
+                </select>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-section">
+                <h3 class="filter-title">🏷️ Category</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-category="all">All Schemes</button>
+                    <button class="filter-btn" data-category="cash">💰 Cash Support</button>
+                    <button class="filter-btn" data-category="insurance">🛡️ Insurance</button>
+                    <button class="filter-btn" data-category="loan">🏦 Loans</button>
+                    <button class="filter-btn" data-category="landless">🌾 Landless Farmers</button>
+                    <button class="filter-btn" data-category="women">👩‍🌾 Women Farmers</button>
+                </div>
+            </div>
+
+            <!-- Gamification Box -->
+            <div class="gamification-box">
+                <h3 class="game-title">🎮 Your Progress</h3>
+                <div class="points-display">
+                    <span class="points-icon">🪙</span>
+                    <span class="points-value" id="total-points">0</span>
+                    <span class="points-label">Points</span>
+                </div>
+                <div class="progress-info">
+                    <p>Schemes Checked: <strong id="schemes-checked">0/20</strong></p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="challenge">
+                    <p class="challenge-text">🎯 Check 5 more schemes to earn <strong>50 bonus points!</strong></p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Schemes Content -->
+        <main class="schemes-main">
+            <!-- Search Bar -->
+            <div class="search-section">
+                <input type="text" id="scheme-search" class="search-input" placeholder="🔍 Type to search... (example: loan, money, insurance)">
+            </div>
+
+            <!-- Schemes Carousel -->
+            <div class="schemes-carousel-container">
+                <button class="carousel-nav prev-btn" id="prev-btn">
+                    <span class="nav-arrow">←</span>
+                </button>
+                
+                <div class="schemes-carousel-wrapper">
+                    <div id="schemes-carousel" class="schemes-carousel">
+                        <!-- Scheme Cards will be dynamically inserted here -->
+                    </div>
+                </div>
+                
+                <button class="carousel-nav next-btn" id="next-btn">
+                    <span class="nav-arrow">→</span>
+                </button>
+            </div>
+            
+            <!-- Carousel Indicators -->
+            <div class="carousel-indicators" id="carousel-indicators">
+                <!-- Dots will be dynamically inserted here -->
+            </div>
+
+            <!-- Global Quick Facts Row -->
+            <section class="quick-facts-strip">
+                <h2 class="quick-facts-heading">⚡ Quick Scheme Facts</h2>
+                <div class="quick-facts-row">
+                    <div class="quick-fact-card">
+                        <div class="quick-fact-icon">💳</div>
+                        <div class="quick-fact-text">
+                            <div class="quick-fact-label">KCC Thumb Rule</div>
+                            <div class="quick-fact-desc">Use Kisan Credit Card only for real farm inputs. Repay after harvest to keep interest at 4%.</div>
+                        </div>
+                    </div>
+
+                    <div class="quick-fact-card">
+                        <div class="quick-fact-icon">🛡️</div>
+                        <div class="quick-fact-text">
+                            <div class="quick-fact-label">Insurance Memory Trick</div>
+                            <div class="quick-fact-desc">Crop insurance must be taken within 2 weeks of sowing. Take a photo of your field as proof.</div>
+                        </div>
+                    </div>
+
+                    <div class="quick-fact-card">
+                        <div class="quick-fact-icon">🏦</div>
+                        <div class="quick-fact-text">
+                            <div class="quick-fact-label">Loan Safety Rule</div>
+                            <div class="quick-fact-desc">Keep total EMI below 40% of expected farm income. If more, reduce loan or increase tenure.</div>
+                        </div>
+                    </div>
+
+                    <div class="quick-fact-card">
+                        <div class="quick-fact-icon">🌱</div>
+                        <div class="quick-fact-text">
+                            <div class="quick-fact-label">Soil Card Shortcut</div>
+                            <div class="quick-fact-desc">Once you get a Soil Health Card, write N-P-K dose on a sticker and keep it on your fertilizer bag.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Help Button (Floating) -->
+    <button class="floating-help-btn" id="help-btn">
+        <span class="help-icon">❓</span>
+        <span class="help-text">Help</span>
+    </button>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>How to Use Government Schemes</h2>
+            <div class="help-steps">
+                <div class="help-step">
+                    <span class="step-number">1</span>
+                    <p><strong>Select Your State:</strong> Choose your state from the dropdown to see schemes available in your region.</p>
+                </div>
+                <div class="help-step">
+                    <span class="step-number">2</span>
+                    <p><strong>Browse Schemes:</strong> Look through different government schemes. Each card shows what you get, who can apply, and how to apply.</p>
+                </div>
+                <div class="help-step">
+                    <span class="step-number">3</span>
+                    <p><strong>Check Eligibility:</strong> Click "Check Eligibility" button to see if you qualify for that scheme.</p>
+                </div>
+                <div class="help-step">
+                    <span class="step-number">4</span>
+                    <p><strong>Earn Points:</strong> Get +20 points for each scheme you check! Collect points to unlock rewards in the game.</p>
+                </div>
+                <div class="help-step">
+                    <span class="step-number">5</span>
+                    <p><strong>Apply:</strong> If eligible, click "Apply Now" to visit the government website and complete your application.</p>
+                </div>
+            </div>
+            <button class="modal-close-btn">Got It!</button>
+        </div>
+    </div>
+
+    <!-- Eligibility Check Modal -->
+    <div id="eligibility-modal" class="modal">
+        <div class="modal-content eligibility-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="eligibility-scheme-name"></h2>
+            <div id="eligibility-questions" class="eligibility-questions">
+                <!-- Questions will be dynamically inserted -->
+            </div>
+            <button id="check-eligibility-btn" class="check-btn">Check My Eligibility</button>
+            <div id="eligibility-result" class="eligibility-result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="js/schemes.js"></script>
+</body>
+</html>

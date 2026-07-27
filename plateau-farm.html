@@ -3,276 +3,317 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plateau Farm - Mountain Farm Game</title>
+    <title>Plateau Tableland Farm - Mountain Farm Game</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/farm-pages.css">
+    <script src="js/utils.js"></script>
+    <script src="js/farm-base.js?v=20250924-01"></script>
+    <script src="js/plateau-farm.js"></script>
 </head>
 <body class="farm-page">
     <div id="farm-container">
-        <!-- Top Navigation Bar -->
-        <header id="farm-header">
-            <div class="nav-left">
-                <button id="back-btn" class="nav-btn">
+        <!-- Main Farming Area with single background layer (Full Screen) -->
+        <main id="farming-area" class="three-layer-fullscreen">
+            <!-- Plateau soil background fills the whole center area -->
+            <div class="soil-farming-layer">
+                <div class="soil-base">
+                    <img src="assets/images/environment/Plateau-soil-bg.png" alt="Plateau Tableland Soil" class="soil-background">
+                </div>
+
+                <!-- Farming Plot Grid Overlay (3 x 6 like Alluvial) -->
+                <div class="farming-grid-overlay">
+                    <!-- Row 1: Slightly drier edge -->
+                    <div class="farming-plot" data-row="1" data-col="1"></div>
+                    <div class="farming-plot" data-row="1" data-col="2"></div>
+                    <div class="farming-plot" data-row="1" data-col="3"></div>
+                    <div class="farming-plot" data-row="1" data-col="4"></div>
+                    <div class="farming-plot" data-row="1" data-col="5"></div>
+                    <div class="farming-plot" data-row="1" data-col="6"></div>
+
+                    <!-- Row 2: Central plateau fields -->
+                    <div class="farming-plot" data-row="2" data-col="1"></div>
+                    <div class="farming-plot" data-row="2" data-col="2"></div>
+                    <div class="farming-plot" data-row="2" data-col="3"></div>
+                    <div class="farming-plot" data-row="2" data-col="4"></div>
+                    <div class="farming-plot" data-row="2" data-col="5"></div>
+                    <div class="farming-plot" data-row="2" data-col="6"></div>
+
+                    <!-- Row 3: Near pond / tank -->
+                    <div class="farming-plot" data-row="3" data-col="1"></div>
+                    <div class="farming-plot" data-row="3" data-col="2"></div>
+                    <div class="farming-plot" data-row="3" data-col="3"></div>
+                    <div class="farming-plot" data-row="3" data-col="4"></div>
+                    <div class="farming-plot" data-row="3" data-col="5"></div>
+                    <div class="farming-plot" data-row="3" data-col="6"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Left Sidebar: Tools and Crops -->
+        <aside id="left-sidebar" class="game-sidebar">
+            <!-- Header Section -->
+            <div class="sidebar-header">
+                <button id="back-btn" class="back-button">
                     <span>🏠</span> Back to Mountain
                 </button>
-                <h1 class="farm-title">🌾 Plateau Farm</h1>
+                <h2 class="farm-title">🌾 Plateau Tableland Farm</h2>
             </div>
-            
-            <div class="nav-center">
-                <div class="resources-display">
-                    <div class="resource">
-                        <img src="assets/images/ui/icons/seeds-icon.png" alt="Seeds">
-                        <span id="seeds-count">1000</span>
-                    </div>
-                    <div class="resource">
-                        <img src="assets/images/ui/currency/coin.png" alt="Coins">
-                        <span id="coins-count">50</span>
-                    </div>
-                    <div class="resource water">
-                        <span>💧</span>
-                        <span id="water-count">75</span>
-                    </div>
+
+            <!-- Sidebar Utility -->
+            <div class="resources-section compact">
+                <div class="resource-note">Live seeds, coins, water, and soil stats are shown on the right panel.</div>
+                <div class="resource-actions">
+                    <a href="marketplace.html" class="sidebar-mini-link">Marketplace</a>
+                    <a href="mentor.html" class="sidebar-mini-link">Mentor</a>
+                </div>
+                <div class="resource-item action-row">
+                    <button id="reset-plots-btn" class="reset-button">Reset Plots &amp; Parameters</button>
                 </div>
             </div>
-            
-            <div class="nav-right">
-                <div class="season-weather">
-                    <span class="season">🌱 Spring</span>
-                    <span class="weather">☀️ 24°C</span>
+
+            <!-- Crops Section (Plateau-only crops) -->
+            <div class="sidebar-section">
+                <h3 class="section-title">🌾 PLATEAU CROPS</h3>
+                <div class="crop-grid-sidebyside">
+                    <button class="crop-btn-sidebyside active" data-crop="wheat">
+                        <img class="crop-seed-img" src="assets/images/crops/plateau-wheat-icon.png" alt="Wheat"/>
+                        <div class="crop-details">
+                            <span class="crop-name-sb">Wheat</span>
+                            <span class="crop-price-sb">₹25/kg</span>
+                        </div>
+                    </button>
+                    <button class="crop-btn-sidebyside" data-crop="barley">
+                        <img class="crop-seed-img" src="assets/images/crops/plateau-barley-icon.png" alt="Barley"/>
+                        <div class="crop-details">
+                            <span class="crop-name-sb">Barley</span>
+                            <span class="crop-price-sb">₹22/kg</span>
+                        </div>
+                    </button>
+                    <button class="crop-btn-sidebyside" data-crop="gram">
+                        <img class="crop-seed-img" src="assets/images/crops/plateau-gram-icon.png" alt="Gram"/>
+                        <div class="crop-details">
+                            <span class="crop-name-sb">Gram (Chickpea)</span>
+                            <span class="crop-price-sb">₹28/kg</span>
+                        </div>
+                    </button>
+                    <button class="crop-btn-sidebyside" data-crop="sunflower">
+                        <img class="crop-seed-img" src="assets/images/crops/plateau-sunflower-icon.png" alt="Sunflower"/>
+                        <div class="crop-details">
+                            <span class="crop-name-sb">Sunflower</span>
+                            <span class="crop-price-sb">₹35/kg</span>
+                        </div>
+                    </button>
+                    <button class="crop-btn-sidebyside" data-crop="cotton">
+                        <img class="crop-seed-img" src="assets/images/crops/plateau-cotton-icon.png" alt="Cotton"/>
+                        <div class="crop-details">
+                            <span class="crop-name-sb">Cotton</span>
+                            <span class="crop-price-sb">₹60/kg</span>
+                        </div>
+                    </button>
+                    <button class="crop-btn-sidebyside" data-crop="sorghum">
+                        <img class="crop-seed-img" src="assets/images/crops/plateau-sorghum-icon.png" alt="Sorghum"/>
+                        <div class="crop-details">
+                            <span class="crop-name-sb">Sorghum (Jowar)</span>
+                            <span class="crop-price-sb">₹20/kg</span>
+                        </div>
+                    </button>
                 </div>
             </div>
-        </header>
 
-        <!-- Main Farming Area -->
-        <main id="farming-area">
-            <!-- Left Tools Panel -->
-            <aside id="tools-panel">
-                <div class="panel-section">
-                    <h3 class="section-title">🛠️ FARMING TOOLS</h3>
-                    
-                    <div class="tool-grid">
-                        <button class="tool-btn active" data-tool="plow">
-                            <span class="tool-icon">🚜</span>
-                            <span class="tool-name">Plow</span>
-                        </button>
-                        
-                        <button class="tool-btn" data-tool="plant">
-                            <span class="tool-icon">🌱</span>
-                            <span class="tool-name">Plant</span>
-                        </button>
-                        
-                        <button class="tool-btn" data-tool="water">
-                            <span class="tool-icon">💧</span>
-                            <span class="tool-name">Water</span>
-                        </button>
-                        
-                        <button class="tool-btn" data-tool="harvest">
-                            <span class="tool-icon">🌾</span>
-                            <span class="tool-name">Harvest</span>
-                        </button>
-                        
-                        <button class="tool-btn" data-tool="fertilize">
-                            <span class="tool-icon">🌿</span>
-                            <span class="tool-name">Fertilize</span>
-                        </button>
-                        
-                        <button class="tool-btn" data-tool="inspect">
-                            <span class="tool-icon">🔍</span>
-                            <span class="tool-name">Inspect</span>
-                        </button>
-                    </div>
+            <!-- Action Tools -->
+            <div class="sidebar-section">
+                <h3 class="section-title">🛠️ ACTIONS</h3>
+                <div class="tool-grid">
+                    <button class="tool-btn active" data-tool="plant">
+                        <img class="tool-icon-img" src="assets/images/ui/icons/icon-plant.png" alt="Plant"/>
+                        <span class="tool-name">Plant</span>
+                    </button>
+                    <button class="tool-btn" data-tool="water">
+                        <img class="tool-icon-img" src="assets/images/ui/icons/icon-water.png" alt="Water"/>
+                        <span class="tool-name">Water</span>
+                    </button>
+                    <button class="tool-btn" data-tool="harvest">
+                        <img class="tool-icon-img" src="assets/images/ui/icons/icon-harvest.png" alt="Harvest"/>
+                        <span class="tool-name">Harvest</span>
+                    </button>
                 </div>
+            </div>
 
-                <div class="panel-section">
-                    <h3 class="section-title">🌾 PLATEAU CROPS</h3>
-                    
-                    <div class="crop-selection">
-                        <div class="crop-option active" data-crop="wheat">
-                            <img src="assets/images/crops/wheat-icon.png" alt="Wheat" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                            <span class="crop-emoji" style="display:none;">🌾</span>
-                            <div class="crop-info">
-                                <span class="crop-name">Wheat</span>
-                                <span class="crop-time">45 days</span>
-                                <span class="crop-price">₹25/kg</span>
-                            </div>
-                        </div>
-                        
-                        <div class="crop-option" data-crop="barley">
-                            <img src="assets/images/crops/barley-icon.png" alt="Barley" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                            <span class="crop-emoji" style="display:none;">🌾</span>
-                            <div class="crop-info">
-                                <span class="crop-name">Barley</span>
-                                <span class="crop-time">40 days</span>
-                                <span class="crop-price">₹22/kg</span>
-                            </div>
-                        </div>
-                        
-                        <div class="crop-option" data-crop="potato">
-                            <img src="assets/images/crops/potato-icon.png" alt="Potato" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                            <span class="crop-emoji" style="display:none;">🥔</span>
-                            <div class="crop-info">
-                                <span class="crop-name">Potato</span>
-                                <span class="crop-time">60 days</span>
-                                <span class="crop-price">₹18/kg</span>
-                            </div>
-                        </div>
-                        
-                        <div class="crop-option" data-crop="sunflower">
-                            <img src="assets/images/crops/sunflower-icon.png" alt="Sunflower" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                            <span class="crop-emoji" style="display:none;">🌻</span>
-                            <div class="crop-info">
-                                <span class="crop-name">Sunflower</span>
-                                <span class="crop-time">70 days</span>
-                                <span class="crop-price">₹35/kg</span>
-                            </div>
-                        </div>
-                    </div>
+            <!-- Fertilizer Category -->
+            <div class="sidebar-section">
+                <h3 class="section-title">🧪 FERTILIZER</h3>
+                <div class="tool-grid">
+                    <button class="tool-btn" data-tool="natural-fert">
+                        <span class="tool-icon">🍃</span>
+                        <span class="tool-name">Organic Mix</span>
+                    </button>
+                    <button class="tool-btn" data-tool="nitrogen">
+                        <span class="tool-icon">N</span>
+                        <span class="tool-name">Nitrogen</span>
+                    </button>
+                    <button class="tool-btn" data-tool="phosphorus">
+                        <span class="tool-icon">P</span>
+                        <span class="tool-name">Phosphorus</span>
+                    </button>
+                    <button class="tool-btn" data-tool="potassium">
+                        <span class="tool-icon">K</span>
+                        <span class="tool-name">Potassium</span>
+                    </button>
                 </div>
+            </div>
 
-                <div class="panel-section">
-                    <h3 class="section-title">📊 PLATEAU STATS</h3>
-                    
-                    <div class="stat-item">
-                        <label>Soil Moisture:</label>
-                        <div class="stat-bar">
-                            <div class="stat-fill" style="width: 65%"></div>
-                        </div>
-                        <span>65%</span>
-                    </div>
-                    
-                    <div class="stat-item">
-                        <label>Fertility:</label>
-                        <div class="stat-bar">
-                            <div class="stat-fill fertility" style="width: 80%"></div>
-                        </div>
-                        <span>80%</span>
-                    </div>
-                    
-                    <div class="stat-item">
-                        <label>pH Level:</label>
-                        <div class="stat-bar">
-                            <div class="stat-fill ph" style="width: 70%"></div>
-                        </div>
-                        <span>6.8</span>
-                    </div>
+            <!-- Sustainable Assets -->
+            <div class="sidebar-section">
+                <h3 class="section-title">🌿 SUSTAINABLE ASSETS</h3>
+                <div class="tool-grid">
+                    <button class="tool-btn" data-tool="asset-compost">
+                        <span class="tool-icon">♻️</span>
+                        <span class="tool-name">Compost Pit</span>
+                    </button>
+                    <button class="tool-btn" data-tool="asset-mulch">
+                        <span class="tool-icon">🪵</span>
+                        <span class="tool-name">Mulch Cover</span>
+                    </button>
+                    <button class="tool-btn" data-tool="asset-drip">
+                        <span class="tool-icon">💧➡️</span>
+                        <span class="tool-name">Drip Irrigation</span>
+                    </button>
+                    <button class="tool-btn" data-tool="asset-rainwater">
+                        <span class="tool-icon">🛢️</span>
+                        <span class="tool-name">Farm Pond Tank</span>
+                    </button>
+                    <button class="tool-btn" data-tool="asset-solar">
+                        <span class="tool-icon">🔆</span>
+                        <span class="tool-name">Solar Pump</span>
+                    </button>
+                    <button class="tool-btn" data-tool="asset-wind">
+                        <span class="tool-icon">🌬️</span>
+                        <span class="tool-name">Wind Turbine</span>
+                    </button>
+                    <button class="tool-btn" data-tool="asset-biogas">
+                        <span class="tool-icon">🔥</span>
+                        <span class="tool-name">Biogas Unit</span>
+                    </button>
+                    <button class="tool-btn" data-tool="asset-trees">
+                        <span class="tool-icon">🌳</span>
+                        <span class="tool-name">Shelter Belt Trees</span>
+                    </button>
+                    <button class="tool-btn" data-tool="asset-remove">
+                        <span class="tool-icon">🗑️</span>
+                        <span class="tool-name">Remove Asset</span>
+                    </button>
                 </div>
-            </aside>
+            </div>
+        </aside>
 
-            <!-- Center Farm Plot Grid -->
-            <section id="farm-plot">
-                <div class="plot-grid">
-                    <!-- 6x4 grid of farm plots for plateau farming -->
-                    <!-- Row 1 -->
-                    <div class="farm-cell" data-row="0" data-col="0"></div>
-                    <div class="farm-cell" data-row="0" data-col="1"></div>
-                    <div class="farm-cell" data-row="0" data-col="2"></div>
-                    <div class="farm-cell" data-row="0" data-col="3"></div>
-                    <div class="farm-cell" data-row="0" data-col="4"></div>
-                    <div class="farm-cell" data-row="0" data-col="5"></div>
-                    
-                    <!-- Row 2 -->
-                    <div class="farm-cell" data-row="1" data-col="0"></div>
-                    <div class="farm-cell" data-row="1" data-col="1"></div>
-                    <div class="farm-cell" data-row="1" data-col="2"></div>
-                    <div class="farm-cell" data-row="1" data-col="3"></div>
-                    <div class="farm-cell" data-row="1" data-col="4"></div>
-                    <div class="farm-cell" data-row="1" data-col="5"></div>
-                    
-                    <!-- Row 3 -->
-                    <div class="farm-cell" data-row="2" data-col="0"></div>
-                    <div class="farm-cell" data-row="2" data-col="1"></div>
-                    <div class="farm-cell" data-row="2" data-col="2"></div>
-                    <div class="farm-cell" data-row="2" data-col="3"></div>
-                    <div class="farm-cell" data-row="2" data-col="4"></div>
-                    <div class="farm-cell" data-row="2" data-col="5"></div>
-                    
-                    <!-- Row 4 -->
-                    <div class="farm-cell" data-row="3" data-col="0"></div>
-                    <div class="farm-cell" data-row="3" data-col="1"></div>
-                    <div class="farm-cell" data-row="3" data-col="2"></div>
-                    <div class="farm-cell" data-row="3" data-col="3"></div>
-                    <div class="farm-cell" data-row="3" data-col="4"></div>
-                    <div class="farm-cell" data-row="3" data-col="5"></div>
-                </div>
-            </section>
-
-            <!-- Right Info Panel -->
-            <aside id="info-panel">
-                <div class="panel-section">
-                    <h3 class="section-title">📝 PLATEAU FARMING GUIDE</h3>
-                    
-                    <div class="info-content">
-                        <div class="tip-card">
-                            <h4>🌾 Best Crops for Plateau</h4>
-                            <p>Wheat and barley thrive in plateau soil. The good drainage and moderate climate make it ideal for grain cultivation.</p>
+        <!-- Right Sidebar: Game Info and Stats -->
+        <aside id="right-sidebar" class="game-sidebar">
+            <!-- Farm Status -->
+            <div class="sidebar-section">
+                <h3 class="section-title">🌾 FARM STATUS</h3>
+                <div class="status-grid">
+                    <div class="status-card">
+                        <span class="status-icon">💧</span>
+                        <div class="status-info">
+                            <span class="status-label">Water (Plateau Wells)</span>
+                            <span class="status-value" id="param-groundwater">65%</span>
                         </div>
-                        
-                        <div class="tip-card">
-                            <h4>💧 Water Management</h4>
-                            <p>Plateau areas need efficient irrigation. Consider drip irrigation to conserve water and improve crop yield.</p>
+                    </div>
+                    <div class="status-card">
+                        <span class="status-icon">🌱</span>
+                        <div class="status-info">
+                            <span class="status-label">Soil Health</span>
+                            <span class="status-value" id="param-health">0.75</span>
                         </div>
-                        
-                        <div class="tip-card">
-                            <h4>🌿 Soil Health</h4>
-                            <p>Add organic compost to maintain soil fertility. Crop rotation with legumes helps fix nitrogen naturally.</p>
+                    </div>
+                    <div class="status-card">
+                        <span class="status-icon">🧪</span>
+                        <div class="status-info">
+                            <span class="status-label">Soil pH</span>
+                            <span class="status-value" id="param-ph">6.8</span>
+                        </div>
+                    </div>
+                    <div class="status-card">
+                        <span class="status-icon">🌤️</span>
+                        <div class="status-info">
+                            <span class="status-label">Weather</span>
+                            <span class="status-value weather-value">🌤️ Normal</span>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="panel-section">
-                    <h3 class="section-title">📈 CURRENT SEASON</h3>
-                    
-                    <div class="season-info">
-                        <div class="season-card">
-                            <span class="season-icon">🌱</span>
-                            <div class="season-details">
-                                <h4>Spring Planting</h4>
-                                <p>Perfect time for sowing wheat and barley. Soil temperature is optimal for seed germination.</p>
-                                <div class="season-progress">
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" style="width: 30%"></div>
-                                    </div>
-                                    <span>Day 15 of 60</span>
-                                </div>
-                            </div>
+            <div class="sidebar-section">
+                <h3 class="section-title">🔔 ACTIVITY LOG</h3>
+                <div id="notification-container" class="sidebar-notification-log"></div>
+            </div>
+
+            <!-- Plot Growth Steps -->
+            <div class="sidebar-section">
+                <h3 class="section-title">📋 NEXT STEPS FOR THIS PLOT</h3>
+                <div id="growth-instructions">
+                    <div>Select a plateau plot to see what to do next for that crop on this flat tableland.</div>
+                </div>
+            </div>
+
+            <!-- Land Zones & Soil Type (Merged) -->
+            <div class="sidebar-section">
+                <h3 class="section-title">🗺️ LAND & SOIL</h3>
+                <div class="land-soil-merged">
+                    <div class="soil-type-header">
+                        <img class="soil-bg-icon" src="assets/images/environment/Plateau-soil-bg.png" alt="Plateau Tableland Soil"/>
+                        <span class="soil-name-compact">Plateau Tableland Soil</span>
+                    </div>
+                    <div class="soil-features-compact">
+                        <span class="feature-mini">✓ Flat Tableland</span>
+                        <span class="feature-mini">✓ Good Drainage</span>
+                        <span class="feature-mini">⚠ Windy Summers</span>
+                    </div>
+                    <div class="plot-legend-compact" style="margin-top: 12px;">
+                        <div class="legend-row">
+                            <div class="legend-dot river"></div>
+                            <span>Drier edge → Pulses & fodder</span>
+                        </div>
+                        <div class="legend-row">
+                            <div class="legend-dot fertile"></div>
+                            <span>Central fields → Wheat, barley</span>
+                        </div>
+                        <div class="legend-row">
+                            <div class="legend-dot valley"></div>
+                            <span>Near pond → Sunflower, vegetables</span>
                         </div>
                     </div>
-                </div>
-
-                <div class="panel-section">
-                    <h3 class="section-title">🏆 ACHIEVEMENTS</h3>
-                    
-                    <div class="achievement-list">
-                        <div class="achievement unlocked">
-                            <span class="achievement-icon">🌾</span>
-                            <div class="achievement-info">
-                                <span class="achievement-name">First Harvest</span>
-                                <span class="achievement-desc">Complete your first crop harvest</span>
-                            </div>
-                        </div>
-                        
-                        <div class="achievement locked">
-                            <span class="achievement-icon">🚜</span>
-                            <div class="achievement-info">
-                                <span class="achievement-name">Master Farmer</span>
-                                <span class="achievement-desc">Plant 100 crops</span>
-                            </div>
-                        </div>
-                        
-                        <div class="achievement locked">
-                            <span class="achievement-icon">🌿</span>
-                            <div class="achievement-info">
-                                <span class="achievement-name">Organic Expert</span>
-                                <span class="achievement-desc">Use only organic methods for a season</span>
-                            </div>
-                        </div>
+                    <div class="soil-best-mini" style="margin-top: 10px; color: #FFFACD; font-size: 12px;">
+                        <strong>Best For:</strong> Wheat, barley, potatoes, sunflower
                     </div>
                 </div>
-            </aside>
-        </main>
+            </div>
+
+            <!-- Plateau Soil Info -->
+            <div class="sidebar-section">
+                <h3 class="section-title">🧱 SOIL TYPE</h3>
+                <div class="soil-info-card">
+                    <div class="soil-name">Plateau Tableland Soil</div>
+                    <div class="soil-features">
+                        <div class="feature-badge">✓ Deep to Medium Depth</div>
+                        <div class="feature-badge">✓ Good Drainage</div>
+                        <div class="feature-badge">⚠ Dry Wind</div>
+                    </div>
+                    <div class="soil-best">
+                        <strong>Best For:</strong> Wheat, barley, pulses, oilseeds
+                    </div>
+                </div>
+            </div>
+
+            <!-- Farm News (Auto-updating, Full Width) -->
+            <div class="sidebar-section news-section-full">
+                <h3 class="section-title">📰 FARM NEWS</h3>
+                <div id="news-ticker" class="news-display-full">
+                    <span class="news-icon">📡</span>
+                    <span class="news-text" id="news-text">Cool dry winds this week: good for grain filling in wheat and barley.</span>
+                </div>
+            </div>
+        </aside>
     </div>
-
-    <script src="js/farm-base.js"></script>
-    <script src="js/plateau-farm.js"></script>
 </body>
 </html>

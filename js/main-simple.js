@@ -3,6 +3,10 @@
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Mountain Farm Game - Main Page Loaded');
     
+    // Load currency from localStorage
+    loadMainPageCurrency();
+    renderMarketPricePanel();
+    
     // Keep soil overlay aligned to the actual displayed image area
     alignSoilOverlayToImage();
     window.addEventListener('resize', alignSoilOverlayToImage);
@@ -30,25 +34,141 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize sustainability meters
     initializeSustainabilityMeters();
+
+    // Keep sidebar snapshots fresh while the player stays on home.
+    setInterval(() => {
+        loadMainPageCurrency();
+        renderMarketPricePanel();
+    }, 2500);
 });
+
+function loadFarmSnapshot() {
+    try {
+        const saved = localStorage.getItem('farmGameState');
+        return saved ? JSON.parse(saved) : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function formatCropName(cropId) {
+    return String(cropId || '')
+        .replace(/_/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function renderSeedLedger() {
+    const list = document.getElementById('seed-stock-list');
+    if (!list) return;
+    const snap = loadFarmSnapshot();
+    const stock = (snap && snap.cropSeedStock) ? snap.cropSeedStock : null;
+
+    list.innerHTML = '';
+    if (!stock) {
+        list.innerHTML = '<div class="seed-stock-item"><span>Open a farm page once to initialize seed data.</span><strong>--</strong></div>';
+        return;
+    }
+
+    const rows = Object.keys(stock)
+        .map(cropId => ({ cropId, qty: Math.max(0, Math.round(stock[cropId] || 0)) }))
+        .filter(row => row.qty > 0)
+        .sort((a, b) => b.qty - a.qty)
+        .slice(0, 8);
+
+    if (rows.length === 0) {
+        list.innerHTML = '<div class="seed-stock-item"><span>No seeds in stock</span><strong>0</strong></div>';
+        return;
+    }
+
+    rows.forEach(row => {
+        const item = document.createElement('div');
+        item.className = 'seed-stock-item';
+        item.innerHTML = `<span>${formatCropName(row.cropId)}</span><strong>${row.qty}</strong>`;
+        list.appendChild(item);
+    });
+}
+
+function renderMarketPricePanel() {
+    const wrap = document.getElementById('market-price-list');
+    if (!wrap) return;
+
+    const snap = loadFarmSnapshot();
+    const priceMap = (snap && snap.priceMap) ? snap.priceMap : null;
+    if (!priceMap || Object.keys(priceMap).length === 0) return;
+
+    const rows = Object.keys(priceMap)
+        .map(cropId => ({ cropId, price: Math.max(1, Math.round(priceMap[cropId] || 0)) }))
+        .sort((a, b) => b.price - a.price)
+        .slice(0, 3);
+
+    if (rows.length === 0) return;
+
+    wrap.innerHTML = '';
+    rows.forEach((row, index) => {
+        const trend = index === 0 ? 'up' : (index === rows.length - 1 ? 'down' : 'stable');
+        const trendIcon = trend === 'up' ? 'UP' : (trend === 'down' ? 'DOWN' : 'STABLE');
+        const el = document.createElement('div');
+        el.className = 'market-item';
+        el.innerHTML = `
+            <span class="crop-name">${formatCropName(row.cropId)}</span>
+            <span class="crop-price">₹${row.price}/kg</span>
+            <span class="price-trend ${trend}">${trendIcon}</span>
+        `;
+        wrap.appendChild(el);
+    });
+}
+
+// Load currency from localStorage
+function loadMainPageCurrency() {
+    const coins = localStorage.getItem('farmCoins') || 1000;
+    const gems = localStorage.getItem('farmGems') || 50;
+    const diamonds = localStorage.getItem('farmDiamonds') || 25;
+    
+    const coinsElement = document.getElementById('coins');
+    const gemsElement = document.getElementById('gems');
+    const diamondsElement = document.getElementById('diamonds');
+    
+    if (coinsElement) coinsElement.textContent = coins;
+    if (gemsElement) gemsElement.textContent = gems;
+    if (diamondsElement) diamondsElement.textContent = diamonds;
+}
 
 function setupSidebarInteractions() {
     // AI Mentor get advice button
     const getAdviceBtn = document.querySelector('.get-advice-btn');
     if (getAdviceBtn) {
+        const tipTextEl = document.querySelector('.tip-text');
+        const tips = [
+            "Rotate cereals with pulses or oilseeds every 2–3 years to keep soil disease and pests low.",
+            "Add 1–2 tonnes of well-decomposed farmyard manure per acre before sowing to improve soil.",
+            "On sloping land, make contour bunds or terraces so rainwater soaks in instead of washing soil away.",
+            "Irrigate in the early morning or late evening to reduce evaporation losses on hot days.",
+            "Do not sow all land with one crop – keep at least one portion under pulses or fodder for safety.",
+            "Most field crops grow best when soil pH is around 6.0–7.5; get a soil test done every 3 years.",
+            "Use drip or sprinkler where possible – farmers often save 30–50% water compared to flood irrigation.",
+            "Keep a simple notebook of dates: sowing, fertilizer, spray and irrigation – this helps plan next season better."
+        ];
+
         getAdviceBtn.addEventListener('click', function() {
-            const tips = [
-                "Consider crop rotation to improve soil health and reduce pest problems.",
-                "Use organic compost to increase soil nutrients naturally.",
-                "Plant cover crops during off-season to prevent soil erosion.",
-                "Monitor rainfall patterns to optimize irrigation timing.",
-                "Diversify crops to reduce market risk and improve ecosystem health.",
-                "Test your soil pH regularly - most crops prefer 6.0-7.0 range.",
-                "Use drip irrigation to conserve water and reduce disease.",
-                "Integrate livestock grazing to improve soil fertility naturally."
-            ];
-            const randomTip = tips[Math.floor(Math.random() * tips.length)];
-            document.querySelector('.tip-text').textContent = randomTip;
+            if (!tipTextEl) return;
+
+            let newTip = tipTextEl.textContent || '';
+            if (tips.length > 1) {
+                while (newTip === tipTextEl.textContent) {
+                    newTip = tips[Math.floor(Math.random() * tips.length)];
+                }
+            } else {
+                newTip = tips[0] || '';
+            }
+
+            tipTextEl.classList.remove('fade-in');
+            tipTextEl.classList.add('fade-out');
+
+            setTimeout(() => {
+                tipTextEl.textContent = newTip;
+                tipTextEl.classList.remove('fade-out');
+                tipTextEl.classList.add('fade-in');
+            }, 220);
         });
     }
 
@@ -79,13 +199,55 @@ function setupSidebarInteractions() {
         }
     });
 
-    // News items expandable
+    // News items expandable – use in-game notification instead of alerts
     const newsItems = document.querySelectorAll('.news-item.clickable');
     newsItems.forEach(item => {
         item.addEventListener('click', function() {
-            alert('Full news article would open here. Feature coming soon!');
+            const title = this.querySelector('h4') ? this.querySelector('h4').textContent : 'Farm news';
+            if (window.notify) {
+                window.notify.info(`${title} – detailed article view coming soon.`);
+            }
         });
     });
+
+    // Home farming news ticker (if present)
+    const newsTextEl = document.querySelector('.news-ticker-text');
+    if (newsTextEl) {
+        const headlines = [
+            'Monsoon tips: stagger sowing dates to spread risk.',
+            'Use drip irrigation to save up to 60% water.',
+            'Government MSP updates: check wheat and paddy rates.',
+            'Intercropping pulses can naturally fix nitrogen in soil.',
+            'Store grains only in dry, aerated silos to avoid spoilage.',
+            'Mulching keeps soil cool and reduces evaporation on hot days.',
+            'Organic matter in alluvial soils boosts water-holding capacity.',
+            'Rotate crops to break pest cycles and protect yields.',
+            'Use certified seeds from trusted sources for better germination.',
+            'Check today’s mandi prices before selling your harvest.'
+        ];
+
+        let currentIndex = 0;
+
+        const setHeadline = (index) => {
+            newsTextEl.textContent = headlines[index];
+        };
+
+        setHeadline(currentIndex);
+
+        const cycleHeadline = () => {
+            newsTextEl.classList.remove('fade-in');
+            newsTextEl.classList.add('fade-out');
+
+            setTimeout(() => {
+                currentIndex = (currentIndex + 1) % headlines.length;
+                setHeadline(currentIndex);
+                newsTextEl.classList.remove('fade-out');
+                newsTextEl.classList.add('fade-in');
+            }, 260);
+        };
+
+        setInterval(cycleHeadline, 9000);
+    }
 }
 
 function initializeSustainabilityMeters() {

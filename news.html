@@ -1,0 +1,737 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovation Hub // Agri-Tech News</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        :root {
+            --bg-dark: #090a0f;
+            --panel-bg: rgba(16, 18, 27, 0.95);
+            --border-glow: #00f3ff;
+            --text-main: #e0e6ed;
+            --text-muted: #a0b0c0;
+            --accent-tech: #00f3ff;
+            --accent-urban: #00ff66;
+            --accent-sustain: #ffb300;
+            --accent-research: #b500ff;
+            --accent-home: #ff6ec7;
+            --accent-climate: #4dd0ff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.08), transparent 30%),
+                radial-gradient(circle at 85% 30%, rgba(0, 255, 102, 0.05), transparent 30%);
+            color: var(--text-main);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hub-container {
+            width: 90vw;
+            max-width: 1300px;
+            height: 85vh;
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9), inset 0 0 15px rgba(0, 243, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hub-header {
+            padding: 15px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.15) 0%, transparent 100%);
+            flex-shrink: 0;
+            z-index: 2;
+        }
+
+        .hub-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 12px rgba(0, 243, 255, 0.8);
+        }
+
+        .hub-title span { color: var(--border-glow); }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 10;
+            pointer-events: auto;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 243, 255, 0.2);
+            border-color: var(--border-glow);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+
+        .hub-body {
+            display: flex;
+            flex: 1;
+            height: calc(100% - 65px);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: rgba(0, 0, 0, 0.6);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 50; /* critical for clicks */
+        }
+
+        .filter-btn {
+            padding: 16px 25px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: left;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 100; /* critical for clicks */
+            pointer-events: auto;
+        }
+
+        .filter-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            padding-left: 30px;
+        }
+
+        .filter-btn.active {
+            color: #ffffff;
+            background: rgba(0, 243, 255, 0.1);
+            border-left: 4px solid var(--border-glow);
+        }
+
+        .filter-btn[data-filter="tech"].active { border-left-color: var(--accent-tech); background: color-mix(in srgb, var(--accent-tech) 10%, transparent); }
+        .filter-btn[data-filter="urban"].active { border-left-color: var(--accent-urban); background: color-mix(in srgb, var(--accent-urban) 10%, transparent); }
+        .filter-btn[data-filter="home"].active { border-left-color: var(--accent-home); background: color-mix(in srgb, var(--accent-home) 10%, transparent); }
+        .filter-btn[data-filter="sustain"].active { border-left-color: var(--accent-sustain); background: color-mix(in srgb, var(--accent-sustain) 10%, transparent); }
+        .filter-btn[data-filter="climate"].active { border-left-color: var(--accent-climate); background: color-mix(in srgb, var(--accent-climate) 10%, transparent); }
+        .filter-btn[data-filter="research"].active { border-left-color: var(--accent-research); background: color-mix(in srgb, var(--accent-research) 10%, transparent); }
+
+        .content-area {
+            flex: 1;
+            padding: 25px; /* Reduced extra space */
+            overflow-y: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px; /* Reduced extra space */
+            align-items: start;
+        }
+
+        .content-area::-webkit-scrollbar { width: 8px; }
+        .content-area::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+        .content-area::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 4px; }
+        .content-area::-webkit-scrollbar-thumb:hover { background: var(--border-glow); }
+
+        .news-card {
+            background: rgba(30, 35, 45, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 220px; /* Explicit height lock so it NEVER squishes */
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            background: rgba(45, 50, 65, 0.95);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .news-card[data-category="tech"] { --card-accent: var(--accent-tech); }
+        .news-card[data-category="urban"] { --card-accent: var(--accent-urban); }
+        .news-card[data-category="home"] { --card-accent: var(--accent-home); }
+        .news-card[data-category="sustain"] { --card-accent: var(--accent-sustain); }
+        .news-card[data-category="climate"] { --card-accent: var(--accent-climate); }
+        .news-card[data-category="research"] { --card-accent: var(--accent-research); }
+
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--card-accent);
+            border-radius: 8px 0 0 8px;
+            box-shadow: 0 0 10px var(--card-accent);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--card-accent);
+            border: 1px solid var(--card-accent);
+        }
+
+        .date {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-family: monospace;
+            background: rgba(0,0,0,0.4);
+            padding: 2px 6px;
+            border-radius: 4px; 
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+            line-height: 1.3;
+            display: block !important;
+            visibility: visible !important;
+        }
+
+        .card-content {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            flex: 1;
+            display: block !important;
+            visibility: visible !important;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            font-size: 12px;
+            color: var(--card-accent);
+            font-weight: bold;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animated-card {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+        /* Modal for View Details */
+        .hidden {
+            display: none !important;
+        }
+
+        .news-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .news-modal-content {
+            background: rgba(15, 18, 28, 0.98);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            padding: 24px 28px;
+            width: min(600px, 90vw);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        }
+
+        .news-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .news-modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+            color: #ffffff;
+        }
+
+        .news-modal-close {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .news-modal-body {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+    
+        /* Background Animations */
+        .ambient-visuals {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .data-line {
+            position: absolute;
+            width: 1px;
+            height: 100vh;
+            background: rgba(255,255,255,0.03);
+            top: 0;
+        }
+
+        .data-stream {
+            position: absolute;
+            width: 3px;
+            left: -1px;
+            background: linear-gradient(to bottom, transparent, var(--border-glow), transparent);
+            animation: dataFall 5s infinite;
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--border-glow);
+        }
+
+        @keyframes dataFall {
+            0% { top: -20%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 120%; opacity: 0; }
+        }
+
+        .floating-hex {
+            position: absolute;
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            width: 50px;
+            height: 58px;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            animation: floatHex infinite ease-in-out alternate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: rgba(0,243,255,0.3);
+            font-family: monospace;
+            backdrop-filter: blur(2px);
+        }
+
+        .floating-hex.green {
+            border-color: rgba(0, 255, 102, 0.15);
+            color: rgba(0, 255, 102, 0.3);
+            box-shadow: inset 0 0 15px rgba(0, 255, 102, 0.05);
+        }
+        
+        .floating-hex.amber {
+            border-color: rgba(255, 179, 0, 0.15);
+            color: rgba(255, 179, 0, 0.3);
+            box-shadow: inset 0 0 15px rgba(255, 179, 0, 0.05);
+        }
+
+        @keyframes floatHex {
+            0% { transform: translateY(0px) rotate(0deg) scale(1); }
+            100% { transform: translateY(-40px) rotate(20deg) scale(1.1); }
+        }
+</style>
+</head>
+<body>
+<div class="ambient-visuals">
+    <div class="data-line" style="left: 4%;">
+        <div class="data-stream" style="height: 15vh; animation-duration: 4s; animation-delay: 0s;"></div>
+    </div>
+    <div class="data-line" style="left: 8%;">
+        <div class="data-stream" style="height: 8vh; animation-duration: 6s; animation-delay: 2s; --border-glow: var(--accent-urban)"></div>
+    </div>
+    <div class="floating-hex" style="left: 5%; top: 15%; animation-duration: 8s;">SYS</div>
+    <div class="floating-hex green" style="left: 2%; top: 55%; animation-duration: 10s; animation-delay: 1s;">AG</div>
+    <div class="floating-hex amber" style="left: 7%; top: 80%; animation-duration: 7s;">84</div>
+
+    <div class="data-line" style="right: 4%;">
+        <div class="data-stream" style="height: 12vh; animation-duration: 5s; animation-delay: 1s;"></div>
+    </div>
+    <div class="data-line" style="right: 8%;">
+        <div class="data-stream" style="height: 20vh; animation-duration: 7s; animation-delay: 3s; --border-glow: var(--accent-research)"></div>
+    </div>
+    <div class="data-line" style="right: 12%;">
+        <div class="data-stream" style="height: 10vh; animation-duration: 4.5s; animation-delay: 4s; --border-glow: var(--accent-sustain)"></div>
+    </div>
+    <div class="floating-hex amber" style="right: 5%; top: 25%; animation-duration: 9s;">IO</div>
+    <div class="floating-hex" style="right: 3%; top: 45%; animation-duration: 6s; animation-delay: 2s;">10</div>
+    <div class="floating-hex green" style="right: 7%; top: 70%; animation-duration: 11s;">AI</div>
+</div>
+
+
+<div class="hub-container">
+    <div class="hub-header">
+        <div class="hub-title"><span>⎈</span> BHARAT AGRI-INNOVATION HUB</div>
+        <button class="back-btn" onclick="window.location.href='index.html'">⏏ Return</button>
+    </div>
+
+    <div class="hub-body">
+        <div class="sidebar" id="sidebar-filters">
+            <button class="filter-btn active" data-filter="all">🌐 All Innovations</button>
+            <button class="filter-btn" data-filter="tech">🛰️ Tech & AI</button>
+            <button class="filter-btn" data-filter="urban">🏢 Urban Farming</button>
+            <button class="filter-btn" data-filter="home">🏡 Home Gardening</button>
+            <button class="filter-btn" data-filter="sustain">♻️ Sustainable Shifts</button>
+            <button class="filter-btn" data-filter="climate">🌦️ Climate Resilience</button>
+            <button class="filter-btn" data-filter="research">🔬 Research & Dev</button>
+        </div>
+
+        <div class="content-area">
+            <div class="news-grid" id="news-grid">
+                
+                <div class="news-card" data-category="tech">
+                    <div class="card-header"><span class="badge">Tech & AI</span><span class="date">ARCHIVE // DRONE-01</span></div>
+                    <h3 class="card-title">Kisan Drones: Precision Spraying</h3>
+                    <div class="card-content">Farmers are utilizing autonomous drones for precise pesticide application and multispectral crop monitoring, targeting inputs exactly where needed and reducing runoff by 30%.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="tech">
+                    <div class="card-header"><span class="badge">Tech & AI</span><span class="date">ARCHIVE // AI-42</span></div>
+                    <h3 class="card-title">AI Crop Doctors via WhatsApp</h3>
+                    <div class="card-content">By simply uploading a photo of a diseased leaf to WhatsApp, Indian farmers receive instantaneous, localized AI diagnostics, saving millions of tons of produce from late-stage pest attacks.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="tech">
+                    <div class="card-header"><span class="badge">Tech & AI</span><span class="date">ARCHIVE // IOT-09</span></div>
+                    <h3 class="card-title">IoT Smart Irrigation Systems</h3>
+                    <div class="card-content">Solar-powered sensors monitor real-time soil moisture and micro-weather continuously. Connected to water pumps, they automate irrigation strictly based on plant need, drastically conserving groundwater.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="tech">
+                    <div class="card-header"><span class="badge">Tech & AI</span><span class="date">ARCHIVE // STK-01</span></div>
+                    <h3 class="card-title">The India Digital Agri-Stack</h3>
+                    <div class="card-content">The Agri-Stack provides farmers with a unique digital ID linked to land parcels. This reduces paperwork for farm loans and accurately targets crop insurance payouts using satellite verification.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="urban">
+                    <div class="card-header"><span class="badge">Urban Farming</span><span class="date">ARCHIVE // HYD-04</span></div>
+                    <h3 class="card-title">Rise of Balcony Hydroponics</h3>
+                    <div class="card-content">Severe space constraints in cities like Mumbai have sparked a boom in vertical hydroponic kits. Urban dwellers harvest organic lettuce and cherry tomatoes using automated nutrient-film techniques.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="urban">
+                    <div class="card-header"><span class="badge">Urban Farming</span><span class="date">ARCHIVE // VRT-12</span></div>
+                    <h3 class="card-title">Vertical Farm Startups</h3>
+                    <div class="card-content">Abandoned warehouses in Delhi and Hyderabad are turning into high-yield vertical farms. Using custom LED recipes and aeroponics, these facilities use 90% less water and zero pesticides.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="urban">
+                    <div class="card-header"><span class="badge">Urban Farming</span><span class="date">ARCHIVE // AQU-03</span></div>
+                    <h3 class="card-title">Rooftop Aquaponics Systems</h3>
+                    <div class="card-content">A growing trend in Kerala is circular rooftop aquaponics. Residents breed freshwater fish while nutrient-rich wastewater is pumped through gravel beds to grow organic vegetables.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="home">
+                    <div class="card-header"><span class="badge">Home Gardening</span><span class="date">ARCHIVE // HOME-01</span></div>
+                    <h3 class="card-title">DIY Microgreens Kits for Flats</h3>
+                    <div class="card-content">Affordable microgreen starter kits are helping apartment families in cities like Pune and Chennai grow nutrient-dense greens on windowsills with simple LED strips and cocopeat trays.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="home">
+                    <div class="card-header"><span class="badge">Home Gardening</span><span class="date">ARCHIVE // HOME-02</span></div>
+                    <h3 class="card-title">Municipal Compost-from-Kitchen Drives</h3>
+                    <div class="card-content">Several Indian cities now distribute compact home composters so residents can turn vegetable peels into rich manure, closing the loop between kitchen waste and terrace gardens.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="home">
+                    <div class="card-header"><span class="badge">Home Gardening</span><span class="date">ARCHIVE // HOME-03</span></div>
+                    <h3 class="card-title">School Kitchen Gardens Movement</h3>
+                    <div class="card-content">Across India, government and NGO programmes are setting up vegetable patches in school courtyards so children learn soil skills while supplying fresh produce to mid-day meals.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="home">
+                    <div class="card-header"><span class="badge">Home Gardening</span><span class="date">ARCHIVE // HOME-STUDIO</span></div>
+                    <h3 class="card-title">Open the Home Gardening Studio</h3>
+                    <div class="card-content">A new standalone section is being built for balcony, terrace, and kitchen gardening with original plants, sustainable assets, and educational cards.</div>
+                    <a href="home-garden.html" class="card-footer">Launch Home Gardening Studio →</a>
+                </div>
+
+                <div class="news-card" data-category="sustain">
+                    <div class="card-header"><span class="badge">Sustainable</span><span class="date">ARCHIVE // ECOL-09</span></div>
+                    <h3 class="card-title">The "Shree Anna" Movement</h3>
+                    <div class="card-content">Dryland farmers are pivoting away from water-intensive wheat. Cultivating climate-resilient supergrains like Jowar, Bajra, and Ragi requires minimal groundwater and virtually no synthetic fertilizers.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="sustain">
+                    <div class="card-header"><span class="badge">Sustainable</span><span class="date">ARCHIVE // BIO-11</span></div>
+                    <h3 class="card-title">Pusa Decomposer vs Stubble</h3>
+                    <div class="card-content">The 'Pusa Decomposer', a low-cost fungal microbial spray, rapidly degrades leftover crop stubble directly in the field, converting it into rich organic manure instead of toxic winter smoke.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="sustain">
+                    <div class="card-header"><span class="badge">Sustainable</span><span class="date">ARCHIVE // ZBNF-02</span></div>
+                    <h3 class="card-title">Zero Budget Natural Farming</h3>
+                    <div class="card-content">Following successful district pilots, marginal farmers are utilizing natural concoctions like Jivamrita (a ferment of cow dung, urine, jaggery) to stimulate soil microbiomes and drop chemical costs to near-zero.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="sustain">
+                    <div class="card-header"><span class="badge">Sustainable</span><span class="date">ARCHIVE // SOL-05</span></div>
+                    <h3 class="card-title">PM-KUSUM: Solarizing Grids</h3>
+                    <div class="card-content">The shift from polluting diesel water pumps to decentralized solar pumps empowers farmers. They gain energy independence for irrigation and actively sell surplus solar power back to the state grid.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="climate">
+                    <div class="card-header"><span class="badge">Climate Resilience</span><span class="date">ARCHIVE // CLIM-01</span></div>
+                    <h3 class="card-title">Climate-Smart Village Programmes</h3>
+                    <div class="card-content">ICAR and state universities are piloting climate-smart villages where farmers test drought-tolerant seeds, water-saving layouts, and crop diversification to adapt to erratic monsoons.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="climate">
+                    <div class="card-header"><span class="badge">Climate Resilience</span><span class="date">ARCHIVE // CLIM-02</span></div>
+                    <h3 class="card-title">Hyper-Local Weather Advisory SMS</h3>
+                    <div class="card-content">Using Doppler radar and block-level forecasts, agri-advisory services now send SMS alerts in local languages advising farmers exactly when to irrigate, spray, or harvest before a weather shift.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="research">
+                    <div class="card-header"><span class="badge">Research</span><span class="date">ARCHIVE // NANO-01</span></div>
+                    <h3 class="card-title">IFFCO Liquid Nano Urea</h3>
+                    <div class="card-content">A single half-liter bottle of Liquid Nano Urea is structurally capable of replacing a 45kg bag of granular urea, dramatically reducing logistics costs, preventing soil salinization, and stopping nitrogen runoff.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="research">
+                    <div class="card-header"><span class="badge">Research</span><span class="date">ARCHIVE // RES-14</span></div>
+                    <h3 class="card-title">Off-Grid Solar Cold Storage</h3>
+                    <div class="card-content">Historically, nearly 20% of Indian produce is lost to heat spoilage. Portable solar cold rooms deployed to remote farm gates keep vegetables crisp for days without grid electricity using thermal energy logs.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="research">
+                    <div class="card-header"><span class="badge">Research</span><span class="date">ARCHIVE // SEED-22</span></div>
+                    <h3 class="card-title">Flood-Resistant Rice Genes</h3>
+                    <div class="card-content">Scientists mapped the Sub1 gene into popular rice varieties like Swarna. These fortified plants can now survive complete submergence underwater for up to 14 days without yielding loss during flash floods.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+                <div class="news-card" data-category="research">
+                    <div class="card-header"><span class="badge">Research</span><span class="date">ARCHIVE // MAR-07</span></div>
+                    <h3 class="card-title">Commercial Seaweed Farms</h3>
+                    <div class="card-content">Deep-water seaweed farming techniques are empowering coastal communities. Processed seaweed extracts are proving to be exceptionally potent organic bio-stimulants for terrestrial land crops.</div>
+                    <div class="card-footer">View Details →</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="news-modal" class="news-modal hidden">
+    <div class="news-modal-content">
+        <div class="news-modal-header">
+            <h2 id="modal-title" class="news-modal-title"></h2>
+            <button class="news-modal-close" type="button">✕</button>
+        </div>
+        <div class="card-header" style="margin-bottom:8px;">
+            <span id="modal-category" class="badge"></span>
+            <span id="modal-date" class="date"></span>
+        </div>
+        <div id="modal-body" class="news-modal-body"></div>
+    </div>
+    
+</div>
+
+<script>
+    // Failsafe execution ensuring DOM is completely loaded
+    document.addEventListener("DOMContentLoaded", function() {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const newsCards = document.querySelectorAll('.news-card');
+        const modal = document.getElementById('news-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const modalCategory = document.getElementById('modal-category');
+        const modalDate = document.getElementById('modal-date');
+        const modalClose = document.querySelector('.news-modal-close');
+
+        function forceFilter(category) {
+            let visibleCount = 0;
+            
+            for (let i = 0; i < newsCards.length; i++) {
+                const card = newsCards[i];
+                const cardCat = card.getAttribute('data-category');
+                
+                // Clear animation
+                card.style.animation = 'none';
+                card.classList.remove('animated-card');
+                card.offsetHeight; // trigger reflow
+                
+                if (category === 'all' || cardCat === category) {
+                    card.style.display = 'flex'; // absolutely enforce block rendering
+                    card.style.animationDelay = (visibleCount * 0.05) + 's';
+                    card.classList.add('animated-card');
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none'; // absolutely enforce hiding
+                }
+            }
+        }
+
+        // Attach clicks safely
+        for (let i = 0; i < filterBtns.length; i++) {
+            filterBtns[i].onclick = function(e) {
+                const btn = e.currentTarget;
+                
+                for (let j = 0; j < filterBtns.length; j++) {
+                    filterBtns[j].classList.remove('active');
+                }
+                btn.classList.add('active');
+                
+                forceFilter(btn.getAttribute('data-filter'));
+            };
+        }
+
+        // View Details modal
+        function openModalFromCard(card) {
+            const titleEl = card.querySelector('.card-title');
+            const bodyEl = card.querySelector('.card-content');
+            const badgeEl = card.querySelector('.badge');
+            const dateEl = card.querySelector('.date');
+
+            if (!titleEl || !bodyEl) return;
+
+            modalTitle.textContent = titleEl.textContent;
+            modalBody.textContent = bodyEl.textContent;
+
+            if (badgeEl) {
+                modalCategory.textContent = badgeEl.textContent;
+                modalCategory.style.borderColor = window.getComputedStyle(badgeEl).borderColor;
+                modalCategory.style.color = window.getComputedStyle(badgeEl).color;
+            } else {
+                modalCategory.textContent = '';
+            }
+
+            if (dateEl) {
+                modalDate.textContent = dateEl.textContent;
+            } else {
+                modalDate.textContent = '';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        const detailButtons = document.querySelectorAll('.news-card .card-footer');
+        for (let i = 0; i < detailButtons.length; i++) {
+            detailButtons[i].onclick = function(e) {
+                e.stopPropagation();
+                const card = this.closest('.news-card');
+                if (card) {
+                    openModalFromCard(card);
+                }
+            };
+        }
+
+        if (modalClose) {
+            modalClose.onclick = function() {
+                modal.classList.add('hidden');
+            };
+        }
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                modal.classList.add('hidden');
+            }
+        });
+
+        // Init
+        forceFilter('all');
+    });
+</script>
+
+</body>
+</html>
+
+

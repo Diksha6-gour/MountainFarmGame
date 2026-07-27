@@ -5,9 +5,28 @@
     margin: 0;
     padding: 0;
     font-family: 'Arial', sans-serif;
-    background: linear-gradient(135deg, #87CEEB 0%, #98FB98 100%);
+    background:
+        radial-gradient(circle at 10% 0%, rgba(255, 215, 128, 0.18) 0, transparent 55%),
+        radial-gradient(circle at 90% 100%, rgba(155, 81, 224, 0.22) 0, transparent 60%),
+        radial-gradient(circle at 0 100%, rgba(255, 255, 255, 0.04) 0, transparent 55%),
+        linear-gradient(135deg, #020207 0%, #050510 45%, #020207 100%);
     height: 100vh;
     overflow: hidden;
+}
+
+@keyframes floatCardFarm {
+    0% {
+        transform: translateY(0);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+    }
+    50% {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95);
+    }
+    100% {
+        transform: translateY(0);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+    }
 }
 
 #farm-container {
@@ -22,13 +41,17 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: linear-gradient(45deg, rgba(139, 69, 19, 0.95), rgba(160, 82, 45, 0.95));
+    background:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.10) 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(255, 214, 102, 0.26) 0, transparent 60%),
+        linear-gradient(135deg, #050510, #101021 45%, #090717 100%);
     backdrop-filter: blur(10px);
-    border-bottom: 3px solid #654321;
+    border-bottom: 3px solid rgba(255, 214, 102, 0.9);
     padding: 15px 30px;
     height: 80px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 14px 45px rgba(0, 0, 0, 0.85);
     z-index: 100;
+    animation: floatCardFarm 9s ease-in-out infinite alternate;
 }
 
 .nav-left {
@@ -41,9 +64,10 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: linear-gradient(45deg, #228B22, #32CD32);
+    background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.25) 0, transparent 55%),
+                linear-gradient(135deg, #f9a825, #ffeb3b);
     color: white;
-    border: 2px solid #1C5F1C;
+    border: 2px solid rgba(255, 255, 255, 0.85);
     border-radius: 25px;
     padding: 10px 20px;
     font-weight: bold;
@@ -58,7 +82,7 @@
 }
 
 .farm-title {
-    color: #FFD700;
+    color: #ffe9c4;
     font-size: 24px;
     font-weight: bold;
     margin: 0;
@@ -80,16 +104,16 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: rgba(255, 215, 0, 0.9);
+    background: linear-gradient(135deg, rgba(33, 33, 55, 0.96), rgba(26, 35, 126, 0.96));
     padding: 8px 15px;
-    border-radius: 20px;
-    border: 2px solid #FF8C00;
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 214, 102, 0.8);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
 }
 
 .resource.water {
-    background: rgba(135, 206, 235, 0.9);
-    border-color: #4169E1;
+    background: linear-gradient(135deg, rgba(25, 42, 86, 0.96), rgba(13, 71, 161, 0.96));
+    border-color: rgba(129, 212, 250, 0.9);
 }
 
 .resource img {
@@ -98,13 +122,13 @@
 }
 
 .resource span {
-    color: #8B4513;
+    color: #ffecb3;
     font-weight: bold;
     font-size: 14px;
 }
 
 .resource.water span {
-    color: #1C5F1C;
+    color: #e1f5fe;
 }
 
 .nav-right {
@@ -136,39 +160,43 @@
 /* Side Panels */
 #tools-panel, #info-panel {
     width: 320px;
-    background: linear-gradient(135deg, rgba(139, 69, 19, 0.92), rgba(160, 82, 45, 0.85));
-    border: 3px solid #654321;
+    background: linear-gradient(135deg, rgba(5, 5, 14, 0.96), rgba(18, 18, 34, 0.98));
+    border: 3px solid rgba(255, 214, 102, 0.85);
     overflow-y: auto;
     padding: 24px 18px 24px 18px;
-    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
     display: flex;
     flex-direction: column;
     gap: 18px;
 }
 
 #info-panel {
-    background: linear-gradient(135deg, rgba(47, 79, 47, 0.9), rgba(34, 139, 34, 0.8));
-    border-color: #1C5F1C;
+    background: linear-gradient(135deg, rgba(3, 15, 9, 0.96), rgba(8, 35, 16, 0.98));
+    border-color: rgba(129, 199, 132, 0.9);
 }
 
 .panel-section {
-    background: rgba(255, 255, 255, 0.13);
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(26, 19, 40, 0.7));
     border-radius: 14px;
     padding: 18px 14px;
     margin-bottom: 0;
-    border: 2px solid rgba(255, 255, 255, 0.22);
+    border: 2px solid rgba(255, 214, 102, 0.3);
     backdrop-filter: blur(10px);
     box-sizing: border-box;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.75);
+    animation: floatCardFarm 11s ease-in-out infinite alternate;
 }
 
 .section-title {
-    color: #FFD700;
+    color: #ffecb3;
     font-size: 14px;
     font-weight: bold;
     margin-bottom: 15px;
     text-align: center;
     letter-spacing: 1px;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    text-shadow:
+        0 0 18px rgba(255, 214, 102, 0.7),
+        2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 /* Tool Grid */
@@ -183,21 +211,21 @@
     flex-direction: column;
     align-items: center;
     gap: 5px;
-    background: linear-gradient(45deg, rgba(144, 238, 144, 0.9), rgba(50, 205, 50, 0.9));
-    border: 2px solid #228B22;
+    background: linear-gradient(135deg, rgba(33, 33, 55, 0.96), rgba(26, 35, 126, 0.96));
+    border: 1px solid rgba(255, 214, 102, 0.7);
     border-radius: 12px;
     padding: 12px 8px;
     cursor: pointer;
     transition: all 0.3s;
-    color: #2F4F2F;
+    color: #e0e0ff;
     font-weight: bold;
     font-size: 11px;
 }
 
 .tool-btn:hover, .tool-btn.active {
-    background: linear-gradient(45deg, #32CD32, #90EE90);
+    background: linear-gradient(135deg, #ffea00, #ffb300);
     transform: translateY(-2px);
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7);
 }
 
 .tool-icon {
@@ -223,18 +251,14 @@
     background: rgba(255, 255, 255, 0.1);
     border: 2px solid rgba(255, 255, 255, 0.2);
     border-radius: 10px;
-.icon-tab.attention {
-    gap: 8px;
-    box-shadow: 0 0 0 2px rgba(255,215,0,0.4) inset, 0 0 6px rgba(255,215,0,0.3);
-}
     padding: 10px;
     cursor: pointer;
     transition: all 0.3s;
 }
 
 .crop-option:hover, .crop-option.active {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: #FFD700;
+    background: rgba(33, 33, 55, 0.9);
+    border-color: rgba(255, 214, 102, 0.9);
     transform: translateX(5px);
 }
 
@@ -352,6 +376,129 @@
     float: right;
 }
 
+/* Per-plot growth instructions panel */
+.growth-steps {
+    margin: 8px 0 0 0;
+    padding-left: 18px;
+    color: #FFF8DC;
+    font-size: 12px;
+}
+.growth-step {
+    margin-bottom: 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    animation: stepFadeIn 0.4s ease-out;
+}
+.growth-step.done {
+    opacity: 0.7;
+}
+.growth-step.next {
+    font-weight: 700;
+}
+.growth-ready {
+    margin-top: 8px;
+    color: #FFE28A;
+    font-weight: 700;
+    font-size: 12px;
+}
+.growth-hint {
+    margin-top: 6px;
+    font-size: 11px;
+    color: #F6D28F;
+}
+
+.step-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.25);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+    animation: iconBounce 1.4s ease-in-out infinite;
+}
+
+.asset-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 6px;
+    margin: 0 2px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.25);
+    color: #FFE8A3;
+    font-size: 10px;
+    opacity: 0.6;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.asset-chip.active {
+    opacity: 1;
+    box-shadow: 0 0 6px rgba(255, 215, 0, 0.9);
+    transform: translateY(-1px);
+}
+
+@keyframes stepFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+#growth-instructions {
+    position: relative;
+}
+
+#guided-next-action-content {
+    color: #f7f7f7;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#guided-next-action-content > div {
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    border-left: 3px solid rgba(255, 214, 102, 0.7);
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+}
+
+.step-complete-glow {
+    animation: stepPanelGlow 1.2s ease-out;
+}
+
+.step-complete-sparkle {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    font-size: 14px;
+    pointer-events: none;
+    animation: sparkleBurst 0.9s ease-out forwards;
+}
+
+@keyframes stepPanelGlow {
+    0%   { box-shadow: 0 0 0 rgba(255, 215, 0, 0); }
+    40%  { box-shadow: 0 0 16px rgba(255, 215, 0, 0.9); }
+    100% { box-shadow: 0 0 0 rgba(255, 215, 0, 0); }
+}
+
+@keyframes sparkleBurst {
+    0%   { opacity: 0; transform: scale(0.4); }
+    40%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.2); }
+}
+
+/* Hide overlay count badges on sustainable asset buttons; we rely on text labels instead */
+.asset-count-badge {
+    display: none !important;
+}
+
 /* Farm Plot Area */
 #farm-plot {
     flex: 1;
@@ -399,13 +546,12 @@
 
 /* River Animation Layer removed (merged into sky video) */
 
-/* Soil Farming Layer (50% height) */
+/* Soil Farming Layer now fills the entire farming area */
 .soil-farming-layer {
-    height: 50vh;
+    height: 100vh;
     width: 100%;
     position: relative;
     overflow: hidden;
-    margin-top: -1px; /* 1px overlap to avoid visible gap due to sub-pixel rounding */
 }
 
 .soil-base {
@@ -426,10 +572,10 @@
 /* Farming Grid Overlay */
 .farming-grid-overlay {
     position: absolute;
-    top: 0;
     left: 0;
+    bottom: 0;
     width: 100%;
-    height: 100%;
+    height: 50%; /* plots occupy lower half of background */
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     grid-template-rows: repeat(3, 1fr);
@@ -543,6 +689,90 @@
     color: #FFD700;
     font-weight: bold;
     font-size: 16px;
+}
+
+.resources-section.compact {
+    background: rgba(0, 0, 0, 0.26) !important;
+    border: 1px solid rgba(255, 214, 102, 0.28);
+    padding: 12px;
+}
+
+.resource-note {
+    color: #E9F8E9;
+    font-size: 12px;
+    line-height: 1.45;
+    margin-bottom: 10px;
+}
+
+.resource-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.sidebar-mini-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 214, 102, 0.75);
+    color: #FFF4C2;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12px;
+    background: rgba(0, 0, 0, 0.24);
+}
+
+.sidebar-mini-link:hover {
+    background: rgba(255, 214, 102, 0.15);
+}
+
+.resource-item.action-row {
+    justify-content: center;
+    margin-bottom: 0;
+    padding: 4px;
+}
+
+/* Farm Reset Buttons */
+.reset-button,
+.small-reset-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 214, 102, 0.85);
+    background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.22) 0, transparent 55%),
+                linear-gradient(135deg, #8b0000, #ff5722);
+    color: #fff8e1;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.small-reset-button {
+    padding: 4px 10px;
+    font-size: 11px;
+}
+
+.reset-button:hover,
+.small-reset-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.8);
+    background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.26) 0, transparent 55%),
+                linear-gradient(135deg, #b71c1c, #ff7043);
+}
+
+.reset-button:active,
+.small-reset-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 /* Sidebar Sections */
@@ -853,10 +1083,11 @@
 /* Crop Overlay System */
 .crop-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 5%;
+    left: 5%;
+    width: 90%;
+    height: 90%;
+    /* Unified crop size across all soils (slightly smaller than before) */
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -864,21 +1095,25 @@
     z-index: 103;
 }
 
-/* Crop Growth Stages */
+/* Crop Growth Stages – subtle scale so plants feel alive but not oversized */
 .crop-stage-1 {
-    filter: brightness(0.8) saturate(0.9);
+    transform: scale(0.7);
+    filter: brightness(0.9) saturate(0.95);
 }
 
 .crop-stage-2 {
-    filter: brightness(0.9) saturate(1.0);
+    transform: scale(0.85);
+    filter: brightness(1.0) saturate(1.0);
 }
 
 .crop-stage-3 {
-    filter: brightness(1.0) saturate(1.1);
+    transform: scale(0.95);
+    filter: brightness(1.05) saturate(1.1);
 }
 
 .crop-stage-4 {
-    filter: brightness(1.1) saturate(1.2);
+    transform: scale(1.0);
+    filter: brightness(1.1) saturate(1.15);
     animation: readyCrop 2s ease-in-out infinite;
 }
 
@@ -2146,8 +2381,10 @@
 }
 
 .farming-plot.ready-harvest {
-    background: rgba(255, 215, 0, 0.2);
-    border-color: rgba(255, 215, 0, 0.5);
+    /* Only glow at the border when ready, do not fill the whole grid */
+    background: transparent;
+    border-color: rgba(255, 215, 0, 0.9);
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.9);
     animation: readyPulse 2s ease-in-out infinite;
 }
 
@@ -2155,35 +2392,35 @@
     box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
 }
 
-/* Crop Overlay Styling */
+/* Crop Overlay Styling – match the fuller mountain crop size on all soils */
 .crop-overlay {
     position: absolute;
-    top: 15%;
-    left: 15%;
-    width: 70%;
-    height: 70%;
-    background-size: contain;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: 115% 115%;
     background-repeat: no-repeat;
     background-position: center;
     transition: all 0.3s ease;
     pointer-events: none;
-    z-index: 10;
+    z-index: 103;
 }
 
 .crop-stage-1 { 
-    transform: scale(0.4);
-    opacity: 0.8;
-}
-.crop-stage-2 { 
-    transform: scale(0.6);
+    transform: scale(0.7);
     opacity: 0.9;
 }
-.crop-stage-3 { 
-    transform: scale(0.8);
+.crop-stage-2 { 
+    transform: scale(0.85);
     opacity: 0.95;
 }
+.crop-stage-3 { 
+    transform: scale(1.0);
+    opacity: 1.0;
+}
 .crop-stage-4 { 
-    transform: scale(0.95);
+    transform: scale(1.05);
     opacity: 1.0;
 }
 
@@ -2228,4 +2465,903 @@
 #right-sidebar {
     overflow-y: auto;
     max-height: 100vh;
+}
+
+/* ============================================
+   ENHANCED RIGHT SIDEBAR COMPONENTS
+   Game-Friendly, No-Text-Input Design
+   ============================================ */
+
+/* Status Grid - Compact Cards */
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.status-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.status-card:hover {
+    border-color: rgba(255, 215, 0, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+.status-icon {
+    font-size: 28px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.status-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.status-label {
+    color: #FFD700;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-value {
+    color: white;
+    font-size: 16px;
+    font-weight: 900;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Tiny animated icons inside parameter cards for water / soil / energy */
+#param-groundwater::before {
+    content: "💧";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    animation: iconFloat 2.4s ease-in-out infinite;
+}
+
+#param-health::before {
+    content: "🌱";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    animation: iconFloat 2.8s ease-in-out infinite;
+}
+
+.weather-value::before {
+    content: "☁️";
+    margin-right: 4px;
+    animation: iconDrift 3s linear infinite;
+}
+
+#param-temp::before {
+    content: "🔥";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    animation: iconPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(-50%); }
+    50% { transform: translateY(-60%); }
+}
+
+@keyframes iconDrift {
+    0% { transform: translateX(0); opacity: 0.9; }
+    50% { transform: translateX(2px); opacity: 1; }
+    100% { transform: translateX(0); opacity: 0.9; }
+}
+
+@keyframes iconPulse {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.05); }
+}
+
+/* Season Display */
+.season-display {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border: 2px solid rgba(76, 175, 80, 0.4);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.season-icon {
+    font-size: 48px;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
+}
+
+.season-info {
+    flex: 1;
+}
+
+.season-name {
+    color: #FFD700;
+    font-size: 20px;
+    font-weight: 900;
+    display: block;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.season-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.progress-bar {
+    height: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50 0%, #81C784 100%);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    color: #90EE90;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Plot Legend Compact */
+.plot-legend-compact {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFFACD;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.legend-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.legend-dot.river {
+    background: linear-gradient(135deg, #00BCD4 0%, #0097A7 100%);
+}
+
+.legend-dot.fertile {
+    background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+}
+
+.legend-dot.valley {
+    background: linear-gradient(135deg, #FFA726 0%, #F57C00 100%);
+}
+
+/* Inventory Compact */
+.inventory-compact {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.storage-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border-left: 4px solid #FFD700;
+}
+
+.storage-icon {
+    font-size: 24px;
+}
+
+.storage-label {
+    color: #FFD700;
+    font-weight: 700;
+    flex: 1;
+}
+
+.storage-value {
+    color: white;
+    font-weight: 900;
+    font-size: 14px;
+}
+
+.market-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.action-btn-compact {
+    flex: 1;
+    background: linear-gradient(135deg, #1565C0 0%, #1976D2 100%);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 900;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(21, 101, 192, 0.4);
+}
+
+.action-btn-compact:hover {
+    background: linear-gradient(135deg, #1976D2 0%, #42A5F5 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(66, 165, 245, 0.6);
+}
+
+/* Meters Grid */
+.meters-grid {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.meter-item {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.meter-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.meter-icon {
+    font-size: 20px;
+}
+
+.meter-label {
+    color: #FFD700;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.meter-bar {
+    height: 18px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    margin-bottom: 6px;
+}
+
+.meter-fill {
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.meter-fill.yield {
+    background: linear-gradient(90deg, #FFC107 0%, #FFD54F 100%);
+}
+
+.meter-fill.quality {
+    background: linear-gradient(90deg, #4CAF50 0%, #81C784 100%);
+}
+
+.meter-value {
+    color: white;
+    font-size: 16px;
+    font-weight: 900;
+    text-align: center;
+    display: block;
+}
+
+/* Soil Info Card */
+.soil-info-card {
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.2) 0%, rgba(101, 67, 33, 0.15) 100%);
+    border: 2px solid rgba(255, 215, 0, 0.4);
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 12px;
+}
+
+.soil-name {
+    color: #FFD700;
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.soil-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.feature-badge {
+    background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(76, 175, 80, 0.4);
+}
+
+.soil-best {
+    color: #FFFACD;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+/* News Display */
+.news-display {
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.2) 0%, rgba(245, 124, 0, 0.15) 100%);
+    border: 2px solid rgba(255, 152, 0, 0.4);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.news-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.news-text {
+    color: #FFE680;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Support Button */
+.support-btn {
+    background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+    color: white;
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 12px;
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.support-btn:hover {
+    background: linear-gradient(135deg, #F7931E 0%, #FDC830 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(253, 200, 48, 0.6);
+}
+
+.btn-icon {
+    font-size: 24px;
+}
+
+.btn-text {
+    font-size: 15px;
+}
+
+/* ============================================
+   MERGED SECTIONS & ENHANCED LEFT SIDEBAR
+   ============================================ */
+
+/* Status & Quality Merged Box */
+.status-quality-merged {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.quality-meters-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.mini-meter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mini-label {
+    color: #FFD700;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 80px;
+}
+
+.mini-bar {
+    flex: 1;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.mini-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}
+
+.mini-fill.yield {
+    background: linear-gradient(90deg, #FFC107 0%, #FFD54F 100%);
+    box-shadow: 0 0 8px rgba(255, 193, 7, 0.4);
+}
+
+.mini-fill.quality {
+    background: linear-gradient(90deg, #4CAF50 0%, #81C784 100%);
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.4);
+}
+
+.mini-value {
+    color: white;
+    font-weight: 900;
+    font-size: 14px;
+    min-width: 40px;
+    text-align: right;
+}
+
+/* Land & Soil Merged */
+.land-soil-merged {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.soil-type-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.2) 0%, rgba(101, 67, 33, 0.15) 100%);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+}
+
+.soil-bg-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid rgba(255, 215, 0, 0.4);
+}
+
+.soil-icon {
+    font-size: 28px;
+}
+
+.soil-name-compact {
+    color: #FFD700;
+    font-size: 15px;
+    font-weight: 900;
+    flex: 1;
+}
+
+.soil-features-compact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 10px;
+}
+
+.feature-mini {
+    background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+}
+
+/* Farm News Full Width */
+.news-section-full {
+    margin-top: auto;
+}
+
+.news-display-full {
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.25) 0%, rgba(245, 124, 0, 0.2) 100%);
+    border: 2px solid rgba(255, 152, 0, 0.5);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+}
+
+.news-display-full .news-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.news-display-full .news-text {
+    color: #FFE680;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    flex: 1;
+}
+
+/* ============================================
+   LEFT SIDEBAR ENHANCEMENTS
+   ============================================ */
+
+/* Side-by-side Crops Grid */
+.crop-grid-sidebyside {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.crop-btn-sidebyside {
+    background: transparent !important;
+    border: 3px solid rgba(255, 215, 0, 0.3);
+    border-radius: 12px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.crop-btn-sidebyside:hover {
+    border-color: rgba(255, 215, 0, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+.crop-btn-sidebyside.active {
+    border-color: #FFD700;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 215, 0, 0.05) 100%) !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.crop-seed-img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.crop-icon-large {
+    font-size: 50px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.crop-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.crop-name-sb {
+    color: #FFD700;
+    font-size: 14px;
+    font-weight: 900;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.crop-price-sb {
+    color: #90EE90;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Enhanced Action Tools with Larger Icons */
+.tool-btn {
+    background: transparent !important;
+    border: 3px solid rgba(255, 215, 0, 0.3);
+}
+
+.tool-btn:hover {
+    border-color: rgba(255, 215, 0, 0.6);
+}
+
+.tool-btn.active {
+    border-color: #FFD700;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 215, 0, 0.05) 100%) !important;
+}
+
+.tool-icon-img {
+    width: 48px !important;
+    height: 48px !important;
+    object-fit: contain;
+}
+
+.tool-icon {
+    font-size: 48px !important;
+    font-weight: 900;
+}
+
+.tool-name {
+    font-size: 13px;
+}
+
+/* Fertilizer Chemical Icons */
+.tool-btn[data-tool="nitrogen"] .tool-icon,
+.tool-btn[data-tool="phosphorus"] .tool-icon,
+.tool-btn[data-tool="potassium"] .tool-icon {
+    font-size: 36px !important;
+    font-weight: 900;
+    color: #FFD700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Transparent Resources Section */
+.resources-section {
+    background: transparent !important;
+}
+
+.resource-item {
+    background: transparent !important;
+    border-color: rgba(255, 215, 0, 0.3);
+}
+
+/* Transparent Sustainable Assets */
+.sidebar-section {
+    background: transparent !important;
+}
+
+/* ============================================
+   NOTIFICATION ANIMATIONS
+   ============================================ */
+
+#notification-container {
+    position: fixed;
+    top: 84px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+.notification {
+    background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    font-weight: 700;
+    font-size: 14px;
+    min-width: 260px;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideIn 0.4s ease-out, slideOut 0.4s ease-in 2.6s;
+    opacity: 0;
+    transform: translateX(160px);
+}
+
+.notification.show {
+    animation: slideIn 0.4s ease-out forwards;
+}
+
+.notification.hide {
+    animation: slideOut 0.4s ease-in forwards;
+}
+
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(160px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(160px);
+    }
+}
+
+@media (max-width: 900px) {
+    #notification-container {
+        top: auto;
+        right: 10px;
+        left: 10px;
+        bottom: 10px;
+        align-items: stretch;
+    }
+
+    .notification {
+        min-width: 0;
+        width: 100%;
+        max-width: none;
+        font-size: 13px;
+    }
+}
+
+.notification-icon {
+    font-size: 24px;
+}
+
+.notification-text {
+    flex: 1;
+}
+
+/* Error notification */
+.notification.error {
+    background: linear-gradient(135deg, #f44336 0%, #e57373 100%);
+}
+
+/* Info notification */
+.notification.info {
+    background: linear-gradient(135deg, #2196F3 0%, #64B5F6 100%);
+}
+
+/* Warning notification */
+.notification.warning {
+    background: linear-gradient(135deg, #FF9800 0%, #FFB74D 100%);
+}
+
+/* Sidebar notification log mode (used on soil pages) */
+#right-sidebar #notification-container.sidebar-notification-log {
+    position: static;
+    top: auto;
+    right: auto;
+    z-index: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+    pointer-events: auto;
+    min-height: 58px;
+    overflow: hidden;
+}
+
+#right-sidebar #notification-container.sidebar-notification-log .notification.sidebar-entry {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    animation: none !important;
+    transform: translateY(8px) scale(0.99) !important;
+    opacity: 0 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+#right-sidebar #notification-container.sidebar-notification-log .notification.sidebar-entry.show {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+}
+
+#right-sidebar #notification-container.sidebar-notification-log .notification.sidebar-entry.hide {
+    opacity: 0 !important;
+    transform: translateY(-8px) scale(0.99) !important;
+}
+
+#right-sidebar #notification-container.sidebar-notification-log .notification-icon {
+    font-size: 11px;
+    letter-spacing: 0.3px;
+    font-weight: 900;
+    min-width: 34px;
+    opacity: 0.9;
+}
+
+#right-sidebar #notification-container.sidebar-notification-log .notification-time {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-left: 8px;
+    white-space: nowrap;
+}
+
+#right-sidebar #notification-container.sidebar-notification-log .notification-text {
+    font-size: 12px;
+}
+
+/* Asset Count Badges */
+.asset-count-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+    color: white;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 3px 8px;
+    border-radius: 12px;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    min-width: 20px;
+    text-align: center;
+}
+
+.tool-btn {
+    position: relative;
+}
+
+/* Increase crop size on plots */
+.plot-cell img[src*="stage"] {
+    width: 80px !important;
+    height: 80px !important;
+    object-fit: contain;
 }

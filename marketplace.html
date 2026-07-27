@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - Mountain Farm Game</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/marketplace.css">
+</head>
+<body class="marketplace-body">
+    <div class="marketplace-container">
+        <!-- Header -->
+        <header class="marketplace-header">
+            <a href="index.html" class="back-btn">← Back to Farm</a>
+            <h1>🛒 Marketplace</h1>
+            <div class="currency-display">
+                <div class="currency-item">
+                    <img src="assets/images/ui/currency/coin.png" alt="Coins">
+                    <span id="coins-display">1000</span>
+                </div>
+                <div class="currency-item">
+                    <span class="gem-icon-marketplace">💎</span>
+                    <span id="gems-display">50</span>
+                </div>
+                <div class="currency-item">
+                    <span class="gem-icon-marketplace">💎</span>
+                    <span id="diamonds-display">25</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="crops" onclick="showCategory('crops')">
+                🌾 Crops & Seeds
+            </button>
+            <button class="tab-btn" data-category="sustainable" onclick="showCategory('sustainable')">
+                🌱 Sustainable Assets
+            </button>
+            <button class="tab-btn" data-category="fertilizers" onclick="showCategory('fertilizers')">
+                🧪 Fertilizers
+            </button>
+            <button class="tab-btn" data-category="tools" onclick="showCategory('tools')">
+                🔧 Tools & Equipment
+            </button>
+            <button class="tab-btn" data-category="storage" onclick="showCategory('storage')">
+                📦 Storage & Sales
+            </button>
+        </div>
+
+        <!-- Crops & Seeds Section -->
+        <div id="crops-section" class="category-section active">
+            <h2 class="section-title">🌾 Crops & Seeds</h2>
+            <div class="items-grid">
+                <div class="marketplace-item">
+                    <div class="mini-badge-pill">🌾 Stable Earner</div>
+                    <img src="assets/images/crops/wheat-stage-4.png" alt="Wheat Seeds" class="item-icon">
+                    <h3>Wheat Seeds</h3>
+                    <p class="item-description">High-yield wheat variety</p>
+                    <div class="crop-info">
+                        <div class="info-badge">🌡️ 15-25°C ideal</div>
+                        <div class="info-badge">⏱️ 90-120 days</div>
+                        <div class="info-badge">💧 Moderate water</div>
+                    </div>
+                    <p class="educational-tip">💡 Wheat grows best in cool climates. Sow in October-November for mountain regions.</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>50</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('wheat-seeds', 50, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <div class="mini-badge-pill">💧 High Water</div>
+                    <img src="assets/images/crops/rice-stage-4.png" alt="Rice Seeds" class="item-icon">
+                    <h3>Rice Seeds</h3>
+                    <p class="item-description">Disease-resistant rice</p>
+                    <div class="crop-info">
+                        <div class="info-badge">🌡️ 20-35°C ideal</div>
+                        <div class="info-badge">⏱️ 100-130 days</div>
+                        <div class="info-badge">💧 High water</div>
+                    </div>
+                    <p class="educational-tip">💡 Rice needs flooded fields. Best for areas with good rainfall or irrigation.</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>60</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('rice-seeds', 60, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <div class="mini-badge-pill">🌵 Drought Aware</div>
+                    <img src="assets/images/crops/maize-stage-4.png" alt="Maize Seeds" class="item-icon">
+                    <h3>Maize Seeds</h3>
+                    <p class="item-description">Sweet corn variety</p>
+                    <div class="crop-info">
+                        <div class="info-badge">🌡️ 18-27°C ideal</div>
+                        <div class="info-badge">⏱️ 70-90 days</div>
+                        <div class="info-badge">💧 Moderate water</div>
+                    </div>
+                    <p class="educational-tip">💡 Maize is versatile and drought-tolerant. Plant after last frost for best results.</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>45</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('maize-seeds', 45, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <div class="mini-badge-pill">🥔 Stores Well</div>
+                    <img src="assets/images/crops/potato-stage-4.png" alt="Potato Seeds" class="item-icon">
+                    <h3>Potato Seeds</h3>
+                    <p class="item-description">Premium potato variety</p>
+                    <div class="crop-info">
+                        <div class="info-badge">🌡️ 15-20°C ideal</div>
+                        <div class="info-badge">⏱️ 90-120 days</div>
+                        <div class="info-badge">💧 Moderate water</div>
+                    </div>
+                    <p class="educational-tip">💡 Potatoes thrive in cool mountain climates. Rich in nutrients and easy to store.</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>40</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('potato-seeds', 40, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item premium">
+                    <span class="premium-badge">💎 Premium</span>
+                    <div class="mini-badge-pill">💎 High Value</div>
+                    <img src="assets/images/crops/tea-stage-4.png" alt="Tea Seeds" class="item-icon">
+                    <h3>Tea Plantation Seeds</h3>
+                    <p class="item-description">High-grade tea plants</p>
+                    <div class="crop-info">
+                        <div class="info-badge">🌡️ 20-30°C ideal</div>
+                        <div class="info-badge">⏱️ 3-5 years to mature</div>
+                        <div class="info-badge">💧 High rainfall</div>
+                    </div>
+                    <p class="educational-tip">💡 Tea grows on slopes with good drainage. Premium crop with long-term returns!</p>
+                    <div class="item-price">
+                        <span class="gem-icon-price">💎</span>
+                        <span>15</span>
+                    </div>
+                    <button class="buy-btn premium" onclick="buyItem('tea-seeds', 15, 'gems')">Buy with Gems</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sustainable Assets Section -->
+        <div id="sustainable-section" class="category-section">
+            <h2 class="section-title">🌱 Sustainable Assets</h2>
+            <div class="section-badges-row">
+                <div class="section-mini-badge">💧 Water Saver</div>
+                <div class="section-mini-badge">🌱 Soil Builder</div>
+                <div class="section-mini-badge">⚡ Clean Energy</div>
+            </div>
+            <div class="items-grid">
+                <div class="marketplace-item">
+                    <img src="assets/images/sustainable/badges/rainwater.png" alt="Rainwater Harvesting" class="item-icon">
+                    <h3>Rainwater Harvesting</h3>
+                    <p class="item-description">+25% water storage capacity</p>
+                    <div class="mini-badge-pill">💧 Water Saver</div>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>150</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('rainwater', 150, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <img src="assets/images/sustainable/energy/wind-turbine.png" alt="Wind Turbine" class="item-icon">
+                    <h3>Wind Turbine</h3>
+                    <p class="item-description">Generate free electricity</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>300</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('wind-turbine', 300, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <img src="assets/images/sustainable/energy/biogas.png" alt="Biogas Plant" class="item-icon">
+                    <h3>Biogas Plant</h3>
+                    <p class="item-description">Cooking gas + organic fertilizer</p>
+                    <div class="mini-badge-pill">♻️ Zero Waste</div>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>250</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('biogas', 250, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <img src="assets/images/sustainable/soil/mulch.png" alt="Mulching System" class="item-icon">
+                    <h3>Mulching System</h3>
+                    <p class="item-description">+10% soil moisture retention</p>
+                    <div class="mini-badge-pill">🌱 Soil Builder</div>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>100</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('mulch', 100, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <img src="assets/images/sustainable/water/drip-controller.png" alt="Drip Controller" class="item-icon">
+                    <h3>Automated Drip Controller</h3>
+                    <p class="item-description">Smart irrigation automation</p>
+                    <div class="mini-badge-pill">💧 Water Saver</div>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>200</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('drip-controller', 200, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item premium">
+                    <span class="premium-badge">💎 Premium</span>
+                    <img src="assets/images/sustainable/energy/solar-pump.png" alt="Solar Pump" class="item-icon">
+                    <h3>Advanced Solar Pump</h3>
+                    <p class="item-description">High-efficiency solar water pump</p>
+                    <div class="item-price">
+                        <span class="gem-icon-price">💎</span>
+                        <span>20</span>
+                    </div>
+                    <button class="buy-btn premium" onclick="buyItem('solar-pump-advanced', 20, 'gems')">Buy with Gems</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fertilizers Section -->
+        <div id="fertilizers-section" class="category-section">
+            <h2 class="section-title">🧪 Fertilizers & Nutrients</h2>
+            <div class="items-grid">
+                <div class="marketplace-item">
+                    <div class="mini-badge-pill">🌱 Soil Builder</div>
+                    <img src="assets/images/effects/fertilizer-effect.png" alt="Organic Compost" class="item-icon">
+                    <h3>Organic Compost</h3>
+                    <p class="item-description">+15% crop growth speed</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>30</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('organic-compost', 30, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <img src="assets/images/effects/fertilizer-effect.png" alt="NPK Fertilizer" class="item-icon">
+                    <h3>NPK Fertilizer</h3>
+                    <p class="item-description">Balanced nutrients for all crops</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>25</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('npk-fertilizer', 25, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <div class="mini-badge-pill">🪱 Bio Boost</div>
+                    <img src="assets/images/effects/fertilizer-effect.png" alt="Vermicompost" class="item-icon">
+                    <h3>Vermicompost</h3>
+                    <p class="item-description">+20% soil health</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>35</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('vermicompost', 35, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <div class="mini-badge-pill">🧫 Microbe Power</div>
+                    <img src="assets/images/effects/fertilizer-effect.png" alt="Bio-Fertilizer" class="item-icon">
+                    <h3>Bio-Fertilizer</h3>
+                    <p class="item-description">Eco-friendly growth booster</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>40</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('bio-fertilizer', 40, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item premium">
+                    <span class="premium-badge">💎 Premium</span>
+                    <div class="mini-badge-pill">⚡ High Impact</div>
+                    <img src="assets/images/effects/fertilizer-effect.png" alt="Super Growth Formula" class="item-icon">
+                    <h3>Super Growth Formula</h3>
+                    <p class="item-description">+50% growth speed, guaranteed yield</p>
+                    <div class="item-price">
+                        <span>💎</span>
+                        <span>10</span>
+                    </div>
+                    <button class="buy-btn premium" onclick="buyItem('super-growth', 10, 'diamonds')">Buy with Diamonds</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools & Equipment Section -->
+        <div id="tools-section" class="category-section">
+            <h2 class="section-title">🔧 Tools & Equipment</h2>
+            <div class="items-grid">
+                <div class="marketplace-item">
+                    <img src="assets/images/tools/hoe.png" alt="Premium Hoe" class="item-icon">
+                    <h3>Premium Hoe</h3>
+                    <p class="item-description">Faster soil preparation</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>80</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('premium-hoe', 80, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <img src="assets/images/tools/watering-can.png" alt="Auto Watering Can" class="item-icon">
+                    <h3>Auto Watering Can</h3>
+                    <p class="item-description">Water multiple plots at once</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>120</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('auto-water', 120, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <img src="assets/images/tools/shovel.png" alt="Power Shovel" class="item-icon">
+                    <h3>Power Shovel</h3>
+                    <p class="item-description">Quick harvesting tool</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>100</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('power-shovel', 100, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item">
+                    <img src="assets/images/buildings/storage-barn.png" alt="Storage Expansion" class="item-icon">
+                    <h3>Storage Expansion</h3>
+                    <p class="item-description">+20 silo capacity</p>
+                    <div class="item-price">
+                        <img src="assets/images/ui/currency/coin.png" alt="Coins" class="currency-icon">
+                        <span>250</span>
+                    </div>
+                    <button class="buy-btn" onclick="buyItem('storage-expansion', 250, 'coins')">Buy</button>
+                </div>
+
+                <div class="marketplace-item premium">
+                    <span class="premium-badge">💎 Premium</span>
+                    <img src="assets/images/buildings/market-stall.png" alt="Smart Farm Assistant" class="item-icon">
+                    <h3>Smart Farm Assistant</h3>
+                    <p class="item-description">AI-powered farming automation</p>
+                    <div class="item-price">
+                        <span>💎</span>
+                        <span>30</span>
+                    </div>
+                    <button class="buy-btn premium" onclick="buyItem('smart-assistant', 30, 'diamonds')">Buy with Diamonds</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Storage & Sales Section -->
+        <div id="storage-section" class="category-section">
+            <h2 class="section-title">📦 Storage & Sales</h2>
+            <p class="marketplace-note">Move cereals to the silo, store fruit and other produce in the barn, or sell anything you already harvested.</p>
+            <div class="storage-layout">
+                <div class="storage-panel">
+                    <h3>🧺 Current Inventory</h3>
+                    <div id="inventory-list" class="storage-list"></div>
+                    <div class="storage-actions">
+                        <button class="buy-btn" onclick="storeAllCereals()">Store All Cereals</button>
+                        <button class="buy-btn" onclick="storeAllProduce()">Store All Produce</button>
+                        <button class="sell-btn" onclick="sellAllInventory()">Sell All Inventory</button>
+                    </div>
+                </div>
+
+                <div class="storage-panel">
+                    <h3>🌾 Silo</h3>
+                    <div class="storage-capacity">Capacity: <span id="silo-cap">0/0 kg</span></div>
+                    <div id="silo-list" class="storage-list"></div>
+                    <div class="storage-actions">
+                        <button class="sell-btn" onclick="sellStoredStorage('silo')">Sell All Silo Stock</button>
+                    </div>
+                </div>
+
+                <div class="storage-panel">
+                    <h3>🏚️ Barn</h3>
+                    <div class="storage-capacity">Capacity: <span id="barn-cap">0/0 kg</span></div>
+                    <div id="barn-list" class="storage-list"></div>
+                    <div class="storage-actions">
+                        <button class="sell-btn" onclick="sellStoredStorage('barn')">Sell All Barn Stock</button>
+                    </div>
+                </div>
+
+                <div class="storage-panel">
+                    <h3>🌱 Crop Seed Stock</h3>
+                    <div class="storage-capacity">Top crop-wise seed balances used for planting</div>
+                    <div id="seed-stock-list" class="storage-list"></div>
+                    <div class="storage-actions">
+                        <a href="marketplace.html" class="buy-btn" onclick="showCategory('crops'); return false;">Buy More Seeds</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/farm-base.js?v=20250924-01"></script>
+    <script src="js/marketplace.js"></script>
+</body>
+</html>

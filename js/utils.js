@@ -276,42 +276,475 @@ const GAME_CONFIG = {
     
     // Crop configurations
     CROPS: {
+        rice: {
+            name: 'Rice',
+            growTime: 15000,
+            seedCost: 60,
+            harvestValue: 20,
+            color: '#F5F5DC',
+            soilCompatibility: ['ALLUVIAL', 'HILLSIDE']
+        },
         maize: {
             name: 'Maize',
-            growTime: 15000, // 15 seconds for testing
-            seedCost: 10,
+            growTime: 15000,
+            seedCost: 45,
             harvestValue: 25,
             color: '#FFD700',
-            soilCompatibility: ['ALLUVIAL', 'FERTILE']
+            soilCompatibility: ['ALLUVIAL', 'FERTILE', 'HILLSIDE', 'PLATEAU']
         },
         wheat: {
             name: 'Wheat',
-            growTime: 15000, // 15 seconds for testing
-            seedCost: 5,
+            growTime: 15000,
+            seedCost: 50,
             harvestValue: 15,
             color: '#DEB887',
-            soilCompatibility: ['ALLUVIAL', 'FERTILE']
-        },
-        rice: {
-            name: 'Rice',
-            growTime: 15000, // 15 seconds for testing
-            seedCost: 8,
-            harvestValue: 20,
-            color: '#F5F5DC',
-            soilCompatibility: ['ALLUVIAL']
+            soilCompatibility: ['ALLUVIAL', 'FERTILE', 'PLATEAU']
         },
         potato: {
             name: 'Potato',
-            growTime: 15000, // 15 seconds for testing
-            seedCost: 12,
+            growTime: 15000,
+            seedCost: 40,
             harvestValue: 30,
             color: '#DEB887',
             soilCompatibility: ['ROCKY', 'FERTILE', 'MOUNTAIN']
+        },
+        tea: {
+            name: 'Tea',
+            growTime: 15000,
+            seedCost: 90,
+            harvestValue: 250,
+            color: '#2F8F5B',
+            soilCompatibility: ['HILLSIDE', 'MOUNTAIN']
+        },
+        terraced_rice: {
+            name: 'Terraced Rice',
+            growTime: 15000,
+            seedCost: 55,
+            harvestValue: 28,
+            color: '#F5F5DC',
+            soilCompatibility: ['HILLSIDE', 'ALLUVIAL']
+        },
+        hill_maize: {
+            name: 'Hill Maize',
+            growTime: 15000,
+            seedCost: 50,
+            harvestValue: 24,
+            color: '#FFD24D',
+            soilCompatibility: ['HILLSIDE', 'PLATEAU']
+        },
+        finger_millet: {
+            name: 'Finger Millet',
+            growTime: 15000,
+            seedCost: 42,
+            harvestValue: 26,
+            color: '#C2A76D',
+            soilCompatibility: ['HILLSIDE', 'PLATEAU']
+        },
+        hill_ginger: {
+            name: 'Hill Ginger',
+            growTime: 15000,
+            seedCost: 65,
+            harvestValue: 40,
+            color: '#B87333',
+            soilCompatibility: ['HILLSIDE', 'MOUNTAIN']
+        },
+        cardamom: {
+            name: 'Cardamom',
+            growTime: 15000,
+            seedCost: 120,
+            harvestValue: 700,
+            color: '#7DCEA0',
+            soilCompatibility: ['HILLSIDE', 'MOUNTAIN']
+        },
+        hill_capsicum: {
+            name: 'Hill Capsicum',
+            growTime: 15000,
+            seedCost: 45,
+            harvestValue: 35,
+            color: '#FF6B6B',
+            soilCompatibility: ['HILLSIDE']
+        },
+        barley: {
+            name: 'Barley',
+            growTime: 15000,
+            seedCost: 40,
+            harvestValue: 18,
+            color: '#C8A96A',
+            soilCompatibility: ['ROCKY', 'FERTILE', 'PLATEAU']
+        },
+        gram: {
+            name: 'Gram',
+            growTime: 15000,
+            seedCost: 35,
+            harvestValue: 16,
+            color: '#D2B48C',
+            soilCompatibility: ['ROCKY', 'FERTILE', 'PLATEAU']
+        },
+        sunflower: {
+            name: 'Sunflower',
+            growTime: 15000,
+            seedCost: 55,
+            harvestValue: 30,
+            color: '#FFDC00',
+            soilCompatibility: ['FERTILE', 'PLATEAU']
+        },
+        cotton: {
+            name: 'Cotton',
+            growTime: 15000,
+            seedCost: 70,
+            harvestValue: 38,
+            color: '#F8F8FF',
+            soilCompatibility: ['FERTILE', 'PLATEAU']
+        },
+        sorghum: {
+            name: 'Sorghum',
+            growTime: 15000,
+            seedCost: 38,
+            harvestValue: 20,
+            color: '#D4A373',
+            soilCompatibility: ['ROCKY', 'FERTILE', 'PLATEAU']
+        },
+        buckwheat: {
+            name: 'Buckwheat',
+            growTime: 15000,
+            seedCost: 45,
+            harvestValue: 22,
+            color: '#A68B5B',
+            soilCompatibility: ['ROCKY', 'MOUNTAIN']
+        },
+        mountain_potato: {
+            name: 'Mountain Potato',
+            growTime: 15000,
+            seedCost: 48,
+            harvestValue: 30,
+            color: '#C7A47E',
+            soilCompatibility: ['ROCKY', 'MOUNTAIN']
+        },
+        mountain_apple: {
+            name: 'Mountain Apple',
+            growTime: 15000,
+            seedCost: 140,
+            harvestValue: 80,
+            color: '#E74C3C',
+            soilCompatibility: ['MOUNTAIN']
+        },
+        alpine_herbs: {
+            name: 'Alpine Herbs',
+            growTime: 15000,
+            seedCost: 95,
+            harvestValue: 45,
+            color: '#6AB04C',
+            soilCompatibility: ['MOUNTAIN']
+        },
+        mountain_peach: {
+            name: 'Mountain Peach',
+            growTime: 15000,
+            seedCost: 125,
+            harvestValue: 70,
+            color: '#F9A7A7',
+            soilCompatibility: ['MOUNTAIN']
+        },
+        mountain_peas: {
+            name: 'Mountain Peas',
+            growTime: 15000,
+            seedCost: 44,
+            harvestValue: 25,
+            color: '#8BC34A',
+            soilCompatibility: ['MOUNTAIN']
         }
     }
 };
 
+// ============================================
+// NOTIFICATION SYSTEM WITH SMOOTH ANIMATIONS
+// ============================================
+
+class NotificationManager {
+    constructor() {
+        this.queue = [];
+        this.isProcessing = false;
+        this.container = null;
+        this.isSidebarMode = false;
+        this.sidebarQueue = [];
+        this.isSidebarProcessing = false;
+        this.maxSidebarQueue = 3;
+        this.sidebarRecent = new Map();
+        this.sidebarDedupeWindowMs = 4500;
+        this.sidebarDisplayMs = 5000;
+        this.refreshContainer();
+    }
+
+    refreshContainer() {
+        const sidebarContainer = document.querySelector('#right-sidebar #notification-container');
+        const existing = document.getElementById('notification-container');
+
+        if (sidebarContainer) {
+            this.container = sidebarContainer;
+            this.isSidebarMode = true;
+
+            // Remove duplicate containers created before DOM finished parsing.
+            const allContainers = document.querySelectorAll('#notification-container');
+            allContainers.forEach((el) => {
+                if (el !== sidebarContainer) {
+                    el.remove();
+                }
+            });
+            return;
+        }
+
+        if (existing) {
+            this.container = existing;
+            this.isSidebarMode = false;
+            return;
+        }
+
+        if (document.readyState !== 'loading') {
+            const container = document.createElement('div');
+            container.id = 'notification-container';
+            document.body.appendChild(container);
+            this.container = container;
+            this.isSidebarMode = false;
+            return;
+        }
+
+        this.container = null;
+        this.isSidebarMode = false;
+    }
+
+    // Show notification with smooth animation
+    show(message, type = 'success', duration = 3000) {
+        this.refreshContainer();
+        if (!this.container) {
+            this.queue.push({ message, type, duration });
+            return;
+        }
+
+        // On soil pages, render as a sidebar activity log to avoid popup distraction.
+        if (this.isSidebarMode) {
+            this.enqueueSidebarMessage(message, type, duration);
+            return;
+        }
+        this.queue.push({ message, type, duration });
+        if (!this.isProcessing) {
+            this.processQueue();
+        }
+    }
+
+    shouldSuppressSidebarMessage(message) {
+        const msg = String(message || '').toLowerCase();
+        const weatherNoise = /gentle monsoon rain|hillside drizzle|warm dry plateau wind|light snowfall on the mountain farm|strong mountain winds|beautiful mountain sunshine/;
+        return weatherNoise.test(msg);
+    }
+
+    enqueueSidebarMessage(message, type = 'info', duration = 3000) {
+        if (!this.container) return;
+        if (this.shouldSuppressSidebarMessage(message)) return;
+
+        const normalized = String(message || '').trim().toLowerCase();
+        const now = Date.now();
+        const lastAt = this.sidebarRecent.get(normalized) || 0;
+        if (now - lastAt < this.sidebarDedupeWindowMs) {
+            return;
+        }
+        this.sidebarRecent.set(normalized, now);
+
+        // Cleanup stale dedupe entries.
+        this.sidebarRecent.forEach((stamp, key) => {
+            if (now - stamp > 20000) {
+                this.sidebarRecent.delete(key);
+            }
+        });
+
+        if (this.sidebarQueue.length >= this.maxSidebarQueue) {
+            this.sidebarQueue.shift();
+        }
+
+        this.sidebarQueue.push({
+            message,
+            type,
+            duration: this.sidebarDisplayMs
+        });
+
+        if (!this.isSidebarProcessing) {
+            this.processSidebarQueue();
+        }
+    }
+
+    createSidebarEntry(message, type = 'info') {
+        if (!this.container) return;
+        const notification = document.createElement('div');
+        notification.className = `notification ${type} sidebar-entry`;
+
+        const icons = {
+            success: 'OK',
+            error: 'ERR',
+            info: 'INFO',
+            warning: 'WARN'
+        };
+
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+
+        notification.innerHTML = `
+            <span class="notification-icon">${icons[type] || icons.info}</span>
+            <span class="notification-text">${message}</span>
+            <span class="notification-time">${hh}:${mm}</span>
+        `;
+
+        return notification;
+    }
+
+    async processSidebarQueue() {
+        this.refreshContainer();
+        if (!this.container) {
+            this.isSidebarProcessing = false;
+            return;
+        }
+
+        if (this.sidebarQueue.length === 0) {
+            this.isSidebarProcessing = false;
+            return;
+        }
+
+        this.isSidebarProcessing = true;
+        const current = this.sidebarQueue.shift();
+        const notification = this.createSidebarEntry(current.message, current.type);
+        if (!notification) {
+            this.isSidebarProcessing = false;
+            return;
+        }
+
+        this.container.innerHTML = '';
+        this.container.appendChild(notification);
+
+        requestAnimationFrame(() => {
+            notification.classList.add('show');
+        });
+
+        await new Promise(resolve => setTimeout(resolve, this.sidebarDisplayMs));
+
+        notification.classList.remove('show');
+        notification.classList.add('hide');
+
+        setTimeout(() => {
+            if (this.container && this.container.contains(notification)) {
+                notification.remove();
+            }
+            this.processSidebarQueue();
+        }, 260);
+    }
+
+    // Process notification queue one by one
+    async processQueue() {
+        this.refreshContainer();
+        if (!this.container) {
+            this.isProcessing = false;
+            return;
+        }
+
+        if (this.isSidebarMode) {
+            while (this.queue.length > 0) {
+                const { message, type, duration } = this.queue.shift();
+                this.enqueueSidebarMessage(message, type, duration);
+            }
+            this.isProcessing = false;
+            return;
+        }
+
+        if (this.queue.length === 0) {
+            this.isProcessing = false;
+            return;
+        }
+
+        this.isProcessing = true;
+        const { message, type, duration } = this.queue.shift();
+
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        
+        // Add icon based on type
+        const icons = {
+            success: '✓',
+            error: '✗',
+            info: 'ℹ️',
+            warning: '⚠️'
+        };
+        
+        notification.innerHTML = `
+            <span class="notification-icon">${icons[type] || icons.success}</span>
+            <span class="notification-text">${message}</span>
+        `;
+
+        // Add to container
+        this.container.appendChild(notification);
+
+        // Trigger slide-in animation
+        setTimeout(() => {
+            notification.classList.add('show');
+        }, 10);
+
+        // Wait for display duration
+        await new Promise(resolve => setTimeout(resolve, duration));
+
+        // Trigger slide-out animation
+        notification.classList.remove('show');
+        notification.classList.add('hide');
+
+        // Remove from DOM after animation
+        setTimeout(() => {
+            notification.remove();
+            this.processQueue(); // Process next notification
+        }, 400);
+    }
+
+    // Success notification
+    success(message, duration = 3000) {
+        this.show(message, 'success', duration);
+    }
+
+    // Error notification
+    error(message, duration = 3000) {
+        this.show(message, 'error', duration);
+    }
+
+    // Info notification
+    info(message, duration = 3000) {
+        this.show(message, 'info', duration);
+    }
+
+    // Warning notification
+    warning(message, duration = 3000) {
+        this.show(message, 'warning', duration);
+    }
+}
+
+// Initialize global notification instance on DOM ready
+document.addEventListener('DOMContentLoaded', function() {
+    if (!window.notify) {
+        window.notify = new NotificationManager();
+        console.log('✓ Notification system initialized');
+    } else {
+        window.notify.refreshContainer();
+        if (window.notify.isSidebarMode && window.notify.queue.length > 0) {
+            while (window.notify.queue.length > 0) {
+                const { message, type, duration } = window.notify.queue.shift();
+                window.notify.enqueueSidebarMessage(message, type, duration);
+            }
+            window.notify.isProcessing = false;
+        } else if (!window.notify.isProcessing && window.notify.queue.length > 0) {
+            window.notify.processQueue();
+        }
+    }
+});
+
+// Fallback for immediate usage
+if (!window.notify) {
+    window.notify = new NotificationManager();
+}
+
 // Export for use in other modules
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { Utils, GAME_CONFIG };
+    module.exports = { Utils, GAME_CONFIG, NotificationManager };
 }

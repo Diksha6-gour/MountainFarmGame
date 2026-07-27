@@ -1,165 +1,87 @@
-// Mountain Farm specific functionality with landscape view interactions
+// Mountain Farm logic aligned with alluvial-style planting but with mountain crops and snowfall visuals
 
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('Mountain Farm JS Loaded');
-    
-    // Initialize specific mountain farm features
+    console.log('Mountain Farm JS Loaded (simplified)');
+
+    try {
+        if (window.farmBase && typeof window.farmBase.setSoilType === 'function') {
+            window.farmBase.setSoilType('mountain');
+        }
+    } catch (e) {
+        console.warn('Could not set soil type for mountain', e);
+    }
+
+    // Take over growth timing for this page (no automatic global growth)
+    try {
+        if (window.farmBase) {
+            window.farmBase.disableBaseGrowth = true;
+
+            // Wire reset button (if present) to shared clear helper
+            const resetBtn = document.getElementById('reset-plots-btn');
+            if (resetBtn && typeof window.farmBase.clearAllPlotsForCurrentPage === 'function') {
+                resetBtn.addEventListener('click', function() {
+                    window.farmBase.clearAllPlotsForCurrentPage();
+                });
+            }
+        }
+    } catch (e) {}
+
     setupMountainPlots();
-    setupFarmCells();
-    setupMountainToolSelection();
-    setupWeatherSystem();
-    setupAltitudeEffects();
-    
-    // Override base plot visual updates
     window.farmBase.updatePlotVisuals = updateMountainPlotVisuals;
 
-    // Fetch market prices initially and refresh periodically to use real prices
-    try {
-        if (window.farmBase.fetchPrices) {
-            window.farmBase.fetchPrices();
-            setInterval(() => window.farmBase.fetchPrices(), 30000);
-        }
-    } catch(e) { console.warn('Price fetch setup failed', e); }
-
-    // Re-apply dynamic economy after page-specific initializations
-    try {
-        if (window.farmBase && window.farmBase.saveGameState) {
-            // Slight delay to allow loadGameState normalization
-            setTimeout(() => {
-                if (typeof applyDynamicEconomy === 'function') {
-                    applyDynamicEconomy();
-                    window.farmBase.updateResourceDisplay();
-                    window.farmBase.renderStorageUI && window.farmBase.renderStorageUI();
-                }
-            }, 100);
-        }
-    } catch(e) {}
-
-    // Mountain personal tips UI
-    try {
-        const inEl = document.getElementById('mountain-tip-input');
-        const btn = document.getElementById('save-mountain-tip');
-        const list = document.getElementById('mountain-tips-list');
-        
-        function render(){
-            const arr = JSON.parse(localStorage.getItem('mountainTips')||'[]');
-            if (list) list.innerHTML = arr.slice(-5).map(t=>'<div>• '+escapeHtml(t)+'</div>').join('');
-        }
-        function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c])); }
-        if (btn && inEl) {
-            btn.addEventListener('click', function(){
-                const v = (inEl.value||'').trim();
-                if (!v) return;
-                const arr = JSON.parse(localStorage.getItem('mountainTips')||'[]');
-                arr.push(v);
-                localStorage.setItem('mountainTips', JSON.stringify(arr));
-                inEl.value = '';
-                render();
-                window.farmBase.showMessage('Saved your tip.', 'success');
-            });
-            render();
-        }
-    } catch(e) {}
-    
+    // Light weather loop – show snowfall roughly every 5 seconds
+    setInterval(() => {
+        triggerMountainSnowfall();
+    }, 5000);
 });
-
-// Ensure clicking tool buttons updates selected tool and UI state
-function setupMountainToolSelection() {
-    const toolBtns = document.querySelectorAll('.tool-btn');
-    toolBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-            toolBtns.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            const tool = this.getAttribute('data-tool');
-            if (tool) {
-                window.farmBase.gameState.selectedTool = tool;
-            }
-        });
-    });
-}
-
-// Support clicks on the center "farm-cell" grid as well as the terrace plots
-function setupFarmCells() {
-    const cells = document.querySelectorAll('.farm-cell');
-    cells.forEach(cell => {
-        const row = parseInt(cell.getAttribute('data-row'));
-        const col = parseInt(cell.getAttribute('data-col'));
-        cell.addEventListener('click', function(e){
-            e.preventDefault();
-            handleMountainPlotClick(row, col, cell);
-        });
-    });
-}
 
 function setupMountainPlots() {
     const farmingPlots = document.querySelectorAll('.farming-plot');
-    
     farmingPlots.forEach(plot => {
         const row = parseInt(plot.dataset.row);
         const col = parseInt(plot.dataset.col);
-        
-        // Add click handler for plot interactions
+
         plot.addEventListener('click', function(e) {
             e.preventDefault();
             handleMountainPlotClick(row, col, plot);
         });
-        
-        // Add hover effects with altitude consideration
+
         plot.addEventListener('mouseenter', function() {
             if (!plot.classList.contains('has-crop')) {
-                const altitude = getMountainAltitude(row);
-                const brightness = 1.2 - (altitude * 0.1); // Higher altitude = less bright
-                plot.style.filter = `brightness(${brightness}) contrast(1.1)`;
+                plot.style.filter = 'brightness(1.1) contrast(1.05)';
             }
         });
-        
+
         plot.addEventListener('mouseleave', function() {
             plot.style.filter = '';
         });
-        
-        // Initialize plot visual state
+
         updateMountainPlotVisual(row, col, plot);
     });
 }
 
-function getMountainAltitude(row) {
-    // Higher rows = higher altitude, more challenging conditions
-    const altitudes = {
-        1: 0.8, // High altitude - harsh conditions
-        2: 0.5, // Mid slope - moderate conditions  
-        3: 0.2  // Lower slope - better conditions
-    };
-    return altitudes[row] || 0.5;
-}
-
 function handleMountainPlotClick(row, col, plotElement) {
     const plotState = window.farmBase.getPlotState(row, col);
-    const tool = window.farmBase.gameState.selectedTool;
+    // Read the active tool directly from the UI to avoid stale state
+    const activeToolBtn = document.querySelector('.tool-btn.active');
+    let tool = window.farmBase.gameState.selectedTool;
+    if (activeToolBtn && activeToolBtn.dataset.tool) {
+        const raw = activeToolBtn.dataset.tool;
+        if (raw === 'natural-fert' || raw === 'nitrogen' || raw === 'phosphorus' || raw === 'potassium') {
+            tool = 'fertilizer';
+        } else {
+            tool = raw;
+        }
+    }
     const crop = window.farmBase.gameState.selectedCrop;
-    const altitude = getMountainAltitude(row);
-    
-    console.log(`Mountain Plot (${row},${col}) clicked with tool: ${tool}, altitude: ${altitude}`);
-    
-    switch(tool) {
-        case 'alpine':
-            // Alpine plow tool - prepares harsh mountain soil
-            if (!plotState.crop) {
-                prepareMountainSoil(row, col, plotElement);
-            } else {
-                window.farmBase.showMessage('Plot already has crops!', 'warning');
-            }
-            break;
-            
+
+    switch (tool) {
         case 'plant':
-            // Plant hardy mountain crops
             if (!plotState.crop) {
-                if (canPlantAtAltitude(crop, altitude)) {
-                    if (window.farmBase.plantCrop(row, col, crop)) {
-                        updateMountainPlotVisual(row, col, plotElement);
-                        addMountainPlantingEffect(plotElement, altitude);
-                    }
-                } else {
-                    window.farmBase.showMessage(`${crop} cannot survive at this altitude!`, 'error');
+                if (window.farmBase.plantCrop(row, col, crop)) {
+                    addMountainSeedDropAnimation(plotElement, crop);
+                    updateMountainPlotVisual(row, col, plotElement);
+                    startMountainGrowthTimer(row, col, plotElement);
                 }
             } else if (plotState.ready) {
                 if (window.farmBase.harvestCrop(row, col)) {
@@ -170,46 +92,37 @@ function handleMountainPlotClick(row, col, plotElement) {
                 window.farmBase.showMessage('This plot already has crops growing!', 'warning');
             }
             break;
-            
-        case 'greenhouse':
-            // Build greenhouse for protection
-            buildGreenhouse(row, col, plotElement);
-            break;
-            
-        case 'windbreak':
-            // Build windbreak protection
-            buildWindbreak(row, col, plotElement);
-            break;
-            
-        case 'harvest':
-            // Harvesting tool
-            if (plotState.crop && plotState.ready) {
-                if (window.farmBase.harvestCrop(row, col)) {
-                    updateMountainPlotVisual(row, col, plotElement);
-                    addMountainHarvestEffect(plotElement);
+        case 'water':
+            if (plotState.crop) {
+                if (window.farmBase.waterPlot(row, col)) {
+                    addMountainWaterEffect(plotElement);
+                    evaluateMountainSustainableStep(row, col, plotElement, 'water');
                 }
-            } else if (plotState.crop) {
-                window.farmBase.showMessage('Crop is not ready for harvest yet!', 'warning');
             } else {
-                window.farmBase.showMessage('Nothing to harvest here!', 'warning');
+                window.farmBase.showMessage('Plant something first!', 'warning');
             }
             break;
-            
-        case 'inspect':
-            // Inspect plot conditions
-            inspectMountainConditions(row, col, plotElement);
+        case 'fertilizer':
+            if (plotState.crop) {
+                window.farmBase.updateParametersOnAction('fertilize-' + window.farmBase.gameState.fertilizerType);
+                window.farmBase.showMessage('Fertilizer applied on this mountain plot – help roots in cold, shallow soil.', 'success');
+                addMountainFertilizerEffect(plotElement);
+                evaluateMountainSustainableStep(row, col, plotElement, 'fertilizer');
+            } else {
+                window.farmBase.showMessage('Plant a crop here before using fertilizer.', 'warning');
+            }
             break;
         case 'asset-compost':
             placeSustainableAssetMountain(row, col, plotElement, 'compost');
-            break;
-        case 'asset-mulch':
-            placeSustainableAssetMountain(row, col, plotElement, 'mulch');
             break;
         case 'asset-drip':
             placeSustainableAssetMountain(row, col, plotElement, 'drip');
             break;
         case 'asset-rainwater':
             placeSustainableAssetMountain(row, col, plotElement, 'rainwater');
+            break;
+        case 'asset-mulch':
+            placeSustainableAssetMountain(row, col, plotElement, 'mulch');
             break;
         case 'asset-solar':
             placeSustainableAssetMountain(row, col, plotElement, 'solar');
@@ -226,7 +139,301 @@ function handleMountainPlotClick(row, col, plotElement) {
         case 'asset-remove':
             removeOneAssetMountain(row, col, plotElement);
             break;
+        case 'harvest':
+            if (plotState.crop && plotState.ready) {
+                if (window.farmBase.harvestCrop(row, col)) {
+                    updateMountainPlotVisual(row, col, plotElement);
+                    addMountainHarvestEffect(plotElement);
+                }
+            } else if (plotState.crop) {
+                window.farmBase.showMessage('Crop is not ready for harvest yet!', 'warning');
+            } else {
+                window.farmBase.showMessage('Nothing to harvest here!', 'warning');
+            }
+            break;
     }
+
+    // Refresh right-sidebar guidance for this specific plot
+    try {
+        if (window.farmBase && typeof window.farmBase.updateGrowthInstructions === 'function') {
+            window.farmBase.updateGrowthInstructions(row, col);
+        }
+    } catch (e) {}
+}
+
+function updateMountainPlotVisualLegacy(row, col, plotElement) {
+    const plotState = window.farmBase.getPlotState(row, col);
+    const existingOverlays = plotElement.querySelectorAll('.crop-overlay');
+    existingOverlays.forEach(o => o.remove());
+
+    plotElement.classList.remove('has-crop', 'stage-1', 'stage-2', 'stage-3', 'stage-4', 'ready-harvest');
+
+    if (plotState.crop) {
+        plotElement.classList.add('has-crop');
+        plotElement.classList.add('stage-' + plotState.stage);
+        if (plotState.ready) plotElement.classList.add('ready-harvest');
+
+        const cropOverlay = document.createElement('div');
+        cropOverlay.className = 'crop-overlay crop-stage-' + plotState.stage;
+
+        const stage = plotState.stage || 1;
+        const cropImages = {
+            buckwheat: 'assets/images/crops/mountain-buckwheat-stage-' + stage + '.png',
+            mountain_potato: 'assets/images/crops/mountain-potato-stage-' + stage + '.png',
+            mountain_apple: 'assets/images/crops/mountain-apple-stage-' + stage + '.png',
+            alpine_herbs: 'assets/images/crops/alpine-herbs-stage-' + stage + '.png',
+            peach: 'assets/images/crops/mountain-peach-stage-' + stage + '.png',
+            green_peas: 'assets/images/crops/mountain-peas-stage-' + stage + '.png'
+        };
+
+        const imagePath = cropImages[plotState.crop];
+        if (imagePath) {
+            cropOverlay.style.backgroundImage = 'url("' + imagePath + '")';
+            cropOverlay.style.backgroundSize = 'contain';
+            cropOverlay.style.backgroundRepeat = 'no-repeat';
+            cropOverlay.style.backgroundPosition = 'center';
+            plotElement.appendChild(cropOverlay);
+        }
+    }
+}
+
+function updateMountainPlotVisualsLegacy() {
+    const plots = document.querySelectorAll('.farming-plot');
+    plots.forEach(plot => {
+        const row = parseInt(plot.dataset.row);
+        const col = parseInt(plot.dataset.col);
+        updateMountainPlotVisual(row, col, plot);
+    });
+}
+
+function startMountainGrowthTimer(row, col, plotElement) {
+    const plotState = window.farmBase.getPlotState(row, col);
+    if (!plotState.crop) return;
+    // Action-driven growth: planting just ensures stage 1 is visible.
+    window.farmBase.setPlotState(row, col, { stage: 1, ready: false });
+    updateMountainPlotVisual(row, col, plotElement);
+}
+
+// Advance mountain crop growth one stage per successful step (water/fertilizer)
+function advanceMountainGrowthStage(row, col, plotElement, reason) {
+    const plotState = window.farmBase.getPlotState(row, col);
+    if (!plotState.crop) return;
+
+    let nextStage = plotState.stage || 1;
+    if (nextStage >= 4) {
+        window.farmBase.setPlotState(row, col, { stage: 4, ready: true });
+        updateMountainPlotVisual(row, col, plotElement);
+        window.farmBase.showStepCompleteAnimation && window.farmBase.showStepCompleteAnimation(row, col);
+        return;
+    }
+
+    nextStage += 1;
+    const isReady = nextStage >= 4;
+    window.farmBase.setPlotState(row, col, { stage: nextStage, ready: isReady });
+    updateMountainPlotVisual(row, col, plotElement);
+    window.farmBase.showStepCompleteAnimation && window.farmBase.showStepCompleteAnimation(row, col);
+}
+
+function addMountainSeedDropAnimation(plotElement, cropType) {
+    const seed = document.createElement('div');
+    seed.className = 'seed-drop-animation';
+    const seedImages = {
+        buckwheat: 'assets/images/crops/mountain-buckwheat-icon.png',
+        mountain_potato: 'assets/images/crops/mountain-potato-icon.png',
+        mountain_apple: 'assets/images/crops/mountain-apple-icon.png',
+        alpine_herbs: 'assets/images/crops/alpine-herbs-icon.png',
+        peach: 'assets/images/crops/mountain-peach-icon.png',
+        green_peas: 'assets/images/crops/mountain-peas-icon.png'
+    };
+    seed.style.position = 'absolute';
+    seed.style.top = '-20px';
+    seed.style.left = '50%';
+    seed.style.transform = 'translateX(-50%)';
+    seed.style.width = '20px';
+    seed.style.height = '20px';
+    seed.style.backgroundImage = 'url("' + (seedImages[cropType] || seedImages.buckwheat) + '")';
+    seed.style.backgroundSize = 'contain';
+    seed.style.backgroundRepeat = 'no-repeat';
+    seed.style.backgroundPosition = 'center';
+    seed.style.zIndex = '100';
+    seed.style.animation = 'seedDrop 1s ease-in forwards';
+    plotElement.appendChild(seed);
+    setTimeout(() => { if (seed.parentNode) seed.remove(); }, 1000);
+}
+
+function addMountainWaterEffect(plotElement) {
+    const overlay = document.createElement('div');
+    overlay.className = 'water-effect-overlay';
+    overlay.style.position = 'absolute';
+    overlay.style.top = '0';
+    overlay.style.left = '0';
+    overlay.style.right = '0';
+    overlay.style.bottom = '0';
+    overlay.style.backgroundImage = 'url("assets/images/effects/water-effect.png")';
+    overlay.style.backgroundSize = 'cover';
+    overlay.style.backgroundRepeat = 'no-repeat';
+    overlay.style.backgroundPosition = 'center';
+    overlay.style.opacity = '0.7';
+    overlay.style.zIndex = '95';
+    overlay.style.animation = 'fadeInOut 2s ease-in-out forwards';
+    plotElement.appendChild(overlay);
+    setTimeout(() => { if (overlay.parentNode) overlay.remove(); }, 2000);
+}
+
+function addMountainFertilizerEffect(plotElement) {
+    const overlay = document.createElement('div');
+    overlay.className = 'fertilizer-effect-overlay';
+    overlay.style.position = 'absolute';
+    overlay.style.top = '0';
+    overlay.style.left = '0';
+    overlay.style.right = '0';
+    overlay.style.bottom = '0';
+    overlay.style.backgroundImage = 'url("assets/images/effects/fertilizer-effect.png")';
+    overlay.style.backgroundSize = 'cover';
+    overlay.style.backgroundRepeat = 'no-repeat';
+    overlay.style.backgroundPosition = 'center';
+    overlay.style.opacity = '0.85';
+    overlay.style.zIndex = '96';
+    overlay.style.animation = 'fadeInOut 1.8s ease-in-out forwards';
+    plotElement.appendChild(overlay);
+    setTimeout(() => { if (overlay.parentNode) overlay.remove(); }, 1800);
+}
+
+// Only advance growth when sustainable mountain steps are followed
+function evaluateMountainSustainableStep(row, col, plotElement, action, details) {
+    const state = window.farmBase.getPlotState(row, col);
+    if (!state || !state.crop) return;
+
+    const gate = window.farmBase.canAdvanceCropForCurrentConditions
+        ? window.farmBase.canAdvanceCropForCurrentConditions(state.crop, row, col)
+        : { ok: true };
+    if (!gate.ok) {
+        window.farmBase.showMessage(gate.message, 'warning');
+        return;
+    }
+
+    const p = window.farmBase.gameState.params || {};
+    const assets = state.assets || {};
+    const profile = window.farmBase.getCropProfile ? window.farmBase.getCropProfile(state.crop) : null;
+    let score = state.sustainabilityScore || 0;
+    let good = false;
+
+    if (action === 'asset' && details && (details.key === 'compost' || details.key === 'mulch' || details.key === 'trees')) {
+        p.soilHealth = Math.min(1, (p.soilHealth || 0) + 0.035);
+        good = true;
+    } else if (action === 'asset' && details && (details.key === 'drip' || details.key === 'rainwater')) {
+        p.groundwater = Math.min(1, (p.groundwater || 0) + 0.03);
+        good = true;
+    } else if (action === 'water') {
+        const gw = p.groundwater || 0.75;
+        const weather = p.weather || 'normal';
+        if (weather === 'hail' && !assets.greenhouse && !assets.windbreak) {
+            p.soilHealth = Math.max(0, (p.soilHealth || 0) - 0.04);
+            window.farmBase.showMessage('Cold, stormy weather without protection is stressing mountain crops.', 'warning');
+        } else if (gw > (profile && profile.waterPreference === 'dry' ? 0.85 : 0.9) && !assets.drip && !assets.rainwater) {
+            p.soilHealth = Math.max(0, (p.soilHealth || 0) - 0.03);
+            p.groundwater = Math.max(0, gw - 0.04);
+            window.farmBase.showMessage('Too much irrigation without efficient systems is wasting precious melt water.', 'warning');
+        } else {
+            good = true;
+        }
+    } else if (action === 'fertilizer') {
+        const type = window.farmBase.gameState.fertilizerType;
+        if (type === 'natural') {
+            let gain = 0.025;
+            if (profile && profile.sensitivity === 'high') gain += 0.012;  // fruit trees & herbs like rich compost
+            if (profile && profile.sensitivity === 'low') gain -= 0.007;
+            p.soilHealth = Math.min(1, (p.soilHealth || 0) + gain);
+            good = true;
+        } else {
+            let loss = 0.035;
+            if (profile && profile.sensitivity === 'high') loss += 0.02;
+            if (profile && profile.sensitivity === 'low') loss -= 0.01;
+            p.soilHealth = Math.max(0, (p.soilHealth || 0) - loss);
+            window.farmBase.gameState.practices.excessChemicalFertilizer = true;
+            window.farmBase.showMessage('Heavy chemicals on shallow mountain soil are risky. Prefer organic mixes.', 'warning');
+        }
+    }
+
+    if (good) {
+        score += 1;
+    } else {
+        state.sustainabilityMistakes = (state.sustainabilityMistakes || 0) + 1;
+    }
+
+    state.sustainabilityScore = score;
+    window.farmBase.gameState.params = p;
+    window.farmBase.setPlotState(row, col, state);
+    window.farmBase.updateParametersUI && window.farmBase.updateParametersUI();
+
+    const stage = state.stage || 1;
+    const thresholds = window.farmBase.getSustainabilityThresholds
+        ? window.farmBase.getSustainabilityThresholds(state.crop)
+        : [1, 3, 5];
+    if (stage === 1 && score >= thresholds[0]) {
+        advanceMountainGrowthStage(row, col, plotElement, 'sustainable');
+    } else if (stage === 2 && score >= thresholds[1]) {
+        advanceMountainGrowthStage(row, col, plotElement, 'sustainable');
+    } else if (stage === 3 && score >= thresholds[2]) {
+        advanceMountainGrowthStage(row, col, plotElement, 'sustainable');
+    }
+}
+
+function addMountainHarvestEffect(plotElement) {
+    for (let i = 0; i < 6; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'mountain-harvest-sparkle';
+        sparkle.style.position = 'absolute';
+        sparkle.style.width = '6px';
+        sparkle.style.height = '6px';
+        sparkle.style.background = 'linear-gradient(45deg, #FFD700, #F0F8FF)';
+        sparkle.style.borderRadius = '50%';
+        sparkle.style.pointerEvents = 'none';
+        sparkle.style.top = Math.random() * 100 + '%';
+        sparkle.style.left = Math.random() * 100 + '%';
+        sparkle.style.animation = 'mountainSparkle 2.5s ease-out forwards';
+        plotElement.appendChild(sparkle);
+        setTimeout(() => { if (sparkle.parentNode) sparkle.remove(); }, 2500);
+    }
+}
+
+function triggerMountainSnowfall() {
+    try {
+        if (window.farmBase && window.farmBase.gameState && window.farmBase.gameState.params) {
+            window.farmBase.gameState.params.weather = 'hail';
+        }
+    } catch (e) {}
+    createSnowEffect();
+}
+
+function createSnowEffect() {
+    const snowContainer = document.createElement('div');
+    snowContainer.style.position = 'fixed';
+    snowContainer.style.top = '0';
+    snowContainer.style.left = '0';
+    snowContainer.style.width = '100vw';
+    snowContainer.style.height = '100vh';
+    snowContainer.style.pointerEvents = 'none';
+    snowContainer.style.zIndex = '500';
+
+    for (let i = 0; i < 30; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.style.position = 'absolute';
+        snowflake.style.width = '4px';
+        snowflake.style.height = '4px';
+        snowflake.style.background = '#F0F8FF';
+        snowflake.style.borderRadius = '50%';
+        snowflake.style.left = Math.random() * 100 + '%';
+        snowflake.style.top = '-10px';
+        const duration = 3 + Math.random() * 2;
+        const delay = Math.random() * 3;
+        snowflake.style.animation = `snowfall ${duration}s linear infinite`;
+        snowflake.style.animationDelay = `${delay}s`;
+        snowContainer.appendChild(snowflake);
+    }
+
+    document.body.appendChild(snowContainer);
+    setTimeout(() => { if (snowContainer.parentNode) snowContainer.remove(); }, 15000);
 }
 
 function canPlantAtAltitude(crop, altitude) {
@@ -250,8 +457,7 @@ function prepareMountainSoil(row, col, plotElement) {
     
     window.farmBase.gameState.resources.coins -= 10;
     window.farmBase.updateResourceDisplay();
-    
-    // Mark plot as prepared
+
     window.farmBase.setPlotState(row, col, { prepared: true });
     
     plotElement.classList.add('prepared');
@@ -313,52 +519,75 @@ function inspectMountainConditions(row, col, plotElement) {
 
 function updateMountainPlotVisual(row, col, plotElement) {
     const plotState = window.farmBase.getPlotState(row, col);
-    
+
+    // Remove any old crop overlays so we only ever see one crop image
+    const existingOverlays = plotElement.querySelectorAll('.crop-overlay');
+    existingOverlays.forEach(o => o.remove());
+    const activeAssets = (plotState && plotState.assets) || {};
+    plotElement.querySelectorAll('.asset-icon').forEach(iconEl => {
+        const key = Array.from(iconEl.classList).find(c => c !== 'asset-icon');
+        if (!key || !activeAssets[key]) {
+            iconEl.remove();
+        }
+    });
+
     // Reset classes
-    plotElement.classList.remove('has-crop', 'stage-1', 'stage-2', 'stage-3', 'stage-4', 'ready');
-    
+    plotElement.classList.remove('has-crop', 'stage-1', 'stage-2', 'stage-3', 'stage-4', 'ready-harvest');
+
+    // Always set the soil background for this mountain band
+    if (row === 1) {
+        plotElement.style.backgroundImage = 'url("assets/environment/plot-rocky.png")';
+    } else if (row === 2) {
+        plotElement.style.backgroundImage = 'url("assets/environment/plot-mountain.png")';
+    } else {
+        plotElement.style.backgroundImage = 'url("assets/environment/plot-fertile.png")';
+    }
+    plotElement.style.backgroundSize = 'cover';
+    plotElement.style.backgroundPosition = 'center';
+
     if (plotState.crop) {
         plotElement.classList.add('has-crop');
-        plotElement.classList.add(`stage-${plotState.stage}`);
-        
+        const stage = plotState.stage || 1;
+        plotElement.classList.add('stage-' + stage);
         if (plotState.ready) {
-            plotElement.classList.add('ready');
+            plotElement.classList.add('ready-harvest');
         }
-        
-        // Set crop-specific background for mountain crops
-        const mountainCropImages = {
-            buckwheat: 'url("assets/crops/buckwheat-stage-' + plotState.stage + '.png")',
-            barley: 'url("assets/crops/barley-stage-' + plotState.stage + '.png")',
-            potato: 'url("assets/crops/potato-stage-' + plotState.stage + '.png")',
-            herbs: 'url("assets/crops/herbs-stage-' + plotState.stage + '.png")',
-            rye: 'url("assets/crops/rye-stage-' + plotState.stage + '.png")',
-            oats: 'url("assets/crops/oats-stage-' + plotState.stage + '.png")'
+
+        const cropOverlay = document.createElement('div');
+        cropOverlay.className = 'crop-overlay crop-stage-' + stage;
+
+        const cropImages = {
+            buckwheat: 'assets/images/crops/mountain-buckwheat-stage-' + stage + '.png',
+            mountain_potato: 'assets/images/crops/mountain-potato-stage-' + stage + '.png',
+            mountain_apple: 'assets/images/crops/mountain-apple-stage-' + stage + '.png',
+            alpine_herbs: 'assets/images/crops/alpine-herbs-stage-' + stage + '.png',
+            peach: 'assets/images/crops/mountain-peach-stage-' + stage + '.png',
+            green_peas: 'assets/images/crops/mountain-peas-stage-' + stage + '.png'
         };
-        
-        // Get appropriate mountain plot background based on row
-        let plotBackground = '';
-        if (row === 1) plotBackground = 'url("assets/environment/plot-rocky.png")';
-        else if (row === 2) plotBackground = 'url("assets/environment/plot-mountain.png")';
-        else plotBackground = 'url("assets/environment/plot-fertile.png")';
-        
-        if (mountainCropImages[plotState.crop]) {
-            plotElement.style.backgroundImage = `${mountainCropImages[plotState.crop]}, ${plotBackground}`;
-            plotElement.style.backgroundSize = 'cover, cover';
-            plotElement.style.backgroundPosition = 'center, center';
+
+        const imagePath = cropImages[plotState.crop];
+        if (imagePath) {
+            cropOverlay.style.backgroundImage = 'url("' + imagePath + '")';
+            // Match plateau-style visual sizing: use contained images
+            // and slightly smaller per-stage scale so mountain crops
+            // feel a bit shorter than plateau.
+            cropOverlay.style.backgroundSize = 'contain';
+            cropOverlay.style.backgroundRepeat = 'no-repeat';
+            cropOverlay.style.backgroundPosition = 'center';
+
+            if (stage === 1) {
+                cropOverlay.style.transform = 'scale(0.65)';
+            } else if (stage === 2) {
+                cropOverlay.style.transform = 'scale(0.8)';
+            } else if (stage === 3) {
+                cropOverlay.style.transform = 'scale(0.9)';
+            } else if (stage === 4) {
+                cropOverlay.style.transform = 'scale(0.95)';
+            }
+            plotElement.appendChild(cropOverlay);
         }
-    } else {
-        // Reset to default mountain plot appearance based on altitude
-        if (row === 1) {
-            plotElement.style.backgroundImage = 'url("assets/environment/plot-rocky.png")';
-        } else if (row === 2) {
-            plotElement.style.backgroundImage = 'url("assets/environment/plot-mountain.png")';
-        } else {
-            plotElement.style.backgroundImage = 'url("assets/environment/plot-fertile.png")';
-        }
-        plotElement.style.backgroundSize = 'cover';
-        plotElement.style.backgroundPosition = 'center';
     }
-    
+
     // Add special building effects
     if (plotState.greenhouse) {
         plotElement.classList.add('greenhouse');
@@ -516,8 +745,6 @@ function setupWeatherSystem() {
 }
 
 function triggerSnowfall() {
-    window.farmBase.showMessage('❄️ Light snowfall! Temperature drops.', 'info');
-    
     // Create snow effect
     createSnowEffect();
     
@@ -531,8 +758,6 @@ function triggerSnowfall() {
 }
 
 function triggerMountainWind() {
-    window.farmBase.showMessage('🌬️ Strong mountain winds!', 'warning');
-    
     // Add wind effect
     const windEffect = document.createElement('div');
     windEffect.className = 'mountain-wind';
@@ -546,8 +771,6 @@ function triggerMountainWind() {
 }
 
 function triggerSunnyWeather() {
-    window.farmBase.showMessage('☀️ Beautiful mountain sunshine!', 'success');
-    
     // Boost growth for all crops
     Object.keys(window.farmBase.gameState.plots).forEach(plotKey => {
         const plot = window.farmBase.gameState.plots[plotKey];
@@ -700,7 +923,11 @@ function placeSustainableAssetMountain(row, col, plotElement, key) {
     else if (key === 'biogas') { icon.style.left = '2px'; icon.style.bottom = '2px'; icon.style.backgroundImage = 'url("assets/images/sustainable/energy/biogas.png")'; }
     else if (key === 'trees') { icon.style.right = '2px'; icon.style.top = '2px'; icon.style.backgroundImage = 'url("assets/images/sustainable/energy/trees.png")'; }
     plotElement.appendChild(icon);
-    window.farmBase.showMessage('Installed ' + key + ' on this plot.', 'success');
+    const label = window.farmBase.getAssetLabel
+        ? window.farmBase.getAssetLabel(window.farmBase.gameState.soilType, key)
+        : key;
+    window.farmBase.showMessage('Installed ' + label + ' on this mountain plot.', 'success');
+    evaluateMountainSustainableStep(row, col, plotElement, 'asset', { key });
 }
 
 function removeOneAssetMountain(row, col, plotElement) {

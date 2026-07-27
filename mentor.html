@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farming Mentor - The Sustainable Agriculture Encyclopedia</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Intense Dark Neon Animated Background */
+            background: linear-gradient(45deg, #0f0c29, #302b63, #0f0c29, #24243e);
+            background-size: 300% 300%;
+            animation: cosmicGradient 10s ease infinite;
+            font-family: 'Nunito', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes cosmicGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating intense neon particles */
+        body::before, body::after {
+            content: '✨';
+            position: fixed;
+            font-size: 3rem;
+            opacity: 0.8;
+            z-index: -1;
+            text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+            animation: floatStars 8s ease-in-out infinite alternate;
+        }
+        body::after {
+            content: '🌟';
+            font-size: 4rem;
+            top: 15%;
+            left: 80%;
+            animation-duration: 12s;
+            animation-direction: alternate-reverse;
+            text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+        }
+
+        @keyframes floatStars {
+            0% { transform: translateY(-30px) scale(0.8) rotate(0deg); opacity: 0.5; }
+            100% { transform: translateY(50px) scale(1.5) rotate(45deg); opacity: 1; }
+        }
+
+        /* 
+           Almost full page to show detailed content
+        */
+        .mentor-page {
+            width: 96vw;
+            height: 96vh;
+            max-width: 1800px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            gap: 20px;
+            border-radius: 40px;
+            box-shadow: 0 0 50px rgba(0,255,255,0.2), inset 0 0 30px rgba(255,0,255,0.2);
+            background: rgba(10, 10, 20, 0.6);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Header glowing and dark */
+        .page-header {
+            background: linear-gradient(135deg, #1a0b2e 0%, #3b185f 100%);
+            color: #fff;
+            padding: 20px 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255,0,255,0.3);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: neonPulse 2s infinite alternate;
+            border: 2px solid #ff00ff;
+        }
+
+        @keyframes neonPulse {
+            0% { box-shadow: 0 0 15px rgba(255,0,255,0.4), inset 0 0 10px rgba(0,255,255,0.2); }
+            100% { box-shadow: 0 0 30px rgba(255,0,255,0.8), inset 0 0 20px rgba(0,255,255,0.5); }
+        }
+
+        .header-text {
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .page-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3vw; 
+            color: #ffffff;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff;
+            letter-spacing: 2px;
+            animation: titleGlow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+            to { text-shadow: 0 0 10px #fff, 0 0 20px #00ffff, 0 0 40px #00ffff; }
+        }
+        
+        .page-subtitle {
+            font-size: 1.2em;
+            font-weight: 800;
+            color: #00ffff;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+            border: 1px solid #00ffff;
+        }
+        
+        .back-btn {
+            background: #2a0845;
+            color: #ff00ff;
+            font-family: 'Fredoka One', cursive;
+            border: 2px solid #00ffff;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 0 15px rgba(0,255,255,0.5);
+            text-shadow: 0 0 5px #ff00ff;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: #ff00ff;
+            color: #fff;
+            border-color: #ff00ff;
+            box-shadow: 0 0 25px rgba(255,0,255,0.8);
+            text-shadow: 0 0 5px #fff;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            min-height: 0; 
+        }
+        
+        /* Dark Vibrant Sidebar */
+        .sidebar-nav {
+            background: rgba(20, 10, 30, 0.85);
+            border-radius: 30px;
+            padding: 20px;
+            width: 300px;
+            overflow-y: auto;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+            border: 2px solid #00ffff;
+            animation: slideRight 0.8s ease-out;
+        }
+
+        .sidebar-nav::-webkit-scrollbar { width: 6px; }
+        .sidebar-nav::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); border-radius: 10px; }
+        .sidebar-nav::-webkit-scrollbar-thumb { background: #00ffff; border-radius: 10px; }
+        
+        .nav-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6em;
+            text-align: center;
+            color: #ff00ff;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.5);
+            padding: 12px;
+            border-radius: 20px;
+            border: 2px dashed #00ffff;
+            text-shadow: 0 0 10px rgba(255,0,255,0.5);
+        }
+        
+        .nav-item {
+            padding: 16px 20px;
+            margin: 12px 0;
+            background: rgba(30, 20, 50, 0.8);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 800;
+            font-size: 1.1em;
+            color: #00ffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid transparent;
+        }
+        
+        .nav-item:hover {
+            transform: scale(1.05) translateX(10px);
+            background: #2a0845;
+            border-color: #ff00ff;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+            text-shadow: 0 0 5px #ff00ff;
+            z-index: 10;
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(90deg, #ff00ff, #8a2be2);
+            color: white;
+            border-color: #00ffff;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+            text-shadow: 0 0 5px #fff;
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            background: rgba(15, 10, 25, 0.9);
+            border-radius: 30px;
+            flex: 1;
+            padding: 40px;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+            overflow-y: auto;
+            border: 2px solid #ff00ff;
+            position: relative;
+            animation: slideUp 0.8s ease-out;
+            scroll-behavior: smooth;
+        }
+
+        .main-content::-webkit-scrollbar { width: 10px; }
+        .main-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.4); border-radius: 10px; }
+        .main-content::-webkit-scrollbar-thumb { background: #ff00ff; border-radius: 10px; }
+        
+        .topic-section {
+            display: none;
+            animation: flashZoom 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes flashZoom {
+            0% { opacity: 0; transform: scale(0.8) translateY(50px); filter: brightness(2); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1); }
+        }
+        
+        .topic-section.active {
+            display: block;
+        }
+        
+        .topic-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #00ffff;
+        }
+
+        .topic-header::after {
+            content: '⚡';
+            position: absolute;
+            right: 5%;
+            top: -10px;
+            font-size: 2.5rem;
+            animation: zap 2s infinite;
+        }
+        @keyframes zap { 
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5) rotate(15deg); }
+        }
+        
+        .topic-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.8em;
+            color: #00ffff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(0,255,255,0.6);
+        }
+        
+        .topic-intro {
+            font-size: 1.3em;
+            color: #ff00ff;
+            font-weight: 700;
+            background: rgba(0,0,0,0.5);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            border: 1px solid #ff00ff;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, rgba(40,10,60,0.8), rgba(20,5,40,0.9));
+            border: 2px solid #00ffff;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 25px;
+            box-shadow: 0 0 20px rgba(0,255,255,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-20deg);
+            animation: shine 4s infinite;
+        }
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 0 30px rgba(255,0,255,0.4);
+            border-color: #ff00ff;
+        }
+        
+        .info-card h3 {
+            color: #00ffff;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 10px rgba(0,255,255,0.5);
+        }
+        .info-card h3::before { content: '🚀'; }
+        
+        .info-card p, .info-card li {
+            color: #d8e2ea;
+            font-size: 1.2em;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+        
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .crop-card {
+            background: rgba(20, 10, 30, 0.8);
+            border: 2px solid #ff00ff;
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: inset 0 0 20px rgba(255,0,255,0.1);
+            position: relative;
+        }
+        
+        .crop-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 0 25px #00ffff, inset 0 0 20px rgba(0,255,255,0.4);
+            border-color: #00ffff;
+            z-index: 5;
+        }
+        
+        .crop-icon-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px rgba(0,255,255,0.8));
+            animation: levitate 3s infinite ease-in-out;
+        }
+
+        @keyframes levitate {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        .crop-name {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8em;
+            color: #ff00ff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255,0,255,0.4);
+        }
+        
+        .crop-info {
+            font-size: 1em;
+            line-height: 1.6;
+            color: #bec8d2;
+            text-align: left;
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .crop-info strong {
+            color: #00ffff;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff00ff, #8a2be2);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin: 5px 2px;
+            box-shadow: 0 0 10px rgba(255,0,255,0.4);
+        }
+        
+        .tip-box {
+            background: rgba(40, 20, 10, 0.8);
+            border: 2px dashed #ff9f43;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 25px;
+            box-shadow: 0 0 20px rgba(255, 159, 67, 0.3);
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #feca57;
+            position: relative;
+            animation: pulseBorder 2s infinite;
+        }
+
+        @keyframes pulseBorder {
+            0%, 100% { border-color: #ff9f43; }
+            50% { border-color: #ff6b6b; }
+        }
+        
+        .tip-box::before {
+            content: "💡 MEGA TIP!";
+            display: block;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.4em;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+        
+        .practice-list {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+        }
+        
+        .practice-list li {
+            background: rgba(20, 10, 30, 0.8);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            border: 2px solid #00ffff;
+            border-left-width: 10px;
+            transition: all 0.3s;
+            font-size: 1.15em;
+            color: #d8e2ea;
+            box-shadow: 0 0 10px rgba(0,255,255,0.1);
+        }
+        
+        .practice-list li:hover {
+            border-left-width: 20px;
+            border-color: #ff00ff;
+            transform: translateX(15px);
+            box-shadow: 0 0 20px rgba(255,0,255,0.3);
+        }
+        
+        .practice-list li strong {
+            font-family: 'Fredoka One', cursive;
+            color: #00ffff;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.3em;
+        }
+        
+        h3 {
+            color: #ff00ff;
+            font-family: 'Fredoka One', cursive;
+            margin: 35px 0 15px 0;
+            font-size: 2em;
+            text-shadow: 0 0 10px rgba(255,0,255,0.4);
+        }
+        
+        ul { margin-left: 20px; }
+        ul li { margin: 10px 0; font-weight: bold; }
+        
+        .section-divider {
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #00ffff, #ff00ff, #00ffff, transparent);
+            background-size: 200% 100%;
+            animation: flowLine 3s linear infinite;
+            margin: 40px 0;
+            border-radius: 2px;
+        }
+
+        @keyframes flowLine {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+        
+        .highlight-box {
+            background: rgba(60, 20, 80, 0.5);
+            border: 2px dashed #00ffff;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 20px;
+            font-size: 1.1em;
+            color: #d8e2ea;
+            box-shadow: inset 0 0 15px rgba(0,255,255,0.2);
+        }
+        
+        .highlight-box strong {
+            color: #ff00ff;
+            font-size: 1.2em;
+            text-shadow: 0 0 5px rgba(255,0,255,0.5);
+        }
+
+        .quick-facts-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .quick-fact-card {
+            flex: 1 1 200px;
+            background: linear-gradient(135deg, rgba(20,5,40,0.9), rgba(10,25,50,0.9));
+            border-radius: 20px;
+            padding: 15px;
+            color: white;
+            box-shadow: 0 0 15px rgba(0,255,255,0.3);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            transition: transform 0.3s;
+            border: 2px solid #00ffff;
+        }
+        
+        .quick-fact-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: #ff00ff;
+            box-shadow: 0 0 25px rgba(255,0,255,0.5);
+        }
+
+        .quick-fact-icon {
+            font-size: 2.5em;
+            text-shadow: 0 0 15px rgba(0,255,255,0.8);
+            animation: wobble 3s infinite ease-in-out;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .quick-fact-text { display: flex; flex-direction: column; gap: 5px; }
+
+        .quick-fact-label {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2em;
+            color: #ff00ff;
+            text-shadow: 0 0 5px rgba(255,0,255,0.4);
+        }
+
+        .quick-fact-desc {
+            font-size: 1em;
+            color: #bec8d2;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="mentor-page">
+        <div class="page-header">
+            <a class="back-btn" href="index.html">← Farm</a>
+            <div class="header-text">
+                <h1 class="page-title">📚 The Big Farm Encyclopedia</h1>
+                <p class="page-subtitle">Learn all the coolest secrets to grow an awesome farm! 🚜🌟</p>
+            </div>
+            <div style="font-size:3em; animation: bounce 2s infinite;">🧑‍🌾</div>
+        </div>
+        
+        <div class="content-wrapper">
+            <aside class="sidebar-nav">
+                <div class="nav-title">📖 Chapters</div>
+                <div class="nav-item active" data-topic="alluvial">🌾 Alluvial & Plains</div>
+                <div class="nav-item" data-topic="plateau">🪴 Plateau Crops</div>
+                <div class="nav-item" data-topic="hillside">🏔️ Hillside Magic</div>
+                <div class="nav-item" data-topic="mountain">🗻 Mountain Peaks</div>
+                <div class="nav-item" data-topic="soil">🌱 Soil Regeneration</div>
+                <div class="nav-item" data-topic="water">💧 Water Wisdom</div>
+                <div class="nav-item" data-topic="sustainable">♻️ Sustainable Systems</div>
+            </aside>
+            
+            <main class="main-content">
+                <!-- Alluvial Crops -->
+                <section id="topic-alluvial" class="topic-section active">
+                    <div class="topic-header">
+                        <h2 class="topic-title">🌾 Alluvial Plains: Deep & Rich Soil</h2>
+                        <p class="topic-intro">The nutrient powerhouse deposited by ancient rivers</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Soil Science & Agronomy</h3>
+                        <p>Alluvial soils are formed by centuries of river sediment deposition. They are globally recognized as the most fertile agricultural soils, providing optimal conditions for intensive root development.</p>
+                        <ul>
+                            <li><strong>Composition:</strong> Ideal loam texture (approx. 40% sand, 40% silt, 20% clay) offering perfect soil aeration.</li>
+                            <li><strong>Chemical Profile:</strong> Naturally rich in Potash and Lime, but typically requires Nitrogen supplementation and organic matter (target 5-8% organic carbon).</li>
+                            <li><strong>Hydrology:</strong> High Water Holding Capacity (WHC) of 1.5 to 2.0 inches of water per foot of soil, perfect for high-yield crops.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="crop-grid">
+                        <div class="crop-card">
+                            <img src="assets/images/crops/rice-icon.png" alt="Rice" class="crop-icon-img" onerror="this.src='assets/images/crops/rice-stage-4.png'">
+                            <div class="crop-name">Rice (Paddy)</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Extremely High (1,200-1,500 mm)<br>
+                                <strong>Soil pH:</strong> 5.5 - 6.5<br>
+                                <strong>Growth Cycle:</strong> 105-150 days<br>
+                                <strong>NPK Requirement:</strong> 100:50:50 kg/ha<br>
+                                <em>Agronomy Tip: Puddling creates a hardpan layer reducing water percolation losses.</em>
+                                <div style="margin-top:15px">
+                                    <span class="tag">Puddling</span>
+                                    <span class="tag">High Yield</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="crop-card">
+                            <img src="assets/images/crops/maize-stage-4.png" alt="Maize" class="crop-icon-img">
+                            <div class="crop-name">Maize</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Moderate (500-800 mm)<br>
+                                <strong>Soil pH:</strong> 6.0 - 7.5<br>
+                                <strong>Growth Cycle:</strong> 90-120 days<br>
+                                <strong>NPK Requirement:</strong> 120:60:40 kg/ha<br>
+                                <em>Agronomy Tip: Highly sensitive to waterlogging. Ridging prevents root suffocation.</em>
+                                <div style="margin-top:15px">
+                                    <span class="tag">Sun Lover</span>
+                                    <span class="tag">Strong Roots</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="crop-card">
+                            <img src="assets/images/crops/wheat-icon.png" alt="Wheat" class="crop-icon-img" onerror="this.src='assets/images/crops/wheat-stage-4.png'">
+                            <div class="crop-name">Wheat</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Moderate (450-650 mm)<br>
+                                <strong>Soil pH:</strong> 6.0 - 7.0<br>
+                                <strong>Growth Cycle:</strong> 120-150 days<br>
+                                <strong>NPK Requirement:</strong> 120:60:40 kg/ha<br>
+                                <em>Agronomy Tip: Crown root initiation (21 days) is the most critical irrigation stage.</em>
+                                <div style="margin-top:15px">
+                                    <span class="tag">Cool Season</span>
+                                    <span class="tag">Golden Harvest</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="crop-card">
+                            <img src="assets/images/crops/potato-stage-4.png" alt="Potato" class="crop-icon-img">
+                            <div class="crop-name">Potato</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Moderate/Even (500-700 mm)<br>
+                                <strong>Soil pH:</strong> 5.0 - 6.0 (Prefers acidity)<br>
+                                <strong>Growth Cycle:</strong> 80-120 days<br>
+                                <strong>NPK Requirement:</strong> 150:100:120 kg/ha<br>
+                                <em>Agronomy Tip: Earthing up at 40 days prevents tuber greening from sun exposure.</em>
+                                <div style="margin-top:15px">
+                                    <span class="tag">Tuber</span>
+                                    <span class="tag">Energy Packed</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="crop-card">
+                            <img src="assets/images/crops/tea-stage-4.png" alt="Tea" class="crop-icon-img">
+                            <div class="crop-name">Tea</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> High (1,500-3,000 mm)<br>
+                                <strong>Soil pH:</strong> 4.5 - 5.5<br>
+                                <strong>Lifespan:</strong> Perennial (40-50+ years)<br>
+                                <strong>Harvest:</strong> Plucking every 7-14 days<br>
+                                <em>Agronomy Tip: Strict drainage required; standing water kills tea roots in 48 hours.</em>
+                                <div style="margin-top:15px">
+                                    <span class="tag">Perennial</span>
+                                    <span class="tag">Acidic Soil</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Plateau Crops -->
+                <section id="topic-plateau" class="topic-section">
+                    <div class="topic-header">
+                        <h2 class="topic-title">🪴 Plateau: Dry & Hardy Resilience</h2>
+                        <p class="topic-intro">Farming on the high plains where water efficiency is critical</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Soil Science & Arid Agronomy</h3>
+                        <p>Plateau soils are often shallow, rocky, and fast-draining. Farming here relies on crops biologically evolved for deep rooting and minimal transpiration.</p>
+                        <ul>
+                            <li><strong>Composition:</strong> Frequently derived from basalt rock (like Black Cotton/Regur soils). Exceptional moisture retention at depth.</li>
+                            <li><strong>Challenges:</strong> Vulnerable to severe wind erosion and sun-baking due to high elevation.</li>
+                            <li><strong>Hydrology:</strong> Low rainfall zones (300-800 mm annually). Rainwater harvesting is mandatory for success.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="crop-grid">
+                        <div class="crop-card">
+                            <img src="assets/images/crops/plateau-barley-icon.png" alt="Barley" class="crop-icon-img" onerror="this.src='assets/images/crops/plateau-barley-stage-4.png'">
+                            <div class="crop-name">Barley</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Low (300-400 mm)<br>
+                                <strong>Soil pH:</strong> 6.0 - 8.0<br>
+                                <strong>Drought Tolerance:</strong> Extremely High<br>
+                                <strong>NPK Requirement:</strong> 60:30:20 kg/ha<br>
+                                <em>Agronomy Tip: Highly tolerant to soil salinity, making it perfect for degraded plateau soils.</em>
+                                <div style="margin-top:15px"><span class="tag">Hardy</span><span class="tag">Fast Grower</span></div>
+                            </div>
+                        </div>
+                        
+                        <div class="crop-card">
+                            <img src="assets/images/crops/plateau-gram-icon.png" alt="Gram" class="crop-icon-img" onerror="this.src='assets/images/crops/plateau-gram-stage-4.png'">
+                            <div class="crop-name">Gram (Chickpea)</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Low (250-400 mm)<br>
+                                <strong>Soil pH:</strong> 6.0 - 7.5<br>
+                                <strong>Growth Cycle:</strong> 90-150 days<br>
+                                <strong>Nitrogen Fixation:</strong> Fixes ~40-60 kg N/ha<br>
+                                <em>Agronomy Tip: Rhizobium inoculation before sowing boosts naturally fixed soil nitrogen by 30%.</em>
+                                <div style="margin-top:15px"><span class="tag">Legume</span><span class="tag">Soil Fixer</span></div>
+                            </div>
+                        </div>
+                        
+                        <div class="crop-card">
+                            <img src="assets/images/crops/plateau-sunflower-icon.png" alt="Sunflower" class="crop-icon-img" onerror="this.src='assets/images/crops/plateau-sunflower-stage-4.png'">
+                            <div class="crop-name">Sunflower</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Moderate (400-600 mm)<br>
+                                <strong>Soil pH:</strong> 6.5 - 8.0<br>
+                                <strong>Phototropism:</strong> Tracks the sun<br>
+                                <strong>NPK Requirement:</strong> 80:40:40 kg/ha<br>
+                                <em>Agronomy Tip: Taproots penetrate up to 2 meters deep, acting as biological plows breaking hardpans!</em>
+                                <div style="margin-top:15px"><span class="tag">Deep Roots</span><span class="tag">Oil Seed</span></div>
+                            </div>
+                        </div>
+                        
+                        <div class="crop-card">
+                            <img src="assets/images/crops/plateau-cotton-icon.png" alt="Cotton" class="crop-icon-img" onerror="this.src='assets/images/crops/plateau-cotton-stage-4.png'">
+                            <div class="crop-name">Cotton</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Moderate/Even (700-1200 mm)<br>
+                                <strong>Soil pH:</strong> 5.8 - 8.5<br>
+                                <strong>Growth Cycle:</strong> 150-180 days<br>
+                                <strong>NPK Requirement:</strong> 120:60:60 kg/ha<br>
+                                <em>Agronomy Tip: Extremely sensitive to frost. Defoliants are used pre-harvest to ensure clean lint picking.</em>
+                                <div style="margin-top:15px"><span class="tag">Cash Crop</span><span class="tag">Sun Lover</span></div>
+                            </div>
+                        </div>
+                        
+                        <div class="crop-card">
+                            <img src="assets/images/crops/plateau-sorghum-icon.png" alt="Sorghum" class="crop-icon-img" onerror="this.src='assets/images/crops/plateau-sorghum-stage-4.png'">
+                            <div class="crop-name">Sorghum</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Very Low (300-450 mm)<br>
+                                <strong>Soil pH:</strong> 5.5 - 8.5<br>
+                                <strong>Drought Strategy:</strong> Rolling leaves, waxy coating<br>
+                                <strong>NPK Requirement:</strong> 80:40:40 kg/ha<br>
+                                <em>Agronomy Tip: Can go completely dormant in severe drought, then resume growth instantly when rain falls!</em>
+                                <div style="margin-top:15px"><span class="tag">Drought King</span><span class="tag">Millet Family</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Hillside Crops -->
+                <section id="topic-hillside" class="topic-section">
+                    <div class="topic-header">
+                        <h2 class="topic-title">🏔️ Hillside Magic: Terraced Wonders</h2>
+                        <p class="topic-intro">Engineering steep slopes into agricultural gold mines</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Topography & Erosion Control</h3>
+                        <p>Farming on slopes forces farmers to manipulate the terrain to prevent massive topsoil washout during heavy rains. These fields use contour farming and terracing to trap nutrients.</p>
+                        <ul>
+                            <li><strong>Terracing Science:</strong> Cutting flat steps directly slows down water velocity from 10m/s to less than 1m/s, preventing topsoil erosion by 80%.</li>
+                            <li><strong>Composition:</strong> Mostly loamy-sandy soil, incredibly well-draining but easily depleted if vegetation cover is removed.</li>
+                            <li><strong>Climate Advantage:</strong> Specific humidity and constant mist create unique micro-climates ideal for high-value spices and teas!</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="crop-grid">
+                        <div class="crop-card">
+                            <img src="assets/images/crops/terraced-rice-icon.png" alt="Terraced Rice" class="crop-icon-img" onerror="this.src='assets/images/crops/terraced-rice-stage-4.png'">
+                            <div class="crop-name">Terraced Rice</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> High (1,000-1,200 mm)<br>
+                                <strong>Soil pH:</strong> 5.0 - 6.5<br>
+                                <strong>System:</strong> Cascade Flow Irrigation<br>
+                                <strong>NPK Requirement:</strong> 80:40:40 kg/ha<br>
+                                <em>Agronomy Tip: Ponds act as thermal mass, keeping the roots warmer than the freezing mountain air at night!</em>
+                                <div style="margin-top:15px"><span class="tag">Ponding</span><span class="tag">Ancient method</span></div>
+                            </div>
+                        </div>
+                        <div class="crop-card">
+                            <img src="assets/images/crops/hill-maize-icon.png" alt="Hill Maize" class="crop-icon-img" onerror="this.src='assets/images/crops/hill-maize-stage-4.png'">
+                            <div class="crop-name">Hill Maize</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Moderate (500-750 mm)<br>
+                                <strong>Soil pH:</strong> 5.5 - 7.0<br>
+                                <strong>Altitude Range:</strong> 1000 - 2500m<br>
+                                <strong>Growth Cycle:</strong> 110-140 days<br>
+                                <em>Agronomy Tip: Planted horizontally across slopes to create natural biological dams vs water runoff.</em>
+                                <div style="margin-top:15px"><span class="tag">Soil Anchor</span><span class="tag">Sturdy</span></div>
+                            </div>
+                        </div>
+                        <div class="crop-card">
+                            <img src="assets/images/crops/finger-millet-icon.png" alt="Finger Millet" class="crop-icon-img" onerror="this.src='assets/images/crops/finger-millet-stage-4.png'">
+                            <div class="crop-name">Finger Millet</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Low (350-500 mm)<br>
+                                <strong>Soil pH:</strong> 5.0 - 8.2 (Highly adaptable)<br>
+                                <strong>Pest Resistance:</strong> Almost immune<br>
+                                <strong>Lifespan:</strong> 110 days<br>
+                                <em>Agronomy Tip: Seeds can be stored up to 10 years without pest damage—the ultimate famine-insurance crop.</em>
+                                <div style="margin-top:15px"><span class="tag">Superfood</span><span class="tag">Resilient</span></div>
+                            </div>
+                        </div>
+                        <div class="crop-card">
+                            <img src="assets/images/crops/hill-ginger-icon.png" alt="Hill Ginger" class="crop-icon-img" onerror="this.src='assets/images/crops/hill-ginger-stage-4.png'">
+                            <div class="crop-name">Hill Ginger</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Moderate/Even (1,500 mm+ rain)<br>
+                                <strong>Light Factor:</strong> Prefers 25-40% shade<br>
+                                <strong>Crop Type:</strong> Rhizome<br>
+                                <strong>Harvest Yield:</strong> 15-25 t/ha<br>
+                                <em>Agronomy Tip: Requires extreme organic matter mulching to prevent rhizome rot in heavy monsoon patches.</em>
+                                <div style="margin-top:15px"><span class="tag">Spicy</span><span class="tag">Shade Lover</span></div>
+                            </div>
+                        </div>
+                        <div class="crop-card">
+                            <img src="assets/images/crops/cardamom-icon.png" alt="Cardamom" class="crop-icon-img" onerror="this.src='assets/images/crops/cardamom-stage-4.png'">
+                            <div class="crop-name">Cardamom</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> High (1,500-4,000 mm)<br>
+                                <strong>Soil Focus:</strong> Leaf-litter rich forest soils<br>
+                                <strong>Gestation:</strong> Yields start Year 3<br>
+                                <strong>Canopy Requirement:</strong> 50% tree shade<br>
+                                <em>Agronomy Tip: "Queen of Spices" requires wild honeybee pollination in the heavy cloud-cover of the hills.</em>
+                                <div style="margin-top:15px"><span class="tag">Premium</span><span class="tag">Forest Crop</span></div>
+                            </div>
+                        </div>
+                        <div class="crop-card">
+                            <img src="assets/images/crops/hill-capsicum-icon.png" alt="Capsicum" class="crop-icon-img" onerror="this.src='assets/images/crops/hill-capsicum-stage-4.png'">
+                            <div class="crop-name">Hill Capsicum</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Moderate (600-900 mm)<br>
+                                <strong>Soil pH:</strong> 6.0 - 6.5<br>
+                                <strong>Fertilizer:</strong> Heavy feeder (150:150:150)<br>
+                                <strong>Temperature:</strong> Fruit sets at 21-25°C<br>
+                                <em>Agronomy Tip: High-altitude UV light drastically increases the Vitamin C synthesis and color pop of the fruit!</em>
+                                <div style="margin-top:15px"><span class="tag">Colorful</span><span class="tag">Cash Crop</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Mountain Crops -->
+                <section id="topic-mountain" class="topic-section">
+                    <div class="topic-header">
+                        <h2 class="topic-title">🗻 Mountain Peaks: Cold & Sharp</h2>
+                        <p class="topic-intro">Cultivating extreme environments with frost-hardy survivalists</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Cryo-Agronomy (High Altitude Farming)</h3>
+                        <p>Mountain agriculture is limited by a massive factor: frost days. The growing season can be as short as 60-90 days before the hard freeze sets in.</p>
+                        <ul>
+                            <li><strong>Soil Constraints:</strong> Very thin topsoil layer over bedrock. High organic matter accumulation because decomposition happens extremely slowly in the cold.</li>
+                            <li><strong>Chill Hours:</strong> Many mountain tree crops (apples, peaches) actually REQUIRE between 800 to 1,500 hours of freezing temperatures to break dormancy and bloom!</li>
+                            <li><strong>UV Radiation:</strong> Thinner atmosphere leads to intense solar radiation, forcing plants to produce powerful antioxidants and essential oils.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="crop-grid">
+                        <div class="crop-card">
+                            <img src="assets/images/crops/mountain-buckwheat-icon.png" alt="Buckwheat" class="crop-icon-img" onerror="this.src='assets/images/crops/mountain-buckwheat-stage-4.png'">
+                            <div class="crop-name">Buckwheat</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Low (300-500 mm)<br>
+                                <strong>Soil pH:</strong> 5.0 - 6.5<br>
+                                <strong>Growth Cycle:</strong> Extremely Fast (70-90 days)<br>
+                                <strong>Phosphorus Sink:</strong> Highly efficient P-uptake<br>
+                                <em>Agronomy Tip: Often used as a rapid cover crop to snatch nutrients before freezing winter hits.</em>
+                                <div style="margin-top:15px"><span class="tag">Fast Cycle</span><span class="tag">Frost Hardy</span></div>
+                            </div>
+                        </div>
+                        <div class="crop-card">
+                            <img src="assets/images/crops/mountain-potato-icon.png" alt="Mountain Potato" class="crop-icon-img" onerror="this.src='assets/images/crops/mountain-potato-stage-4.png'">
+                            <div class="crop-name">Mountain Potato</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Moderate (400-600 mm)<br>
+                                <strong>Altitude Range:</strong> 1500m - 3000m+<br>
+                                <strong>Temperature:</strong> Ideal tuber sizing at 15-20°C<br>
+                                <strong>Soil Focus:</strong> Loose, stone-free earth<br>
+                                <em>Agronomy Tip: Tubers stop growing entirely if soil temperatures exceed 29°C.</em>
+                                <div style="margin-top:15px"><span class="tag">Staple</span><span class="tag">Cold Lover</span></div>
+                            </div>
+                        </div>
+                        <div class="crop-card">
+                            <img src="assets/images/crops/mountain-apple-icon.png" alt="Apple" class="crop-icon-img" onerror="this.src='assets/images/crops/mountain-apple-stage-4.png'">
+                            <div class="crop-name">Mountain Apple</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Chill Requirement:</strong> 1,000 - 1,500 hours below 7°C<br>
+                                <strong>Water Need:</strong> Moderate (800 mm spread out)<br>
+                                <strong>Rootstock Strategy:</strong> Dwarfing for steep slopes<br>
+                                <strong>Orchard Yield:</strong> 25-35 t/ha at full maturity<br>
+                                <em>Agronomy Tip: Severe mountain temperature drops at night increase the starch-to-sugar conversion, enhancing sweetness!</em>
+                                <div style="margin-top:15px"><span class="tag">Orchard</span><span class="tag">Sweet</span></div>
+                            </div>
+                        </div>
+                        <div class="crop-card">
+                            <img src="assets/images/crops/alpine-herbs-icon.png" alt="Alpine Herbs" class="crop-icon-img" onerror="this.src='assets/images/crops/alpine-herbs-stage-4.png'">
+                            <div class="crop-name">Alpine Herbs</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Low (Dependent on snowmelt)<br>
+                                <strong>Soil Profile:</strong> Rocky, super-drainage<br>
+                                <strong>Biochemistry:</strong> Hyper-concentrated oils<br>
+                                <strong>Harvest Window:</strong> Very narrow late summer<br>
+                                <em>Agronomy Tip: Subjecting these plants to drought stress intentionally creates 3x higher essential oil yields.</em>
+                                <div style="margin-top:15px"><span class="tag">Medicinal</span><span class="tag">Aromatic</span></div>
+                            </div>
+                        </div>
+                        <div class="crop-card">
+                            <img src="assets/images/crops/mountain-peach-icon.png" alt="Peach" class="crop-icon-img" onerror="this.src='assets/images/crops/mountain-peach-stage-4.png'">
+                            <div class="crop-name">Mountain Peach</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Chill Requirement:</strong> 600 - 900 hours<br>
+                                <strong>Water Need:</strong> Critical during final swelling stage<br>
+                                <strong>Soil pH:</strong> 6.0 - 6.5<br>
+                                <strong>Threats:</strong> Late spring frost kills flowers instantly<br>
+                                <em>Agronomy Tip: Avoid planting in lowest dips of mountain valleys (frost pockets)—plant MID-slope where cold air drains away!</em>
+                                <div style="margin-top:15px"><span class="tag">Fruit Tree</span><span class="tag">Delicate</span></div>
+                            </div>
+                        </div>
+                        <div class="crop-card">
+                            <img src="assets/images/crops/mountain-peas-icon.png" alt="Green Peas" class="crop-icon-img" onerror="this.src='assets/images/crops/mountain-peas-stage-4.png'">
+                            <div class="crop-name">Green Peas</div>
+                            <div class="crop-info" style="font-size: 0.9em;">
+                                <strong>Water Need:</strong> Moderate (350-500 mm)<br>
+                                <strong>Cold Tolerance:</strong> Seeds germinate at just 5°C<br>
+                                <strong>Nitrogen Fixation:</strong> High<br>
+                                <strong>Yield:</strong> 10-12 t/ha (green pods)<br>
+                                <em>Agronomy Tip: Their delicate climbing tendrils require staking on steep slopes to avoid massive soil-disease contact.</em>
+                                <div style="margin-top:15px"><span class="tag">Climber</span><span class="tag">Veggies</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                    <!-- Soil Regeneration -->
+                <section id="topic-soil" class="topic-section">
+                    <div class="topic-header">
+                        <h2 class="topic-title">🌱 Soil Regeneration</h2>
+                        <p class="topic-intro">Building a breathing, living earth for massive farming gains.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>The Soil Mini-Universe</h3>
+                        <p>Healthy dirt has billions of tiny bugs, funghi, and earthworms that make food for your plants. It's a whole unseen world under your boots!</p>
+                    </div>
+                    
+                    <ul class="practice-list">
+                        <li>
+                            <strong>Worms are Friends!</strong>
+                            Worms eat old leaves and turn them into super rich soil called 'castings'. More worms = healthier plants!
+                        </li>
+                        <li>
+                            <strong>Don't crush the soil</strong>
+                            Using heavy machines too often squishes the dirt so roots can't breathe. Gentle farming leaves room for air.
+                        </li>
+                        <li>
+                            <strong>Feed the Dirt</strong>
+                            Adding old crop leftovers (compost) feeds those billions of little microbes! Let them feast!
+                        </li>
+                    </ul>
+                </section>
+                
+                <!-- Water Conservation -->
+                <section id="topic-water" class="topic-section">
+                    <div class="topic-header">
+                        <h2 class="topic-title">💧 Water Wisdom</h2>
+                        <p class="topic-intro">Every drop counts in the game of farming!</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Catching Rain, Saving Taps</h3>
+                        <p>Using huge floods of water wastes a lot. Smart farmers give plants just enough to drink, exactly when they are thirsty.</p>
+                    </div>
+                    
+                    <ul class="practice-list">
+                        <li>
+                            <strong>Drip Irrigation</strong>
+                            A long tube directly drips water right onto the roots of the plant. Less evaporation, 70% water saved!
+                        </li>
+                        <li>
+                            <strong>Farm Ponds</strong>
+                            Dig a nice hole to catch the angry monsoon rains. Use this saved water during the dry hot summers!
+                        </li>
+                        <li>
+                            <strong>Mulching Blankets</strong>
+                            Covering the dirt around the crops with leaves acts like a blanket, stopping the hot sun from evaporating your hard-earned water!
+                        </li>
+                    </ul>
+                </section>
+                
+                <!-- Sustainable Systems -->
+                <section id="topic-sustainable" class="topic-section">
+                    <div class="topic-header">
+                        <h2 class="topic-title">♻️ Sustainable SuperTech</h2>
+                        <p class="topic-intro">Farming for the future means using clever nature tricks.</p>
+                    </div>
+
+                    <div class="crop-grid">
+                        <div class="crop-card" style="box-shadow: 0 0 15px rgba(0,255,255,0.4);">
+                            <img src="assets/images/sustainable/energy/solar-pump.png" alt="Solar Pump" class="crop-icon-img" onerror="this.src='assets/images/buildings/solar_pump.png'">
+                            <div class="crop-name">Solar Pump</div>
+                            <div class="crop-info">
+                                Uses the power of the sun to safely pump water everywhere! Zero emissions.
+                            </div>
+                        </div>
+                        <div class="crop-card" style="box-shadow: 0 0 15px rgba(0,255,255,0.4);">
+                            <img src="assets/images/sustainable/energy/wind-turbine.png" alt="Wind Turbine" class="crop-icon-img" onerror="this.src='assets/images/buildings/wind_turbine.png'">
+                            <div class="crop-name">Wind Turbine</div>
+                            <div class="crop-info">
+                                Harvests continuous mountain and plains winds to keep your farm powered.
+                            </div>
+                        </div>
+                        <div class="crop-card" style="box-shadow: 0 0 15px rgba(0,255,255,0.4);">
+                            <img src="assets/images/sustainable/energy/biogas.png" alt="Biogas" class="crop-icon-img" onerror="this.src='assets/images/buildings/biogas.png'">
+                            <div class="crop-name">Biogas Plant</div>
+                            <div class="crop-info">
+                                Turns animal waste and plant rot into usable, powerful energy!
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Global Quick Facts Row -->
+                <section class="quick-facts-row">
+                    <div class="quick-fact-card">
+                        <div class="quick-fact-icon">💧</div>
+                        <div class="quick-fact-text">
+                            <div class="quick-fact-label">Water Saver Combo</div>
+                            <div class="quick-fact-desc">Laser leveling + drip + mulching can cut water use by 40–60% compared to flood irrigation.</div>
+                        </div>
+                    </div>
+
+                    <div class="quick-fact-card">
+                        <div class="quick-fact-icon">🌱</div>
+                        <div class="quick-fact-text">
+                            <div class="quick-fact-label">Soil Health Rule</div>
+                            <div class="quick-fact-desc">Adding 1% organic matter lets a hectare of soil store ~1.7 lakh extra liters of water.</div>
+                        </div>
+                    </div>
+
+                    <div class="quick-fact-card">
+                        <div class="quick-fact-icon">📈</div>
+                        <div class="quick-fact-text">
+                            <div class="quick-fact-label">Market Smart Tip</div>
+                            <div class="quick-fact-desc">Check MSP + mandi price and only plant if expected price is at least 30% above your breakeven.</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <script>
+        // Navigation functionality with smooth scrolling
+        const navItems = document.querySelectorAll('.nav-item');
+        const topicSections = document.querySelectorAll('.topic-section');
+        
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all
+                navItems.forEach(nav => nav.classList.remove('active'));
+                topicSections.forEach(section => section.classList.remove('active'));
+                
+                // Add active to clicked
+                item.classList.add('active');
+                const topicId = 'topic-' + item.dataset.topic;
+                const targetSection = document.getElementById(topicId);
+                targetSection.classList.add('active');
+                
+                // Scroll main content to top smoothly
+                document.querySelector('.main-content').scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

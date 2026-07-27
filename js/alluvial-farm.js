@@ -1,6 +1,17 @@
 // Alluvial Farm specific functionality with landscape view interactions
 
 document.addEventListener('DOMContentLoaded', function() {
+    // Keep existing alluvial progress between visits; full resets are now
+    // handled via the shared Reset Plots button and farmBase helpers.
+
+    try {
+        if (window.farmBase && typeof window.farmBase.setSoilType === 'function') {
+            window.farmBase.setSoilType('alluvial');
+        }
+    } catch (e) {
+        console.warn('Could not set soil type for alluvial', e);
+    }
+
     // Buy item selection logic
     let selectedBuyItem = 'seeds';
     const buyItemBtns = document.querySelectorAll('.buy-item-btn');
@@ -54,8 +65,8 @@ document.addEventListener('DOMContentLoaded', function() {
     setInterval(() => {
         try {
             const p = window.farmBase.gameState.params;
-            // small passive decay in groundwater; clamp
-            p.groundwater = Math.max(0, Math.min(1, p.groundwater - 0.0015));
+            // For now, avoid passive groundwater decay to prevent it dropping to 0 too quickly
+            p.groundwater = Math.max(0, Math.min(1, p.groundwater));
             window.farmBase.updateParametersUI();
             window.farmBase.saveGameState && window.farmBase.saveGameState();
         } catch(e) {}
@@ -75,13 +86,41 @@ document.addEventListener('DOMContentLoaded', function() {
         console.warn('Could not sync default tool:', e);
     }
 
+    // Wire the alluvial reset button to the shared clear helper so that
+    // resets behave the same as on other soils.
+    try {
+        const resetBtn = document.getElementById('reset-plots-btn');
+        if (resetBtn && window.farmBase && typeof window.farmBase.clearAllPlotsForCurrentPage === 'function') {
+            resetBtn.addEventListener('click', function() {
+                window.farmBase.clearAllPlotsForCurrentPage();
+            });
+        }
+    } catch (e) {
+        console.warn('Could not wire alluvial reset button:', e);
+    }
+
+    // Keep shared watering logic so water and groundwater behavior stay realistic.
+
     // Defensive: delegate tool and crop selection to ensure state updates
     document.body.addEventListener('click', function(ev) {
         const toolBtn = ev.target.closest && ev.target.closest('.tool-btn');
         if (toolBtn) {
             const tool = toolBtn.getAttribute('data-tool');
             if (tool) {
-                window.farmBase.gameState.selectedTool = tool;
+                // Map fertilizer-specific buttons to the generic fertilizer tool and set type
+                if (tool === 'natural-fert') {
+                    if (window.farmBase && typeof window.farmBase.setFertilizerType === 'function') {
+                        window.farmBase.setFertilizerType('natural');
+                    }
+                    window.farmBase.gameState.selectedTool = 'fertilizer';
+                } else if (tool === 'nitrogen' || tool === 'phosphorus' || tool === 'potassium') {
+                    if (window.farmBase && typeof window.farmBase.setFertilizerType === 'function') {
+                        window.farmBase.setFertilizerType('artificial');
+                    }
+                    window.farmBase.gameState.selectedTool = 'fertilizer';
+                } else {
+                    window.farmBase.gameState.selectedTool = tool;
+                }
                 document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
                 toolBtn.classList.add('active');
                 if (typeof updateCursor === 'function') updateCursor();
@@ -97,6 +136,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 cropOption.classList.add('active');
                 console.log('🌾 (delegated) Selected crop:', crop);
                 renderSelectedCropDetails();
+                // Show one-time care hint for the selected crop
+                try {
+                    if (typeof showCropCareHint === 'function') {
+                        showCropCareHint(crop);
+                    }
+                } catch (e) {}
                 // Hard-mode hint on selection: preview suitability
                 try {
                     const el = document.querySelector('.farming-plot');
@@ -139,104 +184,40 @@ document.addEventListener('DOMContentLoaded', function() {
     const yieldValue = document.getElementById('yield-value');
     const qualityValue = document.getElementById('quality-value');
 
-    // Game state inventory and meters
-    const gameState = window.farmBase && window.farmBase.gameState ? window.farmBase.gameState : {};
-    if (!gameState.inventory) gameState.inventory = { seeds: 1000, compost: 10, rice: 0, wheat: 0, maize: 0, potato: 0 };
-    if (gameState.currency === undefined) gameState.currency = 100;
-    if (gameState.yield === undefined) gameState.yield = 70;
-    if (gameState.quality === undefined) gameState.quality = 80;
+    // Legacy inline market widgets are optional. If they are not present on the
+    // page, skip this block so shared farm inventory is not polluted.
+    const hasInlineMarket = !!(buyBtn && sellBtn && buyQty && sellQty && buySellMsg);
+    if (hasInlineMarket) {
+        const gameState = window.farmBase && window.farmBase.gameState ? window.farmBase.gameState : {};
+        if (gameState.yield === undefined) gameState.yield = 70;
+        if (gameState.quality === undefined) gameState.quality = 80;
 
-    // Meter UI sync
-    function updateMeters() {
-        if (yieldMeter) yieldMeter.value = gameState.yield;
-        if (yieldValue) yieldValue.textContent = gameState.yield;
-        if (qualityMeter) qualityMeter.value = gameState.quality;
-        if (qualityValue) qualityValue.textContent = gameState.quality;
-    }
+        function updateMeters() {
+            if (yieldMeter) yieldMeter.value = gameState.yield;
+            if (yieldValue) yieldValue.textContent = gameState.yield;
+            if (qualityMeter) qualityMeter.value = gameState.quality;
+            if (qualityValue) qualityValue.textContent = gameState.quality;
+        }
 
-    // Inventory UI sync
-    function updateInventoryUI() {
-        const inv = gameState.inventory;
-        const coins = gameState.currency || 0;
-        const invList = document.getElementById('inventory-list');
-        if (invList) {
-            invList.textContent = `Seeds: ${inv.seeds || 0}, Compost: ${inv.compost || 0}, Rice: ${inv.rice || 0}, Wheat: ${inv.wheat || 0}, Maize: ${inv.maize || 0}, Potato: ${inv.potato || 0}, Coins: ${coins}`;
-        }
-    }
+        buyBtn.addEventListener('click', function() {
+            const item = selectedBuyItem;
+            const qty = parseInt(buyQty.value, 10);
+            if (!item || qty < 1) return;
+            buySellMsg.textContent = 'Use the full Marketplace page to buy seeds and assets.';
+            updateMeters();
+        });
 
-    // Buy logic
-    buyBtn && buyBtn.addEventListener('click', function() {
-    const item = selectedBuyItem;
-        const qty = parseInt(buyQty.value);
-        if (!item || qty < 1) return;
-        // Prices
-        const prices = { seeds: 2, compost: 5 };
-        const cost = prices[item] * qty;
-        if (gameState.currency < cost) {
-            buySellMsg.textContent = `Not enough coins! Need ${cost} coins.`;
-            return;
-        }
-        gameState.currency -= cost;
-        gameState.inventory[item] = (gameState.inventory[item] || 0) + qty;
-        // Buying compost increases organic quality
-        if (item === 'compost') {
-            gameState.quality = Math.min(100, gameState.quality + qty);
-        }
-        buySellMsg.textContent = `Bought ${qty} ${item} for ${cost} coins.`;
-        updateInventoryUI();
+        sellBtn.addEventListener('click', function() {
+            const crop = selectedSellItem;
+            const qty = parseInt(sellQty.value, 10);
+            const channel = selectedSellChannel;
+            if (!crop || qty < 1 || !channel) return;
+            buySellMsg.textContent = 'Use Marketplace Storage & Sales for selling and storage.';
+            updateMeters();
+        });
+
         updateMeters();
-    });
-
-    // Sell logic
-    sellBtn && sellBtn.addEventListener('click', function() {
-    const crop = selectedSellItem;
-        const qty = parseInt(sellQty.value);
-        const channel = selectedSellChannel;
-        if (!crop || qty < 1 || !channel) return;
-        if ((gameState.inventory[crop] || 0) < qty) {
-            buySellMsg.textContent = `Not enough ${crop} to sell!`;
-            return;
-        }
-        // Stricter parameter checks
-        const params = window.farmBase && window.farmBase.gameState && window.farmBase.gameState.params ? window.farmBase.gameState.params : {};
-        if ((params.soilHealth !== undefined && params.soilHealth < 0.5) ||
-            (params.groundwater !== undefined && params.groundwater < 0.4) ||
-            (params.ph !== undefined && (params.ph < 6.0 || params.ph > 7.5)) ||
-            gameState.yield < 40 || gameState.quality < 50) {
-            buySellMsg.textContent = `Sale denied: Farm parameters too low. Soil health, groundwater, pH, yield, and quality must be higher for market sales.`;
-            return;
-        }
-        // Dynamic pricing
-        let basePrice = 10;
-        if (crop === 'rice') basePrice = 12;
-        if (crop === 'wheat') basePrice = 10;
-        if (crop === 'maize') basePrice = 8;
-        if (crop === 'potato') basePrice = 9;
-        // Channel multipliers
-        let channelMult = 1;
-        if (channel === 'local-market') channelMult = 1.2;
-        if (channel === 'middleman') channelMult = 1.0;
-        if (channel === 'government') channelMult = 0.9;
-        // Meter effects
-        const yieldMult = 0.5 + (gameState.yield / 200); // 0.5 to 1.0
-        const qualityMult = 0.5 + (gameState.quality / 200); // 0.5 to 1.0
-        const price = Math.round(basePrice * channelMult * yieldMult * qualityMult * qty);
-        gameState.inventory[crop] -= qty;
-        gameState.currency += price;
-        let channelLabel = '';
-        if (channel === 'local-market') channelLabel = 'Local Market';
-        if (channel === 'middleman') channelLabel = 'Trader/Middleman';
-        if (channel === 'government') channelLabel = 'Government Procurement';
-        buySellMsg.textContent = `Sold ${qty} ${crop} via ${channelLabel} for ${price} coins.`;
-        // Selling to local market increases yield, to government increases quality
-        if (channel === 'local-market') gameState.yield = Math.min(100, gameState.yield + 2 * qty);
-        if (channel === 'government') gameState.quality = Math.min(100, gameState.quality + 2 * qty);
-        updateInventoryUI();
-        updateMeters();
-    });
-
-    updateInventoryUI();
-    updateMeters();
+    }
 });
 
 function setupLandscapePlots() {
@@ -268,11 +249,117 @@ function setupLandscapePlots() {
     });
 }
 
+// Hard reset of all alluvial plots and sustainable assets to a clean default state
+function resetAlluvialFarm() {
+    // Clear base farm plots (farmBase)
+    if (window.farmBase && typeof window.farmBase.setPlotState === 'function') {
+        const plots = document.querySelectorAll('.farming-plot');
+        plots.forEach(plot => {
+            const row = parseInt(plot.getAttribute('data-row') || '0', 10);
+            const col = parseInt(plot.getAttribute('data-col') || '0', 10);
+            if (!row || !col) return;
+
+            window.farmBase.setPlotState(row, col, {
+                crop: null,
+                stage: 0,
+                plantedTime: null,
+                watered: false,
+                ready: false,
+                assets: {},
+                growthPaused: true,
+                suitabilityPenalty: 1.0
+            });
+
+            // Strip any existing visuals on the tile
+            plot.classList.remove('has-crop', 'stage-1', 'stage-2', 'stage-3', 'stage-4', 'ready-harvest', 'watered', 'ready-glow');
+            plot.querySelectorAll('.crop-overlay, .asset-icon, .harvest-ready-icon, .water-effect-overlay, .growth-sparkle').forEach(el => el.remove());
+        });
+
+        // Remove any intersection hubs between plots
+        document.querySelectorAll('.intersection-asset').forEach(el => el.remove());
+
+        if (typeof window.farmBase.updatePlotVisuals === 'function') {
+            window.farmBase.updatePlotVisuals();
+        }
+    }
+
+    // Top up shared sustainable asset inventory to at least the default counts
+    if (window.farmBase && window.farmBase.gameState) {
+        const baseDefaults = { compost: 4, drip: 4, rainwater: 4, mulch: 8, solar: 6, wind: 6, biogas: 6, trees: 6 };
+        const sa = window.farmBase.gameState.sustainableAssets || {};
+        Object.keys(baseDefaults).forEach(key => {
+            if (typeof sa[key] !== 'number' || sa[key] < baseDefaults[key]) {
+                sa[key] = baseDefaults[key];
+            }
+        });
+        window.farmBase.gameState.sustainableAssets = sa;
+        // Ensure water resource is not starting at zero
+        if (window.farmBase.gameState.resources) {
+            const r = window.farmBase.gameState.resources;
+            if (!r.water || r.water < 60) {
+                r.water = 95;
+            }
+        }
+        if (typeof window.farmBase.updateAssetBadges === 'function') {
+            window.farmBase.updateAssetBadges();
+        }
+        if (typeof window.farmBase.saveGameState === 'function') {
+            window.farmBase.saveGameState();
+        }
+    }
+
+    // Reset the overlay alluvial GameState plots and installed assets back to defaults
+    if (window.gameState && window.gameState.state) {
+        window.gameState.state.plots = {};
+        window.gameState.state.installedAssets = {
+            compost: [],
+            mulch: [],
+            drip: [],
+            rainwater: [],
+            solar: [],
+            wind: [],
+            biogas: [],
+            trees: []
+        };
+
+        const overlayDefaults = { compost: 5, mulch: 5, drip: 5, rainwater: 5, solar: 5, wind: 5, biogas: 5, trees: 5 };
+        const sa2 = window.gameState.state.sustainableAssets || {};
+        Object.keys(overlayDefaults).forEach(key => {
+            sa2[key] = overlayDefaults[key];
+        });
+        window.gameState.state.sustainableAssets = sa2;
+
+        // Ensure overlay water resource is healthy so the header does not show 0
+        if (!window.gameState.state.resources) {
+            window.gameState.state.resources = { seeds: 1000, coins: 50, water: 95 };
+        } else if (!window.gameState.state.resources.water || window.gameState.state.resources.water < 60) {
+            window.gameState.state.resources.water = 95;
+        }
+
+        if (typeof window.gameState.saveState === 'function') {
+            window.gameState.saveState();
+        }
+        if (typeof window.gameState.updateUI === 'function') {
+            window.gameState.updateUI();
+        }
+    }
+
+    if (window.farmBase && typeof window.farmBase.showMessage === 'function') {
+        window.farmBase.showMessage('Alluvial plots reset. Select a crop, then use Water and sustainable assets on that tile to grow it to harvest.', 'info');
+    }
+}
+
 function handlePlotClick(row, col, plotElement) {
     const plotState = window.farmBase.getPlotState(row, col);
     const tool = window.farmBase.gameState.selectedTool;
     const crop = window.farmBase.gameState.selectedCrop;
     console.log('🖱️ Plot click at', row, col, 'with tool:', tool, 'crop:', crop);
+    // Update sidebar growth instructions for this specific plot
+    try {
+        if (typeof updateGrowthInstructions === 'function') {
+            updateGrowthInstructions(row, col);
+        }
+    } catch (e) {}
     
     switch(tool) {
         case 'canal':
@@ -288,6 +375,12 @@ function handlePlotClick(row, col, plotElement) {
                     addSeedDropAnimation(plotElement, crop);
                     updatePlotVisual(row, col, plotElement);
                     startGrowthTimer(row, col, plotElement);
+                    // After planting, give clear guidance on how to grow this crop to harvest
+                    try {
+                        if (typeof showPlantingGuide === 'function') {
+                            showPlantingGuide(crop);
+                        }
+                    } catch (e) {}
                     // Fetch probability asynchronously and inform player
                     window.farmBase.getProbability(crop, row, col).then(prob => {
                         if (prob < 0.5) {
@@ -335,8 +428,17 @@ function handlePlotClick(row, col, plotElement) {
             if (plotState.crop) {
                 if (window.farmBase.waterPlot(row, col)) {
                     addWaterEffect(plotElement);
-                    // For now, watering also advances growth by one stage
-                    nudgeGrowth(row, col, plotElement, 'water');
+                    // Mark plot as watered and advance growth by one stage immediately (if it matches the crop plan)
+                    plotState.watered = true;
+                    try {
+                        if (typeof nudgeGrowth === 'function') {
+                            nudgeGrowth(row, col, plotElement, 'water');
+                        } else {
+                            updatePlotVisual(row, col, plotElement);
+                        }
+                    } catch (e) {
+                        updatePlotVisual(row, col, plotElement);
+                    }
                 }
             } else {
                 window.farmBase.showMessage('Plant something first!', 'warning');
@@ -347,7 +449,9 @@ function handlePlotClick(row, col, plotElement) {
             // Fertilizer tool speeds growth visually and gives feedback
             if (plotState.crop) {
                 applyFertilizerEffect(row, col, plotElement);
-                // For now, fertilizer also advances growth by one stage (handled inside effect)
+                // Fertilizer resumes growth
+                plotState.growthPaused = false;
+                window.farmBase.showMessage('Fertilizer applied! Crop will grow faster.', 'success');
             } else {
                 window.farmBase.showMessage('Plant something first!', 'warning');
             }
@@ -377,6 +481,13 @@ function updatePlotVisual(row, col, plotElement) {
     // Clear existing crop overlays
     const existingOverlays = plotElement.querySelectorAll('.crop-overlay');
     existingOverlays.forEach(overlay => overlay.remove());
+    const activeAssets = (plotState && plotState.assets) || {};
+    plotElement.querySelectorAll('.asset-icon').forEach(iconEl => {
+        const key = Array.from(iconEl.classList).find(c => c !== 'asset-icon');
+        if (!key || !activeAssets[key]) {
+            iconEl.remove();
+        }
+    });
     
     // Reset classes
     plotElement.classList.remove('has-crop', 'stage-1', 'stage-2', 'stage-3', 'stage-4', 'ready-harvest');
@@ -406,24 +517,22 @@ function updatePlotVisual(row, col, plotElement) {
         console.log('🎨 Rendering crop:', plotState.crop, 'Stage:', plotState.stage, 'Path:', imagePath);
         
         if (imagePath) {
-            // Show many plants by tiling small copies across the plot
-            // Create a 3x3 grid effect using multiple background images
-            // Switch to 2x2 tiling with larger plants to leave room for asset icons
-            const images = [imagePath,imagePath,imagePath,imagePath];
+            // Show fewer but much larger plants so growth feels prominent
+            const images = [imagePath, imagePath];
             cropOverlay.style.backgroundImage = images.map(p => 'url("' + p + '")').join(', ');
-            const unit = '42%';
+            const unit = '85%';
             const positions = [
-                '10% 10%','70% 10%',
-                '10% 70%','70% 70%'
+                '20% 40%',
+                '70% 45%'
             ];
-            cropOverlay.style.backgroundSize = Array(4).fill(unit + ' ' + unit).join(', ');
+            cropOverlay.style.backgroundSize = Array(images.length).fill(unit + ' ' + unit).join(', ');
             cropOverlay.style.backgroundRepeat = 'no-repeat';
             cropOverlay.style.backgroundPosition = positions.join(', ');
-            // Expand overlay to nearly full plot so the grid fits
-            cropOverlay.style.top = '6%';
-            cropOverlay.style.left = '6%';
-            cropOverlay.style.width = '88%';
-            cropOverlay.style.height = '88%';
+            // Let the overlay fully fill the tile while leaving corners for asset icons
+            cropOverlay.style.top = '0';
+            cropOverlay.style.left = '0';
+            cropOverlay.style.width = '100%';
+            cropOverlay.style.height = '100%';
             plotElement.appendChild(cropOverlay);
         }
     }
@@ -445,6 +554,13 @@ function updateAlluvialPlotVisuals() {
         const col = parseInt(plot.dataset.col);
         updatePlotVisual(row, col, plot);
     });
+}
+
+// Show per-plot growth plan and next steps in the right sidebar
+function updateGrowthInstructions(row, col) {
+    if (window.farmBase && typeof window.farmBase.updateGrowthInstructions === 'function') {
+        window.farmBase.updateGrowthInstructions(row, col);
+    }
 }
 
 // Icon tab toggling for right sidebar sections
@@ -624,42 +740,190 @@ function startGrowthTimer(row, col, plotElement) {
     const plotState = window.farmBase.getPlotState(row, col);
     if (!plotState.crop) return;
     
-    console.log('🌱 Starting growth timer for ' + plotState.crop + ' at (' + row + ',' + col + ')');
-    
-    // Fixed 15-second growth timer with 4 stages (3.75 seconds each)
-    const stageInterval = 3750; // 15 seconds / 4 stages
-    let currentStage = 1;
-    
-    const growthTimer = setInterval(() => {
-        currentStage++;
-        
-        // Update plot state
-        if (plotState.crop) {
-            plotState.stage = currentStage;
-            updatePlotVisual(row, col, plotElement);
-            
-            // Add growth sparkle effect
-            addGrowthSparkle(plotElement);
-            
-            console.log('🌿 ' + plotState.crop + ' at (' + row + ',' + col + ') grew to stage ' + currentStage);
-            
-            // Check if fully grown
-            if (currentStage >= 4) {
-                plotState.ready = true;
-                plotElement.classList.add('ready-harvest');
-                clearInterval(growthTimer);
-                
-                // Add ready-to-harvest effect
-                addReadyToHarvestEffect(plotElement);
-                window.farmBase.showMessage('Your ' + plotState.crop + ' is ready to harvest!', 'success');
-            }
-        } else {
-            clearInterval(growthTimer);
+    console.log('🌱 Initialized growth for ' + plotState.crop + ' at (' + row + ',' + col + ')');
+    // Action-driven growth: stage 1 is planting; further stages happen
+    // immediately when the player waters or uses sustainable practices.
+    plotState.stage = 1;
+    plotState.ready = false;
+    plotState.growthPaused = false;
+    plotState.lastGrowthCheck = Date.now();
+    updatePlotVisual(row, col, plotElement);
+}
+
+// Check if growth conditions are met for a specific crop
+function checkGrowthConditions(row, col, plotState) {
+    const params = window.farmBase.gameState.params;
+    const assets = plotState.assets || {};
+    const crop = plotState.crop;
+
+    // Shared agronomy gate: if core parameters are unsuitable, do not advance.
+    if (window.farmBase.canAdvanceCropForCurrentConditions) {
+        const gate = window.farmBase.canAdvanceCropForCurrentConditions(crop, row, col);
+        if (!gate.ok) {
+            window.farmBase.showMessage(gate.message, 'warning');
+            return false;
         }
-    }, stageInterval);
+    }
     
-    // Store timer reference for potential cleanup
-    plotState.growthTimer = growthTimer;
+    // Different crops have different requirements
+    const cropRequirements = {
+        rice: {
+            minWater: 0.6,        // High water requirement
+            minSoilHealth: 0.5,
+            preferredPH: [6.0, 7.0],
+            benefitsFrom: ['drip', 'rainwater']
+        },
+        maize: {
+            minWater: 0.4,        // Moderate water requirement
+            minSoilHealth: 0.5,
+            preferredPH: [5.5, 7.5],
+            benefitsFrom: ['mulch', 'compost']
+        },
+        wheat: {
+            minWater: 0.45,       // Moderate water requirement
+            minSoilHealth: 0.55,
+            preferredPH: [6.0, 7.5],
+            benefitsFrom: ['compost', 'drip']
+        },
+        potato: {
+            minWater: 0.5,        // Moderate-high water requirement
+            minSoilHealth: 0.5,
+            preferredPH: [5.0, 6.5],
+            benefitsFrom: ['mulch', 'compost', 'drip']
+        },
+        tea: {
+            minWater: 0.6,        // High water requirement
+            minSoilHealth: 0.6,
+            preferredPH: [4.5, 5.5], // Acidic soil preference
+            benefitsFrom: ['mulch', 'drip', 'compost']
+        }
+    };
+    
+    const requirements = cropRequirements[crop] || cropRequirements.wheat;
+
+    // If conditions fail, collect a clear agronomy hint
+    const reasons = [];
+
+    // Check water level and sustainable compensation
+    if (params.groundwater < requirements.minWater) {
+        const hasBeneficialAsset = requirements.benefitsFrom.some(asset => assets[asset]);
+        if (!hasBeneficialAsset) {
+            if (crop === 'rice') {
+                reasons.push('Rice needs high water plus drip irrigation or a rainwater tank on this plot.');
+            } else if (crop === 'tea') {
+                reasons.push('Tea prefers consistently moist soil – add mulch and drip or rainwater harvesting.');
+            } else {
+                reasons.push(`${toTitle(crop)} is struggling in low water – install drip or rainwater harvesting here.`);
+            }
+        }
+    }
+
+    // Check soil health with compost support
+    if (params.soilHealth < requirements.minSoilHealth && !assets.compost) {
+        reasons.push(`${toTitle(crop)} needs better soil health – install a compost pit on this plot.`);
+    }
+
+    // pH guidance (without hard blocking here; suitability rules already gate extremes)
+    const ph = typeof params.ph === 'number' ? params.ph : 6.5;
+    const [phMin, phMax] = requirements.preferredPH;
+    if (ph < phMin || ph > phMax) {
+        if (crop === 'tea') {
+            reasons.push('Tea prefers acidic soil (pH 4.5–5.5). Use compost and avoid excess chemicals.');
+        } else {
+            reasons.push(`${toTitle(crop)} prefers pH between ${phMin.toFixed(1)} and ${phMax.toFixed(1)}. Compost slowly buffers pH.`);
+        }
+    }
+
+    if (reasons.length) {
+        // Show only the first reason as an on-screen notification; others appear in the console
+        window.farmBase.showMessage(reasons[0], 'warning');
+        if (reasons.length > 1) {
+            console.log('Growth blocked for', crop, 'due to:', reasons);
+        }
+        return false;
+    }
+
+    return true;
+}
+
+// Update soil quality based on planted crops and practices
+function updateSoilQuality(row, col, plotState) {
+    const params = window.farmBase.gameState.params;
+    const assets = plotState.assets || {};
+    const crop = plotState.crop;
+    
+    // Crop-specific soil impacts (alluvial soil characteristics)
+    const cropSoilImpacts = {
+        rice: {
+            nutrientDrain: 0.015,     // High nutrient consumption
+            waterImpact: 0.02,         // Increases water retention
+            phShift: 0.01              // Slightly increases pH
+        },
+        maize: {
+            nutrientDrain: 0.01,      // Moderate nutrient consumption
+            waterImpact: -0.01,        // Reduces water retention
+            phShift: -0.005            // Slightly decreases pH
+        },
+        wheat: {
+            nutrientDrain: 0.012,     // Moderate-high nutrient consumption
+            waterImpact: 0,            // Neutral water impact
+            phShift: 0                 // Neutral pH impact
+        },
+        potato: {
+            nutrientDrain: 0.008,     // Lower nutrient consumption
+            waterImpact: 0.005,        // Slight water retention
+            phShift: -0.008            // Decreases pH (prefers acidic)
+        },
+        tea: {
+            nutrientDrain: 0.005,     // Low nutrient consumption (perennial)
+            waterImpact: 0.01,         // Maintains water
+            phShift: -0.015            // Strongly prefers acidic soil
+        }
+    };
+    
+    const impact = cropSoilImpacts[crop] || cropSoilImpacts.wheat;
+    
+    // Base soil health degradation from crop
+    let soilHealthChange = -impact.nutrientDrain;
+    
+    // Sustainable practices improve soil quality
+    if (assets.compost) {
+        soilHealthChange += 0.02; // Compost significantly improves soil health
+        params.ph = moveToward(params.ph, 6.5, 0.03); // Compost buffers pH toward neutral
+    }
+    
+    if (assets.mulch) {
+        soilHealthChange += 0.01; // Mulch helps retain moisture and organic matter
+        params.groundwater = Math.min(1, params.groundwater + 0.01);
+    }
+    
+    if (assets.drip) {
+        // Drip irrigation prevents waterlogging and erosion
+        params.groundwater = Math.max(0.3, params.groundwater); // Maintains optimal water
+    }
+    
+    if (assets.rainwater) {
+        // Rainwater harvesting helps maintain water levels
+        params.groundwater = Math.min(1, params.groundwater + 0.005);
+    }
+    
+    // Apply soil health change
+    params.soilHealth = Math.max(0, Math.min(1, params.soilHealth + soilHealthChange));
+    
+    // Apply water impact from crop
+    params.groundwater = Math.max(0, Math.min(1, params.groundwater + impact.waterImpact));
+    
+    // Apply pH shift from crop (unless buffered by compost)
+    if (!assets.compost) {
+        params.ph = Math.max(4.0, Math.min(8.0, params.ph + impact.phShift));
+    }
+    
+    // Update UI
+    if (window.farmBase.updateParametersUI) {
+        window.farmBase.updateParametersUI();
+    }
+    
+    console.log('📊 Soil quality updated: Health=' + (params.soilHealth * 100).toFixed(1) + '%, pH=' + params.ph.toFixed(2));
 }
 
 function addGrowthSparkle(plotElement) {
@@ -713,10 +977,11 @@ function addWaterEffect(plotElement) {
     waterEffect.style.left = '0';
     waterEffect.style.right = '0';
     waterEffect.style.bottom = '0';
-    waterEffect.style.backgroundImage = 'url("assets/images/effects/water-effect.png")';
-    waterEffect.style.backgroundSize = 'cover';
-    waterEffect.style.backgroundRepeat = 'no-repeat';
-    waterEffect.style.backgroundPosition = 'center';
+    // Combine splash with drip-pipes graphic to reuse sustainable water asset artwork
+    waterEffect.style.backgroundImage = 'url("assets/images/effects/water-effect.png"), url("assets/images/sustainable/water/drip-pipes.png")';
+    waterEffect.style.backgroundSize = 'cover, 55% auto';
+    waterEffect.style.backgroundRepeat = 'no-repeat, no-repeat';
+    waterEffect.style.backgroundPosition = 'center, 10% 90%';
     waterEffect.style.opacity = '0.7';
     waterEffect.style.zIndex = '95';
     waterEffect.style.animation = 'fadeInOut 2s ease-in-out forwards';
@@ -736,8 +1001,72 @@ function setupRiverInteractions() {
 }
 
 function setupWeatherEffects() {
-    // Simple weather effects
-    console.log('Weather effects setup');
+    // Trigger immediately no delay
+    // Rain weather loop – occasional raining every 10 seconds
+    setInterval(() => {
+        if (Math.random() < 0.4) {
+            triggerRainfall();
+        }
+    }, 10000); // 40% chance every 10s
+}
+
+function triggerRainfall() {
+    try {
+        if (window.farmBase && window.farmBase.gameState && window.farmBase.gameState.params) {
+            window.farmBase.gameState.params.weather = 'rain';
+        }
+    } catch (e) {}
+    
+    createRainEffect();
+}
+
+function createRainEffect() {
+    const rainContainer = document.createElement('div');
+    rainContainer.style.position = 'fixed';
+    rainContainer.style.top = '0';
+    rainContainer.style.left = '0';
+    rainContainer.style.width = '100vw';
+    rainContainer.style.height = '100vh';
+    rainContainer.style.pointerEvents = 'none';
+    rainContainer.style.zIndex = '9999';
+
+    for (let i = 0; i < 70; i++) {
+        const raindrop = document.createElement('div');
+        raindrop.style.position = 'absolute';
+        raindrop.style.width = '3px'; // Slightly thicker drop
+        raindrop.style.height = Math.random() * 30 + 25 + 'px'; // Longer drops
+        raindrop.style.background = 'rgba(70, 130, 180, 0.8)'; // Slightly more opaque steel blue
+        raindrop.style.boxShadow = 'none'; // removing bright glow
+        raindrop.style.opacity = '0.9'; // Increased opacity so they stand out more
+        raindrop.style.left = Math.random() * 120 - 10 + '%';
+        raindrop.style.top = '-10vh'; // start firmly above screen
+        
+        const duration = 0.6 + Math.random() * 0.4;
+        const delay = Math.random() * 1.5;
+        
+        raindrop.style.animation = `rainfall ${duration}s linear infinite`;
+        raindrop.style.animationDelay = `${delay}s`;
+        rainContainer.appendChild(raindrop);
+    }
+
+    // Force recreate keyframes so it completely overrides old buggy animations
+    let oldStyle = document.getElementById('weather-keyframes-rain');
+    if (oldStyle) oldStyle.remove();
+    
+    const style = document.createElement('style');
+    style.id = 'weather-keyframes-rain';
+    style.innerHTML = `
+        @keyframes rainfall {
+            from { transform: translateY(0vh) translateX(0); opacity: 1; }
+            to { transform: translateY(120vh) translateX(-20vw); opacity: 1; }
+        }
+    `;
+    document.head.appendChild(style);
+
+    document.body.appendChild(rainContainer);
+    
+    // Remove the rain after 6 seconds of animation
+    setTimeout(() => { if (rainContainer.parentNode) rainContainer.remove(); }, 6000);
 }
 
 // Fertilizer animation and effect
@@ -765,15 +1094,19 @@ function applyFertilizerEffect(row, col, plotElement) {
         }
     }, 600);
 
-    // Light boost: if not ready, nudge stage up by 1 (max 4)
+    // Determine fertilizer type from global state (natural vs artificial)
+    const fertType = (window.farmBase.gameState && window.farmBase.gameState.fertilizerType) || 'natural';
+
+    // Light boost: if not ready, nudge stage up by 1 (max 4),
+    // using the correct source key for growth plans
     const state = window.farmBase.getPlotState(row, col);
     if (state && state.crop && state.stage < 4) {
-        nudgeGrowth(row, col, plotElement, 'fertilizer');
+        const sourceKey = (fertType === 'natural') ? 'natural-fert' : 'artificial-fert';
+        nudgeGrowth(row, col, plotElement, sourceKey);
     }
 
     // Update parameters based on fertilizer type
-    const fertType = (window.farmBase.gameState && window.farmBase.gameState.fertilizerType) || 'natural';
-    if (fertType === 'natural') {
+    if (fertType === 'natural-fert' || fertType === 'natural') {
         window.farmBase.updateParametersOnAction('fertilize-natural');
     } else {
         window.farmBase.updateParametersOnAction('fertilize-artificial');
@@ -815,6 +1148,39 @@ function getCropInfo(crop) {
 }
 
 function toTitle(s){ return (s||'').replace(/\b\w/g,c=>c.toUpperCase()); }
+
+// One-time-care hints for each crop so players know how to manage them
+function showCropCareHint(crop) {
+    if (!window.farmBase || !window.farmBase.gameState) return;
+    const gs = window.farmBase.gameState;
+    gs.cropHintsShown = gs.cropHintsShown || {};
+    if (gs.cropHintsShown[crop]) return; // already hinted this session
+    gs.cropHintsShown[crop] = true;
+
+    const hints = {
+        rice: 'Rice in alluvial valleys loves water – use drip or rainwater harvesting and avoid long dry gaps.',
+        wheat: 'Wheat prefers cool, well-drained alluvial soil – irrigate at key stages and avoid overwatering.',
+        maize: 'Maize copes with some drought, but mulch and compost keep yields stable in alluvial soils.',
+        potato: 'Potato needs loose, well-drained beds – avoid standing water and add compost for tuber quality.',
+        tea: 'Tea needs acidic, moist but well-drained soil – combine mulch, compost and careful irrigation.'
+    };
+    const msg = hints[crop] || 'Balance water, soil health, and pH, and always pair crops with sustainable assets.';
+    window.farmBase.showMessage(msg, 'info');
+}
+
+// Immediate planting guide: explain practices needed to reach harvest for each crop
+function showPlantingGuide(crop) {
+    if (!window.farmBase || !window.farmBase.showMessage) return;
+    const guides = {
+        rice: 'Rice: after planting, switch to Water and click this tile, then install Drip Irrigation or a Rainwater Tank here. Keep groundwater around 60–80% and avoid heavy chemical fertilizer to reach harvest.',
+        wheat: 'Wheat: water just after planting and again at key stages, then add Compost on this plot. Avoid waterlogging and keep soil pH near 6.0–7.5 for a good harvest.',
+        maize: 'Maize: use Mulch and Compost on this tile to handle dry spells, and water during tasseling/silking. Moderate water with good soil health will carry it to harvest.',
+        potato: 'Potato: keep this plot well-drained – avoid standing water. Add Compost and light, regular watering; Mulch helps protect tubers and improves quality.',
+        tea: 'Tea: needs acidic, moist but well-drained soil. After planting, install Mulch and Drip, keep groundwater steady, and avoid raising pH above about 5.5.'
+    };
+    const msg = guides[crop] || 'After planting, water this tile and pair it with sustainable assets like compost, mulch, drip, or rainwater to carry the crop to harvest.';
+    window.farmBase.showMessage(msg, 'info');
+}
 // UI bindings for sustainable practices, fertilizer type, weather, and pH controls
 document.addEventListener('DOMContentLoaded', function() {
     // Fertilizer type radios
@@ -924,24 +1290,109 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+function getAdaptiveGrowthPlan(state, row, col) {
+    const crop = state && state.crop;
+    const params = (window.farmBase && window.farmBase.gameState && window.farmBase.gameState.params) || {};
+    const profile = window.farmBase.getCropProfile ? window.farmBase.getCropProfile(crop) : { waterPreference: 'moderate', sensitivity: 'medium' };
+    const weather = params.weather || 'normal';
+    const gw = typeof params.groundwater === 'number' ? params.groundwater : 0.6;
+    const health = typeof params.soilHealth === 'number' ? params.soilHealth : 0.6;
+    const ph = typeof params.ph === 'number' ? params.ph : 6.5;
+    const assets = (state && state.assets) || {};
+
+    const plan = [];
+
+    // Step 1: unblock the most limiting factor first.
+    if (health < 0.5) {
+        plan.push({ keys: ['compost', 'natural-fert'], label: 'Soil health is low. Add Compost or Organic Mix first.' });
+    } else if (gw < 0.32) {
+        plan.push({ keys: ['drip', 'rainwater', 'water'], label: 'Groundwater is low. Install Drip/Rainwater support before watering more.' });
+    } else if (ph < 5.4 || ph > 7.4) {
+        plan.push({ keys: ['compost', 'natural-fert'], label: 'pH is off-range. Use compost-led correction before aggressive growth steps.' });
+    } else {
+        plan.push({ keys: ['water'], label: 'Start with a measured irrigation on this plot.' });
+    }
+
+    // Step 2: crop water strategy.
+    if (profile.waterPreference === 'wet') {
+        plan.push({ keys: ['drip', 'rainwater', 'water'], label: 'Keep moisture steady with drip/rainwater support.' });
+    } else if (profile.waterPreference === 'dry') {
+        plan.push({ keys: ['mulch', 'water'], label: 'Conserve moisture with mulch and only light irrigation.' });
+    } else {
+        plan.push({ keys: ['water', 'mulch', 'drip'], label: 'Use balanced irrigation and moisture cover.' });
+    }
+
+    // Step 3: resilience step based on weather and sensitivity.
+    if (weather === 'drought') {
+        plan.push({ keys: ['mulch', 'rainwater', 'drip'], label: 'Drought mode: prioritize mulch + drip/rainwater.' });
+    } else if (weather === 'flood') {
+        plan.push({ keys: ['drip', 'trees', 'mulch'], label: 'Flood risk: avoid overwatering; protect soil with trees/mulch.' });
+    } else if (weather === 'hail') {
+        plan.push({ keys: ['mulch', 'trees'], label: 'Cold/wind stress: protect roots using mulch and tree cover.' });
+    } else if (profile.sensitivity === 'high') {
+        plan.push({ keys: ['compost', 'mulch', 'natural-fert'], label: 'Sensitive crop: keep nutrition organic and gentle.' });
+    } else {
+        plan.push({ keys: ['natural-fert', 'compost', 'mulch'], label: 'Finish with sustainable nutrition and cover.' });
+    }
+
+    // If assets already exist, make steps slightly flexible.
+    if (assets.drip || assets.rainwater) {
+        plan[1] = { keys: ['water', 'mulch', 'natural-fert'], label: 'Irrigation support is active. Focus on water timing + soil cover.' };
+    }
+
+    return plan;
+}
+
 // Helper to advance growth by one stage with visuals and messages
 function nudgeGrowth(row, col, plotElement, source) {
     const state = window.farmBase.getPlotState(row, col);
     if (!state || !state.crop) return;
     const wasStage = state.stage;
-    state.stage = Math.min(4, Math.max(1, (state.stage || 1)) + 1);
+    state.growthStepIndex = state.growthStepIndex || 0;
+
+    const plan = getAdaptiveGrowthPlan(state, row, col);
+    if (plan && state.growthStepIndex < plan.length) {
+        const step = plan[state.growthStepIndex];
+        const expectedArr = step.keys || [];
+        if (!expectedArr.includes(source)) {
+            // Wrong step for this stage – explain what is needed next
+            const prettySource = {
+                water: 'Water',
+                compost: 'Compost',
+                mulch: 'Mulch',
+                drip: 'Drip irrigation',
+                rainwater: 'Rainwater tank',
+                trees: 'Trees / windbreak',
+                'natural-fert': 'Natural fertilizer',
+                'artificial-fert': 'Chemical fertilizer'
+            };
+            const needed = expectedArr.map(k => prettySource[k] || k).join(' or ');
+            window.farmBase.showMessage(`Next step for ${toTitle(state.crop)} is: ${needed} on this plot, not ${prettySource[source] || source}.`, 'warning');
+            return;
+        }
+    }
+
+    // Advance growth
+    state.growthStepIndex = (state.growthStepIndex || 0) + 1;
+    state.stage = Math.min(4, 1 + state.growthStepIndex);
+
     let msg = '';
     if (state.stage >= 4) {
         state.ready = true;
         addReadyToHarvestEffect(plotElement);
-        msg = (source === 'water' ? 'Watered to full growth!' : 'Fertilizer worked! Crop is ready!');
+        msg = 'Crop reached full growth – ready to harvest.';
     } else {
-        msg = (source === 'water' ? 'Watering boosted growth!' : 'Fertilizer boosted growth!');
+        msg = 'Good practice! Crop advanced to the next growth stage.';
     }
+
+    window.farmBase.setPlotState(row, col, state);
     updatePlotVisual(row, col, plotElement);
     addGrowthSparkle(plotElement);
+    if (typeof updateGrowthInstructions === 'function') {
+        updateGrowthInstructions(row, col);
+    }
     window.farmBase.showMessage(msg, 'success');
-    console.log('🌱 Growth nudged by', source, 'from stage', wasStage, 'to', state.stage);
+    console.log('🌱 Growth nudged by', source, 'from stage', wasStage, 'to', state.stage, 'stepIndex', state.growthStepIndex);
 }
 
 // Place sustainable asset overlay on plot corners
@@ -1004,7 +1455,18 @@ function placeSustainableAsset(row, col, plotElement, key) {
         icon.style.backgroundImage = 'url("assets/images/sustainable/energy/trees.png")';
     }
     plotElement.appendChild(icon);
-    window.farmBase.showMessage('Installed ' + key.replace('-', ' ') + ' on this plot.', 'success');
+    
+    // Sustainable assets push growth forward if crop is planted
+    if (state.crop) {
+        try {
+            if (typeof nudgeGrowth === 'function') {
+                nudgeGrowth(row, col, plotElement, key);
+            }
+        } catch (e) {}
+        window.farmBase.showMessage('Installed ' + key.replace('-', ' ') + '! This sustainable practice supports the crop at this stage.', 'success');
+    } else {
+        window.farmBase.showMessage('Installed ' + key.replace('-', ' ') + ' on this plot.', 'success');
+    }
 }
 
 // Remove one installed asset from the plot (priority: drip, rainwater, compost)
@@ -1014,7 +1476,7 @@ function removeOneAsset(row, col, plotElement) {
         window.farmBase.showMessage('No assets installed here.', 'info');
         return;
     }
-    const keys = ['drip','rainwater','compost','mulch'];
+    const keys = ['drip','rainwater','compost','mulch','solar','wind','biogas','trees'];
     const toRemove = keys.find(k => !!state.assets[k]);
     if (!toRemove) {
         window.farmBase.showMessage('No assets installed here.', 'info');
@@ -1058,3 +1520,64 @@ function placeIntersectionAsset(r, c, type) {
         el.classList.add('has-hub-' + type);
     });
 }
+
+// ============================================
+// INTEGRATE WITH NEW GAME STATE SYSTEM
+// ============================================
+
+// Initialize UI with saved game state
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait for gameState to be ready
+    setTimeout(() => {
+        if (window.gameState) {
+            window.gameState.updateUI();
+            console.log('✓ Game state loaded from localStorage');
+        }
+    }, 500);
+});
+
+// Update crop/asset button handlers
+document.addEventListener('click', function(e) {
+    // Handle crop selection
+    const cropBtn = e.target.closest('.crop-btn-sidebyside');
+    if (cropBtn) {
+        const crop = cropBtn.getAttribute('data-crop');
+        document.querySelectorAll('.crop-btn-sidebyside').forEach(b => b.classList.remove('active'));
+        cropBtn.classList.add('active');
+        if (window.gameState) {
+            window.gameState.set('selectedCrop', crop);
+        }
+        if (window.farmBase && window.farmBase.gameState) {
+            window.farmBase.gameState.selectedCrop = crop;
+            if (typeof window.farmBase.saveGameState === 'function') {
+                window.farmBase.saveGameState();
+            }
+        }
+    }
+
+    // Handle sustainable asset usage
+    const assetBtn = e.target.closest('[data-tool^="asset-"]');
+    if (assetBtn && window.gameState) {
+        const tool = assetBtn.getAttribute('data-tool');
+        // For all asset tools (including remove), we just update the
+        // selected tool and let per-plot logic & farmBase.setPlotAsset
+        // handle actual placement/removal and inventory.
+        if (tool !== 'asset-remove') {
+            const assetType = tool.replace('asset-', '');
+            const count = window.gameState.get(`sustainableAssets.${assetType}`) || 0;
+            if (count <= 0) {
+                window.notify.warning(`You're out of ${assetType}. Earn coins and buy more from the marketplace.`, 3500);
+            }
+        }
+    }
+
+    // Handle fertilizer type selection
+    const fertBtn = e.target.closest('[data-tool$="-fert"], [data-tool="nitrogen"], [data-tool="phosphorus"], [data-tool="potassium"]');
+    if (fertBtn && window.gameState) {
+        const fertType = fertBtn.getAttribute('data-tool');
+        window.gameState.set('selectedFertilizer', fertType);
+        document.querySelectorAll('[data-tool$="-fert"], [data-tool="nitrogen"], [data-tool="phosphorus"], [data-tool="potassium"]').forEach(b => b.classList.remove('active'));
+        fertBtn.classList.add('active');
+        window.notify.info(`Selected: ${fertType.replace('-', ' ')}`);
+    }
+});

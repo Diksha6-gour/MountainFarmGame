@@ -6,25 +6,18 @@
     <title>Alluvial Valley Farm - Mountain Farm Game</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/farm-pages.css">
+    <script src="js/utils.js"></script>
     <script src="js/farm-base.js?v=20250924-01"></script>
     <script src="js/alluvial-farm.js?v=20250924-01"></script>
 </head>
 <body class="farm-page">
     <div id="farm-container">
-        <!-- Main Farming Area with 3-Layer System (Full Screen) -->
+        <!-- Main Farming Area with single background layer (Full Screen) -->
         <main id="farming-area" class="three-layer-fullscreen">
-            <!-- Sky Animation Layer (now 50% height, merged with river) -->
-            <div class="sky-animation-layer">
-                <video autoplay muted loop class="sky-animation">
-                    <source src="assets/sounds/sky-and-river.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-
-            <!-- Soil Farming Layer (30% height) -->
+            <!-- Soil + River + Valley background fills the whole center area -->
             <div class="soil-farming-layer">
                 <div class="soil-base">
-                    <img src="assets/images/environment/alluvial-soil-full.png" alt="Alluvial Soil" class="soil-background">
+                    <img src="assets/images/environment/Alluvial-soil-bg.png" alt="Alluvial Soil" class="soil-background">
                 </div>
                 
                 <!-- Farming Plot Grid Overlay -->
@@ -66,64 +59,57 @@
                 <h2 class="farm-title">🌊 Alluvial Valley Farm</h2>
             </div>
 
-            <!-- Resources Display -->
-            <div class="resources-section">
-                <div class="resource-item">
-                    <span class="resource-icon">🌾</span>
-                    <span class="resource-label">Seeds</span>
-                    <span id="seeds-count" class="resource-value">1000</span>
+            <!-- Sidebar Utility -->
+            <div class="resources-section compact">
+                <div class="resource-note">Live seeds, coins, water, and soil stats are shown on the right panel.</div>
+                <div class="resource-actions">
+                    <a href="marketplace.html" class="sidebar-mini-link">Marketplace</a>
+                    <a href="mentor.html" class="sidebar-mini-link">Mentor</a>
                 </div>
-                <div class="resource-item">
-                    <span class="resource-icon">🪙</span>
-                    <span class="resource-label">Coins</span>
-                    <span id="coins-count" class="resource-value">50</span>
-                </div>
-                <div class="resource-item">
-                    <span class="resource-icon">💧</span>
-                    <span class="resource-label">Water</span>
-                    <span id="water-count" class="resource-value">95</span>
+                <div class="resource-item action-row">
+                    <button id="reset-plots-btn" class="reset-button">Reset Plots &amp; Parameters</button>
                 </div>
             </div>
 
             <!-- Crops Section -->
             <div class="sidebar-section">
                 <h3 class="section-title">🌾 VALLEY CROPS</h3>
-                <div class="crop-selection">
-                    <div class="crop-option active" data-crop="rice">
-                        <span class="crop-icon">�</span>
-                        <div class="crop-info">
-                            <span class="crop-name">Rice</span>
-                            <span class="crop-yield">₹35/kg</span>
+                <div class="crop-grid-sidebyside">
+                    <button class="crop-btn-sidebyside active" data-crop="rice">
+                        <img class="crop-seed-img" src="assets/images/ui/seeds/rice.png" alt="Rice"/>
+                        <div class="crop-details">
+                            <span class="crop-name-sb">Rice</span>
+                            <span class="crop-price-sb">₹35/kg</span>
                         </div>
-                    </div>
-                    <div class="crop-option" data-crop="maize">
-                        <span class="crop-icon">🌽</span>
-                        <div class="crop-info">
-                            <span class="crop-name">Maize</span>
-                            <span class="crop-yield">₹28/kg</span>
+                    </button>
+                    <button class="crop-btn-sidebyside" data-crop="maize">
+                        <img class="crop-seed-img" src="assets/images/ui/seeds/maize.png" alt="Maize"/>
+                        <div class="crop-details">
+                            <span class="crop-name-sb">Maize</span>
+                            <span class="crop-price-sb">₹28/kg</span>
                         </div>
-                    </div>
-                    <div class="crop-option" data-crop="wheat">
-                        <span class="crop-icon">🌾</span>
-                        <div class="crop-info">
-                            <span class="crop-name">Wheat</span>
-                            <span class="crop-yield">₹25/kg</span>
+                    </button>
+                    <button class="crop-btn-sidebyside" data-crop="wheat">
+                        <img class="crop-seed-img" src="assets/images/ui/seeds/wheat.png" alt="Wheat"/>
+                        <div class="crop-details">
+                            <span class="crop-name-sb">Wheat</span>
+                            <span class="crop-price-sb">₹25/kg</span>
                         </div>
-                    </div>
-                    <div class="crop-option" data-crop="potato">
-                        <span class="crop-icon">🥔</span>
-                        <div class="crop-info">
-                            <span class="crop-name">Potato</span>
-                            <span class="crop-yield">₹20/kg</span>
+                    </button>
+                    <button class="crop-btn-sidebyside" data-crop="potato">
+                        <img class="crop-seed-img" src="assets/images/ui/seeds/potato.png" alt="Potato"/>
+                        <div class="crop-details">
+                            <span class="crop-name-sb">Potato</span>
+                            <span class="crop-price-sb">₹20/kg</span>
                         </div>
-                    </div>
-                    <div class="crop-option" data-crop="tea">
-                        <span class="crop-icon">🍵</span>
-                        <div class="crop-info">
-                            <span class="crop-name">Tea</span>
-                            <span class="crop-yield">₹250/kg</span>
+                    </button>
+                    <button class="crop-btn-sidebyside" data-crop="tea">
+                        <span class="crop-icon-large">🍵</span>
+                        <div class="crop-details">
+                            <span class="crop-name-sb">Tea</span>
+                            <span class="crop-price-sb">₹250/kg</span>
                         </div>
-                    </div>
+                    </button>
                 </div>
             </div>
 
@@ -139,10 +125,6 @@
                         <img class="tool-icon-img" src="assets/images/ui/icons/icon-water.png" alt="Water"/>
                         <span class="tool-name">Water</span>
                     </button>
-                    <button class="tool-btn" data-tool="fertilizer">
-                        <img class="tool-icon-img" src="assets/images/ui/icons/icon-fertilize.png" alt="Fertilize"/>
-                        <span class="tool-name">Fertilize</span>
-                    </button>
                     <button class="tool-btn" data-tool="harvest">
                         <img class="tool-icon-img" src="assets/images/ui/icons/icon-harvest.png" alt="Harvest"/>
                         <span class="tool-name">Harvest</span>
@@ -150,11 +132,27 @@
                 </div>
             </div>
 
-            <!-- Fertilizer Type (moved to left sidebar) -->
+            <!-- Fertilizer Category -->
             <div class="sidebar-section">
-                <h3 class="section-title">🧪 FERTILIZER TYPE</h3>
-                <label><input type="radio" name="fertilizer-type" value="natural" checked /> Natural</label>
-                <label style="margin-left:12px;"><input type="radio" name="fertilizer-type" value="artificial" /> Artificial</label>
+                <h3 class="section-title">🧪 FERTILIZER</h3>
+                <div class="tool-grid">
+                    <button class="tool-btn" data-tool="natural-fert">
+                        <span class="tool-icon">🍃</span>
+                        <span class="tool-name">Natural</span>
+                    </button>
+                    <button class="tool-btn" data-tool="nitrogen">
+                        <span class="tool-icon">N</span>
+                        <span class="tool-name">Nitrogen</span>
+                    </button>
+                    <button class="tool-btn" data-tool="phosphorus">
+                        <span class="tool-icon">P</span>
+                        <span class="tool-name">Phosphorus</span>
+                    </button>
+                    <button class="tool-btn" data-tool="potassium">
+                        <span class="tool-icon">K</span>
+                        <span class="tool-name">Potassium</span>
+                    </button>
+                </div>
             </div>
 
             <!-- Sustainable Assets -->
@@ -203,208 +201,103 @@
 
         <!-- Right Sidebar: Game Info and Stats -->
         <aside id="right-sidebar" class="game-sidebar">
-            <!-- Weather and Season -->
+            <!-- Farm Status -->
             <div class="sidebar-section">
-                <h3 class="section-title">🌤️ WEATHER CONDITIONS</h3>
-                <div class="weather-info">
-                    <div class="weather-item">
-                        <span class="weather-label">Season:</span>
-                        <span class="weather-value">🌱 Spring</span>
-                    </div>
-                    <div class="weather-item">
-                        <span class="weather-label">Temperature:</span>
-                        <span class="weather-value">🌤️ 26°C</span>
-                    </div>
-                    <div class="weather-item">
-                        <span class="weather-label">Humidity:</span>
-                        <span class="weather-value">💧 75%</span>
-                    </div>
-                </div>
-            </div>
-            <div class="sidebar-section">
-                <h3 class="section-title">🌊 SOIL STATUS</h3>
-                <div class="river-stats">
-                    <div class="stat-item">
-                        <label>Water Level:</label>
-                        <div class="stat-bar">
-                            <div class="stat-fill water" style="width: 85%"></div>
+                <h3 class="section-title">🌾 FARM STATUS</h3>
+                <div class="status-grid">
+                    <div class="status-card">
+                        <span class="status-icon">💧</span>
+                        <div class="status-info">
+                            <span class="status-label">Water (Groundwater)</span>
+                            <span class="status-value" id="param-groundwater">75%</span>
                         </div>
-                        <span>High</span>
                     </div>
-                    <div class="stat-item">
-                        <label>Soil Fertility:</label>
-                        <div class="stat-bar">
-                            <div class="stat-fill fertility" style="width: 95%"></div>
+                    <div class="status-card">
+                        <span class="status-icon">🌱</span>
+                        <div class="status-info">
+                            <span class="status-label">Soil Health</span>
+                            <span class="status-value" id="param-health">0.70</span>
                         </div>
-                        <span>Excellent</span>
                     </div>
-                    <div class="stat-item">
-                        <label>Season Progress:</label>
-                        <div class="stat-bar">
-                            <div class="stat-fill season" style="width: 40%"></div>
-                        </div>
-                        <span>Spring 40%</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Plot Info -->
-            <div class="sidebar-section">
-                <h3 class="section-title">📋 PLOT INFO</h3>
-                <div class="plot-info">
-                    <p>Click on a farming plot to see details and plant crops!</p>
-                    <div class="plot-legend">
-                        <div class="legend-item">
-                            <div class="legend-color river"></div>
-                            <span>River Adjacent - Best for Rice</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color fertile"></div>
-                            <span>Prime Fertile - All Crops</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color valley"></div>
-                            <span>Valley Highland - Grains</span>
+                    <div class="status-card">
+                        <span class="status-icon">🧪</span>
+                        <div class="status-info">
+                            <span class="status-label">Soil pH</span>
+                            <span class="status-value" id="param-ph">6.5</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Farm Parameters (auto-managed) -->
             <div class="sidebar-section">
-                <h3 class="section-title">🧪 FARM PARAMETERS</h3>
-                <p>Parameters adapt automatically based on your actions and installed sustainable assets.</p>
-                <div>Soil pH: <strong><span id="param-ph">6.5</span></strong></div>
-                <div style="margin-top:6px; font-size:12px; color:#FFD700;">
-                    Soil health: <strong><span id="param-health">0.70</span></strong> · Groundwater: <strong><span id="param-ground">0.60</span></strong>
-                </div>
+                <h3 class="section-title">🔔 ACTIVITY LOG</h3>
+                <div id="notification-container" class="sidebar-notification-log"></div>
             </div>
 
-            <!-- (Subsections moved under Params tab) -->
-
-            <!-- AI Mentor -->
+            <!-- Plot Growth Steps -->
             <div class="sidebar-section">
-                <h3 class="section-title">🤖 AI MENTOR</h3>
-                <div id="mentor-recos" style="margin-bottom:8px; color:#FFFACD; font-size:13px;"></div>
-                <div id="mentor-live-hint" style="margin-bottom:8px; font-size:0.9em; line-height:1.3; color:#FFD700;">All good. Keep practicing sustainable farming.</div>
-                <input id="mentor-question" type="text" placeholder="Ask for a quick tip..." style="width:100%; padding:6px; background:none; border:none;" />
-                <button id="ask-mentor-btn" class="tool-btn" style="margin-top:8px; width:100%;">Ask Mentor</button>
-                <div id="mentor-answer" style="margin-top:8px; font-size:0.95em; line-height:1.5; color:#FFFAE6;"></div>
-                <div style="margin-top:8px;">
-                    <input id="personal-tip-input" type="text" placeholder="Write your own tip or note..." style="width:100%; padding:6px; background:none; border:none;" />
-                    <button id="save-personal-tip" class="tool-btn" style="margin-top:6px; width:100%;">Save Personal Tip</button>
-                    <div id="personal-tips-list" style="margin-top:6px; font-size:0.9em; color:#FFFAE6;"></div>
+                <h3 class="section-title">📋 NEXT STEPS FOR THIS PLOT</h3>
+                <div id="growth-instructions">
+                    <div>Select a plot in the field to see step-by-step instructions to grow that crop to harvest.</div>
                 </div>
             </div>
 
-            <!-- Inventory & Market -->
+            <!-- Land Zones & Soil Type (Merged) -->
             <div class="sidebar-section">
-                <h3 class="section-title">🏪 INVENTORY & MARKET</h3>
-                <div id="inventory-list" style="min-height:40px;">No produce yet.</div>
-                <div id="market-list" style="margin-top:6px; font-size:12px; color:#FFFACD;"></div>
-                <div style="display:flex; gap:8px; margin-top:8px;">
-                    <button id="refresh-prices-btn" class="tool-btn" style="flex:1;">Refresh Prices</button>
-                    <button id="sell-all-btn" class="tool-btn" style="flex:1;">Sell All</button>
-                </div>
-            </div>
-
-            <!-- Yield & Quality Meters -->
-            <div class="sidebar-section" id="meters-section">
-                <h3 class="section-title">📈 Farm Meters</h3>
-                <div style="margin-bottom:8px;">
-                    <label for="yield-meter">Future Yield:</label>
-                    <progress id="yield-meter" value="70" max="100" style="width:120px;"></progress>
-                    <span id="yield-value">70</span>
-                </div>
-                <div>
-                    <label for="quality-meter">Organic Quality:</label>
-                    <progress id="quality-meter" value="80" max="100" style="width:120px;"></progress>
-                    <span id="quality-value">80</span>
-                </div>
-            </div>
-
-            <!-- Buy/Sell Section -->
-            <div class="sidebar-section" id="buy-sell-section">
-                <h3 class="section-title">💱 BUY / SELL</h3>
-                <div style="display:flex; flex-direction:column; gap:8px;">
-                    <div>
-                        <label>Buy:</label>
-                        <div id="buy-item-group" style="display:flex; gap:6px; margin-bottom:6px;">
-                            <button class="tool-btn buy-item-btn active" data-item="seeds">Seeds</button>
-                            <button class="tool-btn buy-item-btn" data-item="compost">Compost</button>
-                            <button class="tool-btn buy-item-btn" data-item="mulch">Mulch</button>
+                <h3 class="section-title">�️ LAND & SOIL</h3>
+                <div class="land-soil-merged">
+                    <div class="soil-type-header">
+                        <img class="soil-bg-icon" src="assets/images/environment/Alluvial-soil-bg.png" alt="Alluvial Soil"/>
+                        <span class="soil-name-compact">Alluvial Valley Soil</span>
+                    </div>
+                    <div class="soil-features-compact">
+                        <span class="feature-mini">✓ High Fertility</span>
+                        <span class="feature-mini">✓ Good Water</span>
+                        <span class="feature-mini">✓ Well Drained</span>
+                    </div>
+                    <div class="plot-legend-compact" style="margin-top: 12px;">
+                        <div class="legend-row">
+                            <div class="legend-dot river"></div>
+                            <span>River → Rice</span>
                         </div>
-                        <input type="number" id="buy-qty" min="1" value="1" style="width:60px;">
-                        <button id="buy-btn" class="tool-btn">Buy</button>
-                    </div>
-                    <div>
-                        <label>Sell:</label>
-                        <div id="sell-item-group" style="display:flex; gap:6px; margin-bottom:6px;">
-                            <button class="tool-btn sell-item-btn active" data-item="rice">Rice</button>
-                            <button class="tool-btn sell-item-btn" data-item="wheat">Wheat</button>
-                            <button class="tool-btn sell-item-btn" data-item="maize">Maize</button>
-                            <button class="tool-btn sell-item-btn" data-item="potato">Potato</button>
+                        <div class="legend-row">
+                            <div class="legend-dot fertile"></div>
+                            <span>Fertile → All Crops</span>
                         </div>
-                        <input type="number" id="sell-qty" min="1" value="1" style="width:60px;">
-                    </div>
-                    <div>
-                        <label style="font-weight:600; color:#FFD700; font-size:15px;">Select Market Route:</label>
-                        <div style="display:flex; gap:6px; margin-top:4px;">
-                            <button class="tool-btn sell-channel-btn" data-channel="local-market" style="flex:1;">Local Market</button>
-                            <button class="tool-btn sell-channel-btn" data-channel="middleman" style="flex:1;">Trader/Middleman</button>
-                            <button class="tool-btn sell-channel-btn" data-channel="government" style="flex:1;">Government Procurement</button>
+                        <div class="legend-row">
+                            <div class="legend-dot valley"></div>
+                            <span>Highland → Wheat, Maize</span>
                         </div>
-                        <button id="sell-btn" class="tool-btn" style="margin-top:8px; width:100%;">Sell</button>
                     </div>
-                    <div id="buy-sell-message" style="color:#FFFACD; font-size:12px; min-height:18px;"></div>
-                </div>
-            </div>
-            </div>
-            <!-- Storage -->
-            <div class="sidebar-section">
-                <h3 class="section-title">🏚️ STORAGE</h3>
-                <div style="color:#FFFACD; font-size:12px;">
-                    <div><strong>Silo</strong> (<span id="silo-cap">0/100 kg</span>):</div>
-                    <div id="silo-list" style="min-height:24px; margin-bottom:6px;"></div>
-                    <div><strong>Barn</strong> (<span id="barn-cap">0/100 kg</span>):</div>
-                    <div id="barn-list" style="min-height:24px;"></div>
-                    <div style="display:flex; gap:8px; margin-top:8px;">
-                        <button id="store-cereals-btn" class="tool-btn" style="flex:1;">Store Cereals</button>
-                        <button id="store-produce-btn" class="tool-btn" style="flex:1;">Store Produce</button>
+                    <div class="soil-best-mini" style="margin-top: 10px; color: #FFFACD; font-size: 12px;">
+                        <strong>Best For:</strong> Rice, Wheat, Maize, Sugarcane
                     </div>
                 </div>
-            </div>
-
-            <!-- News -->
-            <div class="sidebar-section">
-                <h3 class="section-title">📰 NEWS</h3>
-                <div id="news-ticker" style="color:#FFE680; font-size:12px; min-height:18px;"></div>
             </div>
 
             <!-- Alluvial Soil Info -->
-            <div class="sidebar-section" style="padding:18px 16px;">
-                <h3 class="section-title" style="font-size:18px;">🧱 ALLUVIAL SOIL</h3>
-                <ul style="margin:0; padding-left:20px; color:#FFFACD; font-size:14px; line-height:1.6;">
-                    <li>Highly fertile, good water retention, well-drained.</li>
-                    <li>Best for rice, wheat, sugarcane, jute, maize, pulses.</li>
-                    <li>Optimal pH ~6.0–7.0; avoid waterlogging.</li>
-                    <li>Responds well to compost and crop rotation.</li>
-                </ul>
-            </div>
-
-            <!-- Crop Details -->
-            <div class="sidebar-section" style="padding:18px 16px;">
-                <h3 class="section-title" style="font-size:18px;">📚 CROP DETAILS</h3>
-                <div id="crop-details" style="color:#FFFACD; font-size:14px; line-height:1.6;">
-                    Select a crop to see details.
+            <div class="sidebar-section">
+                <h3 class="section-title">🧱 SOIL TYPE</h3>
+                <div class="soil-info-card">
+                    <div class="soil-name">Alluvial Valley Soil</div>
+                    <div class="soil-features">
+                        <div class="feature-badge">✓ High Fertility</div>
+                        <div class="feature-badge">✓ Good Water</div>
+                        <div class="feature-badge">✓ Well Drained</div>
+                    </div>
+                    <div class="soil-best">
+                        <strong>Best For:</strong> Rice, Wheat, Maize, Sugarcane
+                    </div>
                 </div>
             </div>
 
-            <!-- Government Support -->
-            <div class="sidebar-section" id="gov-support-panel">
-                <h3 class="section-title">🏛️ GOVERNMENT SUPPORT</h3>
-                <p>If funds or resources are low, you can apply for support.</p>
-                <button id="gov-support-btn" class="tool-btn" style="width:100%;">Apply Support</button>
+            <!-- Farm News (Auto-updating, Full Width) -->
+            <div class="sidebar-section news-section-full">
+                <h3 class="section-title">📰 FARM NEWS</h3>
+                <div id="news-ticker" class="news-display-full">
+                    <span class="news-icon">�</span>
+                    <span class="news-text" id="news-text">Market prices updated! Rice ₹35/kg</span>
+                </div>
             </div>
         </aside>
     </div>
